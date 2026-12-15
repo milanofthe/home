@@ -17,7 +17,7 @@ purpose: a backend for simulators.
 
 ## From expression to tape
 
-![Pipeline|center|114x24|contain](/images/rsdag-pipeline.png)
+![Pipeline|center|114x24|contain](/images/rsdag-pipeline.svg)
 
 Nodes are hash-consed, so a residual and its Jacobian share their common
 subexpressions, and constants fold while the graph is built. Differentiation
@@ -28,7 +28,7 @@ as a template.
 
 ## Prolog and main
 
-![A diode as a tape|right|44x22|contain](/images/rsdag-tape.png)
+![A diode as a tape|right|44x22|contain](/images/rsdag-tape.svg)
 
 Whatever depends on parameters alone becomes a prolog that runs once per
 binding, and the main phase runs per iteration. In the diode here, 1/(n vt)
@@ -36,14 +36,14 @@ is the prolog. Selects specialize the same way: a tape records the arms
 taken and drops the branches, with guards that hand back to the full tape
 when the region changes.
 
-![Model bodies as a tape|left|46x23|contain](/images/rsdag-bodies.png)
+![Model bodies as a tape|left|46x23|contain](/images/rsdag-bodies.svg)
 
 A model body called from many instances splits the same way: its prolog
 runs once per instance, its main phase as one batched call over all of them.
 
 ## Native code
 
-![Interpreter, specialization, native code|right|50x17|contain](/images/rsdag-adaptive.png)
+![Interpreter, specialization, native code|right|50x17|contain](/images/rsdag-adaptive.svg)
 
 The native backend writes the tape as AArch64 or x86-64 machine code. The
 interpreter serves from the first call, a specialized tape once a region is
@@ -53,7 +53,7 @@ as parallel stages, with the same results for any number of threads.
 
 ## The solver in the graph
 
-![Solver path|center|114x23|contain](/images/rsdag-solver-path.png)
+![Solver path|center|114x23|contain](/images/rsdag-solver-path.svg)
 
 Roles say what each input is, state, derivative, parameter, time, delay or
 guard, and a signature orders them into the programs a solver drives: the

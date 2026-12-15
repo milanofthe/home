@@ -143,25 +143,25 @@
 		3105,
 		1427
 	],
-	"/images/rsdag-adaptive.png": [
-		1892,
-		631
+	"/images/rsdag-adaptive.svg": [
+		414,
+		132
 	],
-	"/images/rsdag-bodies.png": [
-		1651,
-		836
+	"/images/rsdag-bodies.svg": [
+		361,
+		178
 	],
-	"/images/rsdag-pipeline.png": [
-		2877,
-		737
+	"/images/rsdag-pipeline.svg": [
+		637,
+		156
 	],
-	"/images/rsdag-solver-path.png": [
-		2565,
-		757
+	"/images/rsdag-solver-path.svg": [
+		563,
+		160
 	],
-	"/images/rsdag-tape.png": [
-		1041,
-		1309
+	"/images/rsdag-tape.svg": [
+		224,
+		284
 	],
 	"/images/rsdag.svg": [
 		800,

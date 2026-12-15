@@ -13,6 +13,7 @@
 		"fetch-star-history": "node scripts/fetch-star-history.js",
 		"screenshots": "node scripts/capture-screenshots.js",
 		"cv": "node scripts/generate-cv.js",
+		"sync-library-figures": "node scripts/sync-library-figures.js && npm run image-dims",
 		"image-dims": "node scripts/generate-image-dims.js",
 		"og": "node scripts/generate-og.js",
 		"to-webp": "node scripts/to-webp.js"
