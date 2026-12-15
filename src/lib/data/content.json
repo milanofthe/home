@@ -4,30 +4,15 @@
 		"tagline": "Solvers and engineering tools for dynamical systems, circuits and electromagnetics."
 	},
 	"about": {
-		"heading": "WHO AM I",
+		"heading": "ABOUT ME",
 		"paragraphs": [
-			"I build simulation tools and infrastructure and solve numerical modeling problems for engineering teams.",
 			{
-				"text": "During my master's I dipped my toes into the RFIC EDA world and worked on compact modeling and layout generation of RFIC passives (inductors, transformers, baluns...). This has now become RapidPassives, an open-source library.",
+				"text": "I'm Milan Rother, an electrical engineer based in Germany. I write simulation software. During my master's at TU Braunschweig, I built a tool to draw and model inductors and transformers on a chip. It became RapidPassives. Today I work on the electromagnetic solver RapidMoM and the circuit simulator SANE.",
 				"links": [
 					{
 						"phrase": "RapidPassives",
 						"project": "rapidpassives"
-					}
-				]
-			},
-			{
-				"text": "At the beginning of my PhD in 2023 I started building an analog computer emulator. It evolved into PathSim, a framework for modeling and simulating dynamical systems.",
-				"links": [
-					{
-						"phrase": "PathSim",
-						"project": "pathsim"
-					}
-				]
-			},
-			{
-				"text": "Now I'm making the full roundtrip back through circuits and fields. I work on RapidMoM for electromagnetic fields and SANE for symbolic and numeric circuit analysis.",
-				"links": [
+					},
 					{
 						"phrase": "RapidMoM",
 						"project": "rapidmom"
@@ -38,7 +23,16 @@
 					}
 				]
 			},
-			"Those who have talked to me know that I can't stop talking about numerics, modeling, and simulation principles and ideas."
+			{
+				"text": "When I started my PhD at TU Ilmenau in 2023, I wanted to emulate an analog computer. I saved 31 snapshots as ZIP files. By the time I put the code on GitHub, it had grown into PathSim. Researchers at MIT and UKAEA now use it to model the tritium fuel cycle in fusion reactors.",
+				"links": [
+					{
+						"phrase": "PathSim",
+						"project": "pathsim"
+					}
+				]
+			},
+			"I coached competitive climbers at DAV Braunschweig for seven years."
 		],
 		"timeline": [
 			{
@@ -708,7 +702,16 @@
 		],
 		"publications": [
 			{
-				"text": "PathSim: a system simulation framework. Journal of Open Source Software 10(109), 8158, 2025. [ doi ]",
+				"text": "Physics-informed tritium fuel cycle modelling workflow for fusion reactors. Delaporte-Mathurin et al., 2026. [ arxiv ]",
+				"links": [
+					{
+						"phrase": "[ arxiv ]",
+						"href": "https://arxiv.org/abs/2603.25751"
+					}
+				]
+			},
+			{
+				"text": "PathSim: a system simulation framework. JOSS 10(109), 8158, 2025. [ doi ]",
 				"links": [
 					{
 						"phrase": "[ doi ]",
@@ -717,11 +720,15 @@
 				]
 			},
 			{
-				"text": "Physics-informed tritium fuel cycle modelling workflow for fusion reactors, with R. Delaporte-Mathurin, R. MacDonald, J. Dark, T. Zulfiqar and K. B. Woller. arXiv:2603.25751, 2026. [ arxiv ]",
+				"text": "Linear time-invariant systems. A 120-page manuscript. [ de ] [ en ]",
 				"links": [
 					{
-						"phrase": "[ arxiv ]",
-						"href": "https://arxiv.org/abs/2603.25751"
+						"phrase": "[ de ]",
+						"href": "https://github.com/milanofthe/Lineare-Zeitinvariante-Systeme-Skript"
+					},
+					{
+						"phrase": "[ en ]",
+						"href": "https://github.com/milanofthe/lti-manuscript-en"
 					}
 				]
 			},
@@ -731,19 +738,6 @@
 					{
 						"phrase": "[ article ]",
 						"href": "https://dev.to/milan_rother/i-built-an-open-source-simulink-alternative-that-runs-in-your-browser-4gpg"
-					}
-				]
-			},
-			{
-				"text": "Linear time-invariant systems: a 120-page manuscript on system theory, in German and English. [ de ] [ en ]",
-				"links": [
-					{
-						"phrase": "[ de ]",
-						"href": "https://github.com/milanofthe/Lineare-Zeitinvariante-Systeme-Skript"
-					},
-					{
-						"phrase": "[ en ]",
-						"href": "https://github.com/milanofthe/lti-manuscript-en"
 					}
 				]
 			}
@@ -762,25 +756,13 @@
 				"text": "An open-source Python framework for dynamic system simulation in fusion energy applications. OSSFE 2026, March 2026."
 			},
 			{
-				"text": "PathSim, at the IAEA Workshop on Digital Engineering for Fusion Energy Research, MIT Plasma Science and Fusion Center, December 2025. [ workshop ]",
+				"text": "PathSim at the IAEA Workshop on Digital Engineering for Fusion Energy Research. MIT, December 2025. [ workshop ]",
 				"links": [
 					{
 						"phrase": "[ workshop ]",
 						"href": "https://conferences.iaea.org/event/412/"
 					}
 				]
-			},
-			{
-				"text": "PathSim, at the GAMM RSE/RDM workshop, December 2025."
-			},
-			{
-				"text": "The decentralized perspective on dynamical system simulation. Guest lecture at the MUSEN colloquium, TU Braunschweig, May 2025."
-			},
-			{
-				"text": "PathSim, at Gauss Fusion, May 2025, and at IFAS, May 2025."
-			},
-			{
-				"text": "Die Anatomie eines Systemsimulators. IMMS, March 2025."
 			}
 		]
 	}

@@ -322,11 +322,12 @@ export class ArticleGrid {
 	// segments are colored and get click overlays. Link phrases wrap like
 	// normal text, overlays are recorded per line.
 	paragraph(segments: string | TextSegment[], width?: number, col?: number, startRow?: number,
-		align: Align = 'center'): number {
+		align: Align = 'center', fullWidthFrom = Infinity): number {
 		const segs: TextSegment[] = typeof segments === 'string' ? [{ text: segments }] : segments;
 		const w = width ?? this.textWidth;
 		const c = col ?? this.textCol;
 		const r0 = startRow ?? this.row;
+		const widthAt = (row: number) => row < fullWidthFrom ? w : this.textWidth;
 
 		interface Tok { word: string; href?: string; label?: string; accent?: AccentKey; glue?: boolean }
 		const toks: Tok[] = [];
@@ -352,7 +353,7 @@ export class ArticleGrid {
 		for (const t of toks) {
 			const sep = cur.length === 0 || t.glue ? 0 : 1;
 			const extra = t.word.length + sep;
-			if (cur.length > 0 && curLen + extra > w) {
+			if (cur.length > 0 && curLen + extra > widthAt(r0 + lines.length)) {
 				lines.push(cur);
 				cur = [{ ...t, glue: false }];
 				curLen = t.word.length;
@@ -367,7 +368,9 @@ export class ArticleGrid {
 		lines.forEach((line, i) => {
 			const r = r0 + i;
 			const len = line.reduce((n, t, j) => n + t.word.length + (j > 0 && !t.glue ? 1 : 0), 0);
-			let cc = this.alignCol(c, w, len, align);
+			let cc = r < fullWidthFrom
+				? this.alignCol(c, w, len, align)
+				: this.alignCol(this.textCol, this.textWidth, len);
 			let runStart = -1;
 			let runHref: string | undefined;
 			let runLabel = '';
@@ -688,17 +691,17 @@ export class ArticleGrid {
 		this.row += consumed + 1;
 	}
 
-	// Float an image to one side; the paragraph wraps beside it, then flows
+	// Float an image to one side; the paragraphs wrap beside it, then flows
 	// full width below. Falls back to stacked on narrow grids.
 	imageWithText(
 		side: 'left' | 'right', src: string, label: string, imgW: number, imgH: number,
-		segments: string | TextSegment[], opts?: { href?: string; fit?: 'cover' | 'contain'; background?: string }
+		paragraphs: TextSegment[][], opts?: { href?: string; fit?: 'cover' | 'contain'; background?: string }
 	) {
 		if (!this.twoCol) {
 			const stackedRows = this.imageRows(src, this.contentWidth - 2, Math.min(imgH, 12));
 			const consumed = this.drawFrame(this.row, this.startCol, this.contentWidth, stackedRows, label, src, opts);
 			this.row += consumed + 1;
-			this.paragraph(segments);
+			for (const p of paragraphs) this.paragraph(p);
 			return;
 		}
 		// Declared widths date from a single 104-cell content width. Now that prose
@@ -717,23 +720,11 @@ export class ArticleGrid {
 		const r0 = this.row;
 		this.drawFrame(r0, imgCol, w, rows, label, src, opts);
 
-		// Wrap at the narrow width beside the image; remainder flows full width.
-		const segs: TextSegment[] = typeof segments === 'string' ? [{ text: segments }] : segments;
-		const plain = segs.map(s => s.text).join(' ');
-		const narrowLines = ArticleGrid.wordWrap(plain, narrowWidth);
-		const besideText = narrowLines.slice(0, imgTotalH).join(' ');
-		const belowText = narrowLines.slice(imgTotalH).join(' ');
-
-		// Re-split segments at the beside/below boundary, preserving links.
-		const [besideSegs, belowSegs] = splitSegments(segs, besideText.length);
-		const besideRows = this.paragraph(besideSegs, narrowWidth, textCol, r0,
-			side === 'left' ? 'left' : 'right');
-		let r = r0 + Math.max(imgTotalH, besideRows) + 1;
-		if (belowText.trim()) {
-			const belowRows = this.paragraph(belowSegs, this.textWidth, this.textCol, r);
-			r += belowRows;
+		const bottom = r0 + imgTotalH;
+		for (const p of paragraphs) {
+			this.paragraph(p, narrowWidth, textCol, undefined, side === 'left' ? 'left' : 'right', bottom);
 		}
-		this.row = r + 1;
+		this.row = Math.max(this.row, bottom + 1);
 	}
 
 	// Code block in a terminal frame with syntax highlighting; long lines
@@ -1000,27 +991,4 @@ function highlightCode(lines: string[], lang: string): CellType[][] {
 		out.push(types);
 	}
 	return out;
-}
-
-// Split a segment list into two lists at a character offset of the joined
-// plain text (used by imageWithText to preserve links across the fold).
-function splitSegments(segs: TextSegment[], offset: number): [TextSegment[], TextSegment[]] {
-	const before: TextSegment[] = [];
-	const after: TextSegment[] = [];
-	let pos = 0;
-	for (const seg of segs) {
-		const start = pos;
-		const end = pos + seg.text.length;
-		if (end <= offset) {
-			before.push(seg);
-		} else if (start >= offset) {
-			after.push(seg);
-		} else {
-			const cut = offset - start;
-			before.push({ ...seg, text: seg.text.slice(0, cut).trimEnd() });
-			after.push({ ...seg, text: seg.text.slice(cut).trimStart() });
-		}
-		pos = end + 1; // +1 for the joining space
-	}
-	return [before.filter(s => s.text), after.filter(s => s.text)];
 }

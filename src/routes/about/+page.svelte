@@ -1,90 +1,67 @@
-﻿<script lang="ts">
+<script lang="ts">
 	import Navigation from '$lib/components/Navigation.svelte';
 	import Seo from '$lib/components/Seo.svelte';
 	import ArticlePage from '$lib/components/ArticlePage.svelte';
-	import { ArticleGrid, type ArticleResult, type TextSegment } from '$lib/layout/articleLayout';
-	import content from '$lib/data/content.json';
-	import { paragraphText, toSegments, type ProseParagraph } from '$lib/content/prose';
-	import { entryText, toTimeline, type TimelineEntryJson } from '$lib/content/timeline';
+	import { ArticleGrid, type TextSegment } from '$lib/layout/articleLayout';
+	import { about } from '$lib/data/content.json';
+	import { toSegments } from '$lib/content/prose';
 
-	// The CV as a timeline, newest first: education, positions and the projects of
-	// each era, with the artifacts of the time beside them. Lives in content.json
-	// with the rest of the copy.
-	const TIMELINE_JSON = content.about.timeline as TimelineEntryJson[];
-	const TIMELINE = toTimeline(TIMELINE_JSON);
+	const story = about.paragraphs.map(toSegments);
+	const links = [
+		{ text: '[ CV (pdf) -> ]', href: '/cv/milan-rother-cv.pdf' },
+		{ text: '[ timeline -> ]', href: '/about/timeline/' }
+	];
+	const sections = [
+		{ title: 'Publications & writing', items: about.publications.map(toSegments) },
+		{ title: 'Selected talks', items: about.talks.map(toSegments) }
+	];
 
-	const PARAGRAPHS = content.about.paragraphs as ProseParagraph[];
-	const STORY: TextSegment[][] = PARAGRAPHS.map(toSegments);
-
-	const PUBLICATIONS = (content.about.publications as ProseParagraph[]).map(toSegments);
-	const TALKS = (content.about.talks as ProseParagraph[]).map(toSegments);
-
-	function build(cols: number, cellRatio: number): ArticleResult {
+	function build(cols: number, cellRatio: number) {
 		const g = new ArticleGrid(cols, 'neutral', 6, cellRatio);
-		g.title(content.about.heading);
-		g.spacer();
-		g.image('/images/headshot_milan.webp', 'milan.png', 36, 15);
-		g.spacer();
-		for (const p of STORY) {
-			g.paragraph(p);
+		g.title(about.heading);
+		if (g.twoCol) {
+			g.imageWithText('left', '/images/headshot_milan.webp', 'milan.png', 23, 12, story);
+		} else {
+			g.image('/images/headshot_milan.webp', 'milan.png', 28, 12);
+			for (const p of story) g.paragraph(p);
 		}
-		g.cta([{ text: '[ CV (pdf) -> ]', href: '/cv/milan-rother-cv.pdf' }]);
-		g.spacer();
-
-		g.sectionHeading('publications & writing');
-		g.spacer();
-		for (const p of PUBLICATIONS) {
-			g.paragraph(p);
+		g.cta(links);
+		for (const section of sections) {
+			g.sectionHeading(section.title);
+			for (const p of section.items) g.paragraph(p);
 		}
-		g.spacer();
-
-		g.sectionHeading('talks');
-		g.spacer();
-		for (const t of TALKS) {
-			g.paragraph(t);
-		}
-		g.spacer();
-
-		g.sectionHeading('timeline');
-		g.timeline(TIMELINE);
 		return g.finish();
 	}
 </script>
 
 <Seo
 	title="About - Milan Rother"
-	description="My work in numerical simulation, with publications, talks and a timeline."
+	description="How I got from RF circuit design and an analog computer emulator to RapidMoM, SANE and PathSim. My CV, publications and talks."
 	path="/about/"
 />
 
 <Navigation />
+{#snippet prose(segments: TextSegment[])}
+	{#each segments as segment}
+		{#if segment.href}<a href={segment.href}>{segment.text}</a>{:else}{segment.text}{/if}
+	{/each}
+{/snippet}
 <ArticlePage {build}>
 	{#snippet semantic()}
 		<h1>About Milan Rother</h1>
-		{#each PARAGRAPHS as p}
-			<p>{paragraphText(p)}</p>
+		{#each story as p}
+			<p>{@render prose(p)}</p>
 		{/each}
-		<h2>Publications and writing</h2>
-		<ul>
-			{#each content.about.publications as p}
-				<li>{paragraphText(p as ProseParagraph)}</li>
-			{/each}
-		</ul>
-		<h2>Talks</h2>
-		<ul>
-			{#each content.about.talks as t}
-				<li>{paragraphText(t as ProseParagraph)}</li>
-			{/each}
-		</ul>
-		<p><a href="/cv/milan-rother-cv.pdf">Curriculum vitae (PDF)</a></p>
-		<h2>Timeline</h2>
-		<ul>
-			{#each TIMELINE_JSON as entry}
-				<li>
-					<strong>{entry.period}: {entry.heading}.</strong>
-					{entryText(entry)}
-				</li>
-			{/each}
-		</ul>
+		{#each links as link}
+			<a href={link.href}>{link.text}</a>
+		{/each}
+		{#each sections as section}
+			<h2>{section.title}</h2>
+			<ul>
+				{#each section.items as item}
+					<li>{@render prose(item)}</li>
+				{/each}
+			</ul>
+		{/each}
 	{/snippet}
 </ArticlePage>
