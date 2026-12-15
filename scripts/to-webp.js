@@ -27,7 +27,7 @@
  */
 
 import { readdirSync, readFileSync, writeFileSync, rmSync, statSync } from 'fs';
-import { dirname, join, extname } from 'path';
+import { dirname, join, extname, relative, sep } from 'path';
 import { fileURLToPath } from 'url';
 import sharp from 'sharp';
 
@@ -53,6 +53,9 @@ function walk(dir) {
 	);
 }
 
+// Browser URLs use forward slashes on every build host.
+const assetUrl = file => '/' + relative(build, file).split(sep).join('/');
+
 const converted = [];
 let before = 0;
 let after = 0;
@@ -66,6 +69,7 @@ for (const name of DIRS) {
 	} catch {
 		continue;
 	}
+	console.log(`Encoding images in ${name}/`);
 	for (const file of files) {
 		const ext = extname(file).toLowerCase();
 		if (!SOURCES.has(ext)) continue;
@@ -92,8 +96,8 @@ for (const name of DIRS) {
 		after += exists ? 0 : to;
 		if (exists) before -= from;
 		converted.push({
-			from: '/' + file.slice(build.length + 1),
-			to: '/' + out.slice(build.length + 1),
+			from: assetUrl(file),
+			to: assetUrl(out),
 		});
 		rmSync(file);
 	}
