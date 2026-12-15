@@ -26,7 +26,6 @@ const sites = [
 	{ id: 'pysimhub-io', url: 'https://pysimhub.io' },
 	{ id: 'pysimhub-pathsim', url: 'https://pysimhub.io/projects/pathsim/' },
 	{ id: 'rapidpassives-org', url: 'https://rapidpassives.org', darkOnly: true, waitUntil: 'domcontentloaded', timeout: 60000, extraWaitMs: 12000 },
-	{ id: 'rapidmesh-site', url: 'https://mesh.rapidpassives.org', darkOnly: true, waitUntil: 'domcontentloaded', timeout: 60000, extraWaitMs: 12000, zoom: 1.7 },
 	// SANE: ?embed=1 puts the app in showcase mode (small results panel, no
 	// stored session). Without a hash view the splash stays up over the blurred
 	// schematic -- that IS the left tile; #graph auto-enters after the intro.

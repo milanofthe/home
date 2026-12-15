@@ -156,10 +156,10 @@ export const projectSections: { label: string; items: StackPage[] }[] = [
 				links: [{ text: 'Open RapidFEM', href: 'https://fem.rapidpassives.org/' }, github('rapidfem')]
 			},
 			{
-				slug: 'rapidmesh', title: 'RapidMesh', accent: 'rapidpassives',
-				tagline: 'RapidMesh generates surface and tetrahedral meshes from CAD geometry.',
+				slug: 'rapidmesh', title: 'rsmsh', accent: 'rslab',
+				tagline: 'rsmsh generates conforming surface and tetrahedral meshes in Rust.',
 				license: 'AGPL-3.0',
-				src: '/images/rapidmesh-step-part.png',
+				src: '/images/rsmsh.svg',
 				intro: 'Field solvers need a mesh that preserves the interfaces between different materials. For a finite element simulation the tetrahedra on either side of an interface have to agree on every triangle, right down to its three vertices.',
 				sections: [
 					{
@@ -167,12 +167,12 @@ export const projectSections: { label: string; items: StackPage[] }[] = [
 						image: { src: '/images/rapidmesh-luneburg.png', label: 'Luneburg lens', side: 'right' },
 						paragraphs: [
 							'The radial permittivity profile of this Luneburg lens is approximated by seven concentric shells. Meshing the shells independently would give two unrelated triangulations on each interface.',
-							'RapidMesh discretizes the edges first and triangulates each face once. The two adjacent regions then share the same triangles when the mesher fills them with tetrahedra.'
+							'rsmsh discretizes the edges first and triangulates each face once. The two adjacent regions then share the same triangles when the mesher fills them with tetrahedra.'
 						]
 					},
 					{
 						heading: 'From STEP to finite elements',
-						image: { label: 'STEP surface mesh', side: 'left' },
+						image: { src: '/images/rapidmesh-step-part.png', label: 'STEP surface mesh', side: 'left' },
 						paragraphs: [
 							'This is the NIST FTC-10 test part imported from STEP. In a second-order mesh the mid-edge nodes lie on the original curves and surfaces.',
 							'The mesh records which edges and faces belong to a port or boundary and how each element orients them. Those signs enter the assembly of the field equations for edge elements.'
@@ -181,11 +181,11 @@ export const projectSections: { label: string; items: StackPage[] }[] = [
 					{
 						heading: 'History',
 						paragraphs: [
-							{ text: 'My first mesher was a 2D quadtree for a quasi-electrostatic finite volume solver in 2023. In June 2026 I started RapidMesh to replace Gmsh in RapidFEM. The first versions meshed the whole model at once and tried to recover the interfaces afterwards. In September I reversed the order and started with the interfaces.', links: [{ phrase: 'RapidFEM', project: 'rapidfem' }] }
+							{ text: 'My first mesher was a 2D quadtree for a quasi-electrostatic finite volume solver in 2023. In June 2026 I started writing a replacement for Gmsh in RapidFEM. I originally called it RapidMesh. The first versions meshed the whole model at once and tried to recover the interfaces afterwards. In September I reversed the order and started with the interfaces.', links: [{ phrase: 'RapidFEM', project: 'rapidfem' }] }
 						]
 					}
 				],
-				links: [{ text: 'Open RapidMesh', href: 'https://mesh.rapidpassives.org' }, github('rapidmesh')]
+				links: [github('rsmsh')]
 			},
 			{
 				slug: 'rapidpassives', title: 'RapidPassives', accent: 'rapidpassives',

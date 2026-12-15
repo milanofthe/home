@@ -5,6 +5,7 @@ import { readFileSync, writeFileSync } from 'node:fs';
 const repos = new URL('../../', import.meta.url);
 const images = new URL('../static/images/', import.meta.url);
 const sources = {
+	rsmsh: 'rapidmesh-dev/docs/figures/interface.svg',
 	rslab: 'rslab/docs/figures/fill.svg',
 	rsdag: 'rsdag/docs/diagrams/diode.svg',
 	rspool: 'rspool/figures/sections.svg',

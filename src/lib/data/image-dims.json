@@ -191,6 +191,10 @@
 		800,
 		460
 	],
+	"/images/rsmsh.svg": [
+		800,
+		460
+	],
 	"/images/rspool.svg": [
 		800,
 		460
@@ -550,14 +554,6 @@
 	"/screenshots/rapidfem-home.png": [
 		2880,
 		1800
-	],
-	"/screenshots/rapidmesh-site-dark.png": [
-		1271,
-		825
-	],
-	"/screenshots/rapidmesh-site.png": [
-		1271,
-		825
 	],
 	"/screenshots/rapidpassives-org-dark.png": [
 		2880,
