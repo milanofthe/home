@@ -1,43 +1,46 @@
 <script lang="ts">
+	import InlineProse from '$lib/components/InlineProse.svelte';
 	import Navigation from '$lib/components/Navigation.svelte';
 	import Seo from '$lib/components/Seo.svelte';
 	import ArticlePage from '$lib/components/ArticlePage.svelte';
 	import { ArticleGrid } from '$lib/layout/articleLayout';
 	import { getStackPage } from '$lib/content';
+	import { toSegments } from '$lib/content/prose';
 	import { BOOKING_URL, CONTACT_EMAIL } from '$lib/config';
 	import { hero } from '$lib/data/content.json';
 
 	const selected = [
 		{ slug: 'rapidmom', tiles: [
-			{ title: 'PA mesh', src: '/images/rapidmom-block-mesh.png' },
-			{ title: 'Current density', src: '/images/rapidmom-block-current.png' }
+			{ title: '180 GHz amplifier mesh', src: '/images/rapidmom-block-mesh.png' },
+			{ title: 'Amplifier current density', src: '/images/rapidmom-block-current.png' }
 		] },
 		{ slug: 'sane', tiles: [
 			{ title: 'Twin-T filter', src: '/images/sane-twin-t.png', href: 'https://sane.milanrother.com/?theme=dark' },
 			{ title: 'Common-emitter stage', src: '/images/sane-common-emitter.png', href: 'https://sane.milanrother.com/?theme=dark#graph' }
 		] },
 		{ slug: 'pathsim', tiles: [
-			{ title: 'PathSim', src: '/screenshots/pathsim-org.png', href: 'https://pathsim.org/?theme=dark' },
-			{ title: 'Docs', src: '/screenshots/docs-pathsim-org.png', href: 'https://docs.pathsim.org/?theme=dark' }
+			{ title: 'PathSim website', src: '/screenshots/pathsim-org.png', href: 'https://pathsim.org/?theme=dark' },
+			{ title: 'PathSim documentation', src: '/screenshots/docs-pathsim-org.png', href: 'https://docs.pathsim.org/?theme=dark' }
 		] }
 	].map(({ slug, tiles }) => {
 		const { title, accent, tagline } = getStackPage(slug)!;
 		const href = '/stack/' + slug + '/';
-		return { title, accent, tagline, href, tiles: tiles.map(tile => ({ href, accent, ...tile })) };
+		const description = toSegments({ text: tagline, links: [{ phrase: title, project: slug }] });
+		return { title, accent, description, href, tiles: tiles.map(tile => ({ href, accent, ...tile })) };
 	});
 
 	function build(cols: number, cellRatio: number) {
 		const g = new ArticleGrid(cols, 'neutral', 5, cellRatio);
-		g.image('/images/headshot_milan.webp', 'milan.png', 35, 15, { href: '/about/' });
+		g.image('/images/headshot_milan.webp', 'Milan Rother', 35, 15, { href: '/about/' });
 		g.title(hero.heading);
 		g.paragraph(hero.tagline);
 		g.spacer(2);
 		g.anchor('projects');
 		g.sectionHeading('SELECTED PROJECTS', '=');
-		for (const { title, href, accent, tagline, tiles } of selected) {
+		for (const { title, href, accent, description, tiles } of selected) {
 			g.setAccent(accent);
 			g.anchor(title.toLowerCase());
-			g.paragraph([{ text: title, href }, { text: ' / ' + tagline }]);
+			g.paragraph(description);
 			g.projectTiles(tiles);
 			g.cta([{ text: '[ more on ' + title + ' -> ]', href }]);
 			g.spacer();
@@ -59,7 +62,7 @@
 		<p>{hero.tagline}</p>
 		<h2>Selected projects</h2>
 		{#each selected as item}
-			<p><a href={item.href}>{item.title}</a> {item.tagline}</p>
+			<p><InlineProse segments={item.description} /></p>
 		{/each}
 		<a href="/projects/">All projects</a>
 		<h2>Get in touch</h2>

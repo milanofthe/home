@@ -8,7 +8,7 @@ The site uses SvelteKit, TypeScript and Tailwind CSS. The character grid renders
 
 Run `npm ci` and `npm run dev` to start the local server. Run `npm run check` and `npm run check-accents` to check the source and the project palette.
 
-The project articles live in `src/content/stack/`. Run `npm run image-dims` after adding or replacing images. Run `npm run build` to generate the static site in `build/`.
+The project tiles and detail pages share their content in `src/lib/content/index.ts`. The biography and timeline live in `src/lib/data/content.json`. Run `npm run image-dims` after adding or replacing images. Run `npm run build` to generate the static site in `build/`.
 
 GitHub Actions deploys the site to GitHub Pages on pushes to `main`.
 

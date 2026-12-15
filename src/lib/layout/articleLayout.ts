@@ -300,13 +300,6 @@ export class ArticleGrid {
 		this.row += 2;
 	}
 
-	// Subheading, on the same axis as the prose under it.
-	heading(text: string) {
-		this.placeLine(this.row, this.alignCol(this.textCol, this.textWidth, text.length),
-			text, this.accent.heading);
-		this.row += 2;
-	}
-
 	// Left edge of a line of `len` characters inside the box [col, col+width),
 	// under the current alignment. Centred is the page default -- the landing sets
 	// every line on its own centre axis and the article pages follow it; a column
@@ -585,14 +578,6 @@ export class ArticleGrid {
 		}
 	}
 
-	// List item with a "- " bullet, wrapped with hanging indent.
-	listItem(segments: string | TextSegment[]) {
-		this.placeLine(this.row, this.textCol, '-', this.accent.heading);
-		const segs: TextSegment[] = typeof segments === 'string' ? [{ text: segments }] : segments;
-		const lines = this.paragraph(segs, this.textWidth - 2, this.textCol + 2, this.row);
-		this.row += lines;
-	}
-
 	// --- frames ---
 
 	private buildFrameTop(w: number, label: string): string {
@@ -655,32 +640,6 @@ export class ArticleGrid {
 			this.row += height + 3 + (lines ? lines + 2 : 0);
 		}
 		this.setAccent(previous);
-	}
-
-	// A row of figures that belong together, drawn on one baseline. The declared
-	// widths divide the measure, so two pictures of different proportions can be
-	// given matching heights by writing the wider one wider.
-	imageRow(images: (TimelineImage & { w: number; h: number })[]) {
-		// A single figure, or a grid too narrow for two columns (a phone): one per
-		// band, each at the full measure, rather than side by side at half of it.
-		if (images.length === 1 || !this.twoCol) {
-			for (const im of images) this.image(im.src, im.label, im.w, im.h, im);
-			return;
-		}
-		const gaps = TILE_GAP * (images.length - 1);
-		const declared = images.reduce((sum, im) => sum + im.w, 0);
-		const scale = Math.min(1, (this.contentWidth - gaps) / declared);
-		const widths = images.map(im => Math.max(8, Math.floor(im.w * scale)));
-		const total = widths.reduce((a, b) => a + b, 0) + gaps;
-		let col = this.startCol + Math.floor((this.contentWidth - total) / 2);
-		let bandRows = 0;
-		images.forEach((im, index) => {
-			const rows = this.imageRows(im.src, widths[index] - 2, im.h);
-			this.drawFrame(this.row, col, widths[index], rows, im.label, im.src, im);
-			bandRows = Math.max(bandRows, rows);
-			col += widths[index] + TILE_GAP;
-		});
-		this.row += bandRows + 3;
 	}
 
 	image(src: string, label: string, w: number, h: number, opts?: { href?: string; fit?: 'cover' | 'contain'; background?: string }) {
@@ -784,7 +743,7 @@ export class ArticleGrid {
 			}
 		};
 
-		centered('Book a call directly, write me, or use the form below.', 'content');
+		centered('You can book a call or send me a message.', 'content');
 		this.spacer();
 
 		const booking = '[ Book an intro call -> ]';

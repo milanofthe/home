@@ -4,45 +4,22 @@
 	import ArticlePage from '$lib/components/ArticlePage.svelte';
 	import { ArticleGrid, type ArticleResult } from '$lib/layout/articleLayout';
 	import { getStackPage } from '$lib/content';
-	import { blocksToHtml } from '$lib/content/markdown';
-	import { renderBlocks } from '$lib/content/render';
 
 	let { data } = $props();
-
 	let page = $derived(getStackPage(data.slug)!);
-
-	// frontmatter link format: "label|url"
-	function fmLink(value: string | undefined): { label: string; href: string } | null {
-		if (!value) return null;
-		const [label, href] = value.split('|');
-		return href ? { label: label.trim(), href: href.trim() } : null;
-	}
 
 	let build = $derived((cols: number, cellRatio: number): ArticleResult => {
 		const g = new ArticleGrid(cols, page.accent, 6, cellRatio);
-		const fm = page.doc.frontmatter;
-
-		g.linkLine('[ <- back ]', '/projects/', 'link');
+		g.linkLine('[ <- All projects ]', '/projects/', 'link');
 		g.spacer();
 		g.title(page.title, page.tagline);
-		g.metaLine(`${page.group}  /  ${fm.license ?? ''}`);
+		if (page.license) g.metaLine(page.license);
+		g.cta(page.links.map(({ text, href }) => ({ text: '[ ' + text + ' -> ]', href })));
 		g.spacer();
-
-		renderBlocks(g, page.doc.blocks);
-
-		// external links
-		const site = fmLink(fm.site);
-		const repo = fmLink(fm.repo);
-		if (site) g.linkLine(site.label, site.href);
-		if (repo) g.linkLine(repo.label, repo.href);
-
-		// Project links
-		g.spacer();
-		const ctas = [fmLink(fm.cta1), fmLink(fm.cta2)].filter(Boolean) as { label: string; href: string }[];
-		if (ctas.length > 0) {
-			g.cta(ctas.map(c => ({ text: c.label, href: c.href })));
-		}
-		g.spacer();
+		g.paragraph(page.intro);
+		g.image(page.src, page.label, 76, 18, { fit: 'contain' });
+		g.paragraph(page.example);
+		if (page.code) g.codeBlock(page.code.source, page.code.language);
 		return g.finish();
 	});
 </script>
@@ -56,9 +33,16 @@
 <Navigation />
 <ArticlePage {build}>
 	{#snippet semantic()}
+		<a href="/projects/">All projects</a>
 		<h1>{page.title}</h1>
 		<p>{page.tagline}</p>
-		<!-- eslint-disable-next-line svelte/no-at-html-tags: own build-time content -->
-		{@html blocksToHtml(page.doc.blocks)}
+		{#if page.license}<p>{page.license}</p>{/if}
+		{#each page.links as link}
+			<a href={link.href}>{link.text}</a>
+		{/each}
+		<p>{page.intro}</p>
+		<img src={page.src} alt={page.label} />
+		<p>{page.example}</p>
+		{#if page.code}<pre><code>{page.code.source}</code></pre>{/if}
 	{/snippet}
 </ArticlePage>

@@ -11,7 +11,6 @@ export interface ProseLink {
 export type ProseParagraph = string | { text: string; links?: ProseLink[] };
 
 export function accentFor(project?: string): AccentKey {
-	if (project === 'rspool' || project === 'rsprobe' || project === 'vectfit') return 'rslab';
 	return (project && getStackPage(project)?.accent) || accentKey(project);
 }
 
