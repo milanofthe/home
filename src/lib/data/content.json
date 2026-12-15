@@ -68,7 +68,7 @@
 				"images": [
 					{
 						"src": "/images/rsprobe.svg",
-						"label": "Nested timing scopes",
+						"label": "Worker trace and scope record",
 						"project": "rsprobe",
 						"fit": "contain"
 					},

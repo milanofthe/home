@@ -384,7 +384,7 @@ export const projectSections: { label: string; items: StackPage[] }[] = [
 						heading: 'Fill during elimination',
 						image: { label: 'Fill during factorization' },
 						paragraphs: [
-							'The five-point stencil on this 4 by 4 grid gives a matrix with 64 nonzeros. With the nodes numbered row by row, the lower triangular factor has 40 entries in the original positions and 27 new entries from fill-in.',
+							'The five-point stencil on this 4 by 4 grid gives a matrix with 64 nonzeros. The lower triangle contains 40 of them. Numbering the nodes row by row adds 27 entries during factorization. Approximate minimum degree ordering brings that down to 18.',
 							'Eliminating a node couples its remaining neighbors to one another. The order of elimination determines how many extra entries appear in the factors.'
 						]
 					},
@@ -453,7 +453,7 @@ export const projectSections: { label: string; items: StackPage[] }[] = [
 						heading: 'Two jobs on four threads',
 						image: { label: 'Nested work on four threads' },
 						paragraphs: [
-							'Here the outer section splits four threads between two tasks. Each task can use two threads, including its own. Small sections run on the calling thread when dispatching work would cost more than it saves.'
+							'Each of the two outer tasks has four pieces of work at 3 microseconds apiece. With the estimates from Dispatch::assumed(4), a single task takes 8 microseconds on four threads. When both tasks run together, they get two threads each and take 9 microseconds in parallel, excluding the outer dispatch.'
 						]
 					},
 					{
@@ -476,9 +476,9 @@ export const projectSections: { label: string; items: StackPage[] }[] = [
 				sections: [
 					{
 						heading: 'One solve on four threads',
-						image: { label: 'Timing scopes for 2,000 inputs' },
+						image: { label: 'Worker trace and aggregated scope record' },
 						paragraphs: [
-							'This example uses 2,000 inputs and four threads. The solve includes five iterations. In the pairs phase, the caller and three workers accumulate four million differences in a single task node.'
+							'This example uses 2,000 inputs and four threads. In the pairs phase, the caller and three workers each compute a million differences. The four calls overlap. The record lists 356.9 microseconds on the caller and a total of 1,083.4 microseconds across the workers under the same task node.'
 						]
 					},
 					{

@@ -1,34 +1,108 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="800" height="460" viewBox="0 0 800 460" role="img" aria-labelledby="title desc">
-  <title id="title">Conforming tetrahedral meshes at a shared interface</title>
-  <desc id="desc">The two regions are shown apart. Three tetrahedra on each side meet at the same three triangles. Dashed lines connect corresponding vertices.</desc>
+  <title id="title">Bottom-up meshing of two regions with a curved interface</title>
+  <desc id="desc">The interface has sixteen nodes on its perimeter and eight interior nodes. Its thirty triangles are the common boundary of the blue and amber regions, shown apart on the right.</desc>
   <defs>
-    <g id="interface">
-      <path d="M270 40L168 334L364 400Z" fill-opacity="0.22"/>
-      <path d="M270 40L267 258L168 334M267 258L364 400" fill="none"/>
-      <g stroke="none">
-        <circle cx="270" cy="40" r="8"/>
-        <circle cx="168" cy="334" r="8"/>
-        <circle cx="364" cy="400" r="8"/>
-        <circle cx="267" cy="258" r="8"/>
-      </g>
-    </g>
+  <g id="shell" stroke="#808080" fill="none" stroke-width="1.7" stroke-opacity=".62">
+  <path d="M0,-64L29,-55L58,-46L87,-37L116,-28L145,-19L220,-85L191,-94L162,-103L133,-112L104,-121L75,-130ZM0,64L29,73L58,82L87,91L116,100L145,109L220,43L191,34L162,25L133,16L104,7L75,-2ZM0,64L0,-64M145,109L145,-19M220,43L220,-85"/>
+  <path stroke-dasharray="5 6" d="M75,-2L75,-130"/></g>
+  <g id="surface">
+  <g stroke="#22c55e" fill="#22c55e">
+  <path fill-opacity=".21" d="M0,0L29,-11L58,-12L87,-3L116,16L145,45L220,-21L191,-50L162,-69L133,-78L104,-77L75,-66Z"/>
+  <path fill-opacity=".09" stroke="none" d="M0,0L29,-11L54,-33Z M25,-22L50,-44L79,-55Z M50,-44L79,-55L104,-77Z M29,-11L54,-33L83,-34Z M54,-33L83,-34L108,-56Z M79,-55L104,-77L133,-78Z M58,-12L87,-3L112,-25Z M83,-34L108,-56L137,-47Z M108,-56L137,-47L162,-69Z M87,-3L112,-25L141,-6Z M112,-25L141,-6L166,-28Z M137,-47L162,-69L191,-50Z M116,16L145,45L170,23Z M141,-6L166,-28L195,1Z M166,-28L195,1L220,-21Z"/>
+  <path fill="none" d="M29,-11L0,0L25,-22 M0,0L54,-33 M54,-33L25,-22L50,-44 M25,-22L79,-55 M79,-55L50,-44L75,-66 M50,-44L104,-77 M104,-77L75,-66 M58,-12L29,-11L54,-33 M29,-11L83,-34 M83,-34L54,-33L79,-55 M54,-33L108,-56 M108,-56L79,-55L104,-77 M79,-55L133,-78 M133,-78L104,-77 M87,-3L58,-12L83,-34 M58,-12L112,-25 M112,-25L83,-34L108,-56 M83,-34L137,-47 M137,-47L108,-56L133,-78 M108,-56L162,-69 M162,-69L133,-78 M116,16L87,-3L112,-25 M87,-3L141,-6 M141,-6L112,-25L137,-47 M112,-25L166,-28 M166,-28L137,-47L162,-69 M137,-47L191,-50 M191,-50L162,-69 M145,45L116,16L141,-6 M116,16L170,23 M145,45L170,23 M170,23L141,-6L166,-28 M141,-6L195,1 M170,23L195,1 M195,1L166,-28L191,-50 M166,-28L220,-21 M220,-21L191,-50 M195,1L220,-21"/>
+  </g>
+  <g stroke="none" fill="#22c55e">
+  <circle cx="0" cy="0" r="3.9"/>
+  <circle cx="29" cy="-11" r="3.9"/>
+  <circle cx="58" cy="-12" r="3.9"/>
+  <circle cx="87" cy="-3" r="3.9"/>
+  <circle cx="116" cy="16" r="3.9"/>
+  <circle cx="145" cy="45" r="3.9"/>
+  <circle cx="25" cy="-22" r="3.9"/>
+  <circle cx="54" cy="-33" r="3.9"/>
+  <circle cx="83" cy="-34" r="3.9"/>
+  <circle cx="112" cy="-25" r="3.9"/>
+  <circle cx="141" cy="-6" r="3.9"/>
+  <circle cx="170" cy="23" r="3.9"/>
+  <circle cx="50" cy="-44" r="3.9"/>
+  <circle cx="79" cy="-55" r="3.9"/>
+  <circle cx="108" cy="-56" r="3.9"/>
+  <circle cx="137" cy="-47" r="3.9"/>
+  <circle cx="166" cy="-28" r="3.9"/>
+  <circle cx="195" cy="1" r="3.9"/>
+  <circle cx="75" cy="-66" r="3.9"/>
+  <circle cx="104" cy="-77" r="3.9"/>
+  <circle cx="133" cy="-78" r="3.9"/>
+  <circle cx="162" cy="-69" r="3.9"/>
+  <circle cx="191" cy="-50" r="3.9"/>
+  <circle cx="220" cy="-21" r="3.9"/>
+  </g>
+  </g>
+  <path id="arrow" d="M-11 0H11M4 -7L11 0L4 7" fill="none" stroke="#808080" stroke-width="3"/>
   </defs>
-  <path d="M270 40l260 20M168 334l260 20M364 400l260 20M267 258l260 20"
-        fill="none" stroke="#808080" stroke-width="3" stroke-dasharray="8 8"/>
-  <g stroke-width="3.5" stroke-linejoin="round">
-    <g fill="#3b82f6" stroke="#3b82f6">
-      <path d="M270 40L42 172L168 334Z" fill-opacity="0.08"/>
-      <path d="M42 172L168 334L364 400Z" fill-opacity="0.10" stroke="none"/>
-      <path d="M42 172L364 400" fill="none" stroke-opacity="0.35"/>
-      <use href="#interface"/>
-      <circle cx="42" cy="172" r="8" stroke="none"/>
-    </g>
-    <g transform="translate(260 20)" fill="#06b6d4" stroke="#06b6d4">
-      <path d="M270 40L498 244L364 400Z" fill-opacity="0.08"/>
-      <path d="M498 244L168 334L364 400Z" fill-opacity="0.10" stroke="none"/>
-      <path d="M498 244L168 334" fill="none" stroke-opacity="0.35"/>
-      <use href="#interface"/>
-      <circle cx="498" cy="244" r="8" stroke="none"/>
-    </g>
+  <g stroke-linejoin="round" stroke-linecap="round" stroke-width="2">
+  <g transform="translate(22 234)">
+  <use href="#shell"/>
+  <path d="M0 0Q72.5 -40 145 45L220 -21Q147.5 -106 75 -66Z" fill="#22c55e" fill-opacity=".07" stroke="#22c55e" stroke-width="3"/>
+  <g stroke="none" fill="#22c55e">
+  <circle cx="0" cy="0" r="5.2"/>
+  <circle cx="29" cy="-11" r="5.2"/>
+  <circle cx="58" cy="-12" r="5.2"/>
+  <circle cx="87" cy="-3" r="5.2"/>
+  <circle cx="116" cy="16" r="5.2"/>
+  <circle cx="145" cy="45" r="5.2"/>
+  <circle cx="25" cy="-22" r="5.2"/>
+  <circle cx="170" cy="23" r="5.2"/>
+  <circle cx="50" cy="-44" r="5.2"/>
+  <circle cx="195" cy="1" r="5.2"/>
+  <circle cx="75" cy="-66" r="5.2"/>
+  <circle cx="104" cy="-77" r="5.2"/>
+  <circle cx="133" cy="-78" r="5.2"/>
+  <circle cx="162" cy="-69" r="5.2"/>
+  <circle cx="191" cy="-50" r="5.2"/>
+  <circle cx="220" cy="-21" r="5.2"/>
+  </g>
+  </g>
+  <g transform="translate(289 234)">
+  <use href="#shell"/>
+  <use href="#surface"/>
+  </g>
+  <g transform="translate(556 234)">
+  <g transform="translate(0 48)">
+  <g stroke="#3b82f6" fill="#3b82f6">
+  <path fill-opacity=".12" d="M0,64L29,73L58,82L87,91L116,100L145,109L145,45L116,16L87,-3L58,-12L29,-11L0,0Z"/>
+  <path fill-opacity=".09" stroke="none" d="M0,64L29,73L29,31Z M0,32L0,0L29,-11Z M29,73L29,31L58,35Z M29,31L58,35L58,-12Z M58,82L87,91L87,44Z M58,35L58,-12L87,-3Z M87,91L87,44L116,58Z M87,44L116,58L116,16Z M116,100L145,109L145,77Z M116,58L116,16L145,45Z"/>
+  <path fill="none" d="M29,73L0,64L0,32 M0,64L29,31 M29,31L0,32L0,0 M0,32L29,-11 M29,-11L0,0 M58,82L29,73L29,31 M29,73L58,35 M58,35L29,31L29,-11 M29,31L58,-12 M58,-12L29,-11 M87,91L58,82L58,35 M58,82L87,44 M87,44L58,35L58,-12 M58,35L87,-3 M87,-3L58,-12 M116,100L87,91L87,44 M87,91L116,58 M116,58L87,44L87,-3 M87,44L116,16 M116,16L87,-3 M145,109L116,100L116,58 M116,100L145,77 M145,109L145,77 M145,77L116,58L116,16 M116,58L145,45 M145,45L116,16 M145,77L145,45"/>
+  <path fill-opacity=".22" d="M145,109L170,87L195,65L220,43L220,-21L195,1L170,23L145,45Z"/>
+  <path fill-opacity=".09" stroke="none" d="M145,109L170,87L170,55Z M145,77L145,45L170,23Z M170,87L170,55L195,33Z M170,55L195,33L195,1Z M195,65L220,43L220,11Z M195,33L195,1L220,-21Z"/>
+  <path fill="none" d="M170,87L145,109L145,77 M145,109L170,55 M170,55L145,77L145,45 M145,77L170,23 M170,23L145,45 M195,65L170,87L170,55 M170,87L195,33 M195,33L170,55L170,23 M170,55L195,1 M195,1L170,23 M220,43L195,65L195,33 M195,65L220,11 M220,43L220,11 M220,11L195,33L195,1 M195,33L220,-21 M220,-21L195,1 M220,11L220,-21"/>
+  </g>
+  <use href="#surface"/></g>
+  <path stroke-dasharray="4 5" stroke="#808080" d="M0 -48v96 M29 -59v96 M58 -60v96 M87 -51v96 M116 -32v96 M145 -3v96 M220 -69v96"/>
+  <g transform="translate(0 -48)">
+  <g stroke="#f59e0b" fill="#f59e0b">
+  <path fill-opacity=".12" d="M0,0L29,-11L58,-12L87,-3L116,16L145,45L145,-19L116,-28L87,-37L58,-46L29,-55L0,-64Z"/>
+  <path fill-opacity=".09" stroke="none" d="M0,0L29,-11L29,-33Z M0,-32L0,-64L29,-55Z M29,-11L29,-33L58,-29Z M29,-33L58,-29L58,-46Z M58,-12L87,-3L87,-20Z M58,-29L58,-46L87,-37Z M87,-3L87,-20L116,-6Z M87,-20L116,-6L116,-28Z M116,16L145,45L145,13Z M116,-6L116,-28L145,-19Z"/>
+  <path fill="none" d="M29,-11L0,0L0,-32 M0,0L29,-33 M29,-33L0,-32L0,-64 M0,-32L29,-55 M29,-55L0,-64 M58,-12L29,-11L29,-33 M29,-11L58,-29 M58,-29L29,-33L29,-55 M29,-33L58,-46 M58,-46L29,-55 M87,-3L58,-12L58,-29 M58,-12L87,-20 M87,-20L58,-29L58,-46 M58,-29L87,-37 M87,-37L58,-46 M116,16L87,-3L87,-20 M87,-3L116,-6 M116,-6L87,-20L87,-37 M87,-20L116,-28 M116,-28L87,-37 M145,45L116,16L116,-6 M116,16L145,13 M145,45L145,13 M145,13L116,-6L116,-28 M116,-6L145,-19 M145,-19L116,-28 M145,13L145,-19"/>
+  <path fill-opacity=".22" d="M145,45L170,23L195,1L220,-21L220,-85L195,-63L170,-41L145,-19Z"/>
+  <path fill-opacity=".09" stroke="none" d="M145,45L170,23L170,-9Z M145,13L145,-19L170,-41Z M170,23L170,-9L195,-31Z M170,-9L195,-31L195,-63Z M195,1L220,-21L220,-53Z M195,-31L195,-63L220,-85Z"/>
+  <path fill="none" d="M170,23L145,45L145,13 M145,45L170,-9 M170,-9L145,13L145,-19 M145,13L170,-41 M170,-41L145,-19 M195,1L170,23L170,-9 M170,23L195,-31 M195,-31L170,-9L170,-41 M170,-9L195,-63 M195,-63L170,-41 M220,-21L195,1L195,-31 M195,1L220,-53 M220,-21L220,-53 M220,-53L195,-31L195,-63 M195,-31L220,-85 M220,-85L195,-63 M220,-53L220,-85"/>
+  </g>
+  <g stroke="#f59e0b" fill="#f59e0b">
+  <path fill-opacity=".21" d="M0,-64L29,-55L58,-46L87,-37L116,-28L145,-19L220,-85L191,-94L162,-103L133,-112L104,-121L75,-130Z"/>
+  <path fill-opacity=".09" stroke="none" d="M0,-64L29,-55L54,-77Z M25,-86L50,-108L79,-99Z M50,-108L79,-99L104,-121Z M29,-55L54,-77L83,-68Z M54,-77L83,-68L108,-90Z M79,-99L104,-121L133,-112Z M58,-46L87,-37L112,-59Z M83,-68L108,-90L137,-81Z M108,-90L137,-81L162,-103Z M87,-37L112,-59L141,-50Z M112,-59L141,-50L166,-72Z M137,-81L162,-103L191,-94Z M116,-28L145,-19L170,-41Z M141,-50L166,-72L195,-63Z M166,-72L195,-63L220,-85Z"/>
+  <path fill="none" d="M29,-55L0,-64L25,-86 M0,-64L54,-77 M54,-77L25,-86L50,-108 M25,-86L79,-99 M79,-99L50,-108L75,-130 M50,-108L104,-121 M104,-121L75,-130 M58,-46L29,-55L54,-77 M29,-55L83,-68 M83,-68L54,-77L79,-99 M54,-77L108,-90 M108,-90L79,-99L104,-121 M79,-99L133,-112 M133,-112L104,-121 M87,-37L58,-46L83,-68 M58,-46L112,-59 M112,-59L83,-68L108,-90 M83,-68L137,-81 M137,-81L108,-90L133,-112 M108,-90L162,-103 M162,-103L133,-112 M116,-28L87,-37L112,-59 M87,-37L141,-50 M141,-50L112,-59L137,-81 M112,-59L166,-72 M166,-72L137,-81L162,-103 M137,-81L191,-94 M191,-94L162,-103 M145,-19L116,-28L141,-50 M116,-28L170,-41 M145,-19L170,-41 M170,-41L141,-50L166,-72 M141,-50L195,-63 M170,-41L195,-63 M195,-63L166,-72L191,-94 M166,-72L220,-85 M220,-85L191,-94 M195,-63L220,-85"/>
+  </g>
+  <path stroke="#22c55e" fill="none" stroke-width="3" d="M0,0L29,-11L58,-12L87,-3L116,16L145,45L220,-21"/>
+  </g>
+  </g>
+  <use href="#arrow" x="264" y="243"/><use href="#arrow" x="530" y="243"/></g>
+  <g fill="#808080" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-size="21" font-weight="bold">
+  <text x="132" y="35">1D  Edges</text>
+  <text x="132" y="444" font-size="18" font-weight="normal" font-family="Consolas, DejaVu Sans Mono, monospace">16 boundary nodes</text>
+  <text x="399" y="35">2D  Interface</text>
+  <text x="399" y="444" font-size="18" font-weight="normal" font-family="Consolas, DejaVu Sans Mono, monospace">30 triangles</text>
+  <text x="666" y="35">3D  Volumes</text>
+  <text x="666" y="444" font-size="18" font-weight="normal" font-family="Consolas, DejaVu Sans Mono, monospace">2 x 180 tets</text>
   </g>
 </svg>
