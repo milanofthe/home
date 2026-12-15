@@ -291,15 +291,7 @@
 		1380,
 		455
 	],
-	"/images/timeline/lti-frequency.png": [
-		1240,
-		1753
-	],
 	"/images/timeline/lti-manuscript.png": [
-		1240,
-		1753
-	],
-	"/images/timeline/lti-transient.png": [
 		1240,
 		1753
 	],
@@ -374,6 +366,22 @@
 	"/images/timeline/slime.png": [
 		1105,
 		794
+	],
+	"/images/timeline/tutorial-bode.png": [
+		1672,
+		1486
+	],
+	"/images/timeline/tutorial-phasor.png": [
+		836,
+		796
+	],
+	"/images/timeline/tutorial-resonance.png": [
+		2006,
+		728
+	],
+	"/images/timeline/tutorial-step.png": [
+		1672,
+		668
 	],
 	"/images/timeline/van-der-pol.png": [
 		1024,

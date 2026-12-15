@@ -1020,22 +1020,36 @@
 				]
 			},
 			{
-				"period": "2021",
+				"period": "May 2021",
 				"heading": "Animations for my tutorials",
 				"images": [
 					{
-						"src": "/images/timeline/lti-transient.png",
+						"src": "/images/timeline/tutorial-phasor.png",
+						"label": "Rotating phasor",
+						"fit": "contain",
+						"background": "#ffffff",
+						"href": "/images/timeline/tutorial-phasor.png"
+					},
+					{
+						"src": "/images/timeline/tutorial-bode.png",
+						"label": "Frequency sweep and Bode plot",
+						"fit": "contain",
+						"background": "#ffffff",
+						"href": "/images/timeline/tutorial-bode.png"
+					},
+					{
+						"src": "/images/timeline/tutorial-resonance.png",
+						"label": "Poles and resonance",
+						"fit": "contain",
+						"background": "#ffffff",
+						"href": "/images/timeline/tutorial-resonance.png"
+					},
+					{
+						"src": "/images/timeline/tutorial-step.png",
 						"label": "Step response",
 						"fit": "contain",
 						"background": "#ffffff",
-						"href": "https://github.com/milanofthe/lti-manuscript-en"
-					},
-					{
-						"src": "/images/timeline/lti-frequency.png",
-						"label": "Frequency response",
-						"fit": "contain",
-						"background": "#ffffff",
-						"href": "https://github.com/milanofthe/lti-manuscript-en"
+						"href": "/images/timeline/tutorial-step.png"
 					}
 				],
 				"body": [
