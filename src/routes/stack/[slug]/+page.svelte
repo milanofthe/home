@@ -31,7 +31,7 @@
 		for (const { heading, image, comparison, paragraphs, code } of sections) {
 			g.sectionHeading(heading);
 			if (comparison) {
-				g.projectTiles(comparison.map(item => ({ ...item, href: item.src, accent: page.accent })), besideTextRows);
+				g.projectTiles(comparison.map(item => ({ ...item, href: item.src, accent: page.accent })), figureRows);
 			}
 			if (image?.side) {
 				g.imageWithText(image.side, image.src, image.label, 46, besideTextRows, paragraphs, { href: image.src, fit: 'contain' });

@@ -107,6 +107,38 @@
 		1021,
 		760
 	],
+	"/images/rapidmom/balun-code.png": [
+		1080,
+		1080
+	],
+	"/images/rapidmom/balun-device.png": [
+		1080,
+		1080
+	],
+	"/images/rapidmom/balun-solve.png": [
+		1080,
+		1080
+	],
+	"/images/rapidmom/integral-equation.png": [
+		1080,
+		1080
+	],
+	"/images/rapidmom/siw-code.png": [
+		1080,
+		1080
+	],
+	"/images/rapidmom/siw-device.png": [
+		1080,
+		1080
+	],
+	"/images/rapidmom/siw-solve.png": [
+		1080,
+		1080
+	],
+	"/images/rapidmom/vias.png": [
+		1080,
+		1080
+	],
 	"/images/rapidmom-block-current.png": [
 		1600,
 		1110

@@ -40,14 +40,33 @@ export const projectSections: { label: string; items: StackPage[] }[] = [
 				tagline: 'RapidMoM computes S-parameters and current densities for planar RF layouts.',
 				license: 'Proprietary',
 				src: '/images/rapidmom-block-current.png',
-				intro: 'The transistors in a power amplifier are connected by quite a bit of metal. At 180 GHz even the supply lines and the ground are part of the RF circuit. RapidMoM extracts the passive network from the GDS layout and the process stack and writes it to a Touchstone file for circuit simulation.',
+				intro: 'At 180 GHz the supply lines and the ground of a power amplifier are very much part of the RF circuit. RapidMoM extracts the passive network between the transistors and pads from the GDS layout and the process stack. The resulting Touchstone file goes back into the circuit simulation.',
 				sections: [
 					{
 						heading: 'A 180 GHz power amplifier',
 						image: { src: '/images/rapidmom-block.png', label: 'Mesh, charge and current' },
 						paragraphs: [
 							'This four-way power amplifier comes from an open IHP SG13G2 tape-out. The mesh covers every metal layer. With a port at each transistor terminal and pad the model has 56 ports and 230,945 unknowns.',
-							'The plots show the charge and current densities for an excitation at W2 at 180 GHz. Both scales span seven decades. On 16 threads of an AMD EPYC 9B14 the initial setup took 227 s and each frequency took 1,404 s. Peak memory use was 63 GB.'
+							'The plots show the charge and current densities with port W2 driven at 180 GHz. Both scales span seven decades. The solve took 27 minutes including setup on 16 threads of an AMD EPYC 9B14. Peak memory use was 63 GB.'
+						]
+					},
+					{
+						heading: 'From layout to S-parameters',
+						comparison: [
+							{ title: 'The integral equation', src: '/images/rapidmom/integral-equation.png' },
+							{ title: 'A via between two layers', src: '/images/rapidmom/vias.png' }
+						],
+						paragraphs: [
+							'RapidMoM solves the mixed-potential integral equation on the metal surfaces using the Method of Moments. The dielectric layers and the ground enter through the Green\'s functions. Only the conductors need a mesh.',
+							'Each interior edge carries a current and each cell carries a charge. A via adds one vertical current between the cells at its ends. Keeping charge as a separate unknown lets us solve the same equations at DC by setting the frequency to zero.',
+							'At each frequency block GMRES solves for all port excitations together. Driving one port with 1 V and shorting the others gives one column of the admittance matrix Y. The S-parameters follow from Y and the port reference impedances.'
+						]
+					},
+					{
+						heading: 'Solving the linear system',
+						paragraphs: [
+							'Nearby parts of the layout couple through dense matrix blocks. For well separated parts, adaptive cross approximation constructs low-rank factors from a few rows and columns. A hierarchical LU factorization of the full operator, including the far blocks, preconditions GMRES.',
+							'The nonzero frequencies share the cluster tree and matching for the preconditioner. The DC point has its own analysis. Each frequency gets a separate factorization in double precision.'
 						]
 					},
 					{
@@ -77,10 +96,26 @@ export const projectSections: { label: string; items: StackPage[] }[] = [
 						]
 					},
 					{
-						heading: 'The solver',
+						heading: 'A balun and a waveguide',
+						comparison: [
+							{ title: 'D-band balun at 155 GHz', src: '/images/rapidmom/balun-device.png' },
+							{ title: 'Waveguide at 15 GHz', src: '/images/rapidmom/siw-device.png' }
+						],
 						paragraphs: [
-							'RapidMoM uses the full-wave Method of Moments for planar conductors in layered media. The Green\'s functions account for the substrate and the dielectric layers, so only the conductors need a mesh. Each port excitation gives another right hand side for the same matrix.',
-							'A hierarchical matrix stores the interactions between distant parts of the layout in compressed form. An approximate LU factorization of the entire matrix preconditions GMRES. The cluster tree stays the same throughout the sweep, while the factors change with frequency.'
+							{
+								text: 'The D-band balun has three ports on the IHP SG13G2 stack. The sweep covers 10 to 200 GHz. [ solve ] [ Python ]',
+								links: [
+									{ phrase: '[ solve ]', href: '/images/rapidmom/balun-solve.png' },
+									{ phrase: '[ Python ]', href: '/images/rapidmom/balun-code.png' }
+								]
+							},
+							{
+								text: 'Two rows of vias form the side walls of the substrate-integrated waveguide. The sweep covers 10 to 20 GHz. [ solve ] [ Python ]',
+								links: [
+									{ phrase: '[ solve ]', href: '/images/rapidmom/siw-solve.png' },
+									{ phrase: '[ Python ]', href: '/images/rapidmom/siw-code.png' }
+								]
+							}
 						]
 					},
 					{
@@ -92,7 +127,7 @@ export const projectSections: { label: string; items: StackPage[] }[] = [
 					{
 						heading: 'History',
 						paragraphs: [
-							{ text: 'The first prototypes of a 2D Method of Moments solver date back to March 2026. By June there was demand for a MoM solver for planar RF layouts, so I picked up the prototypes again. That was the start of RapidMoM. The mesher RapidMesh and the linear algebra library RSLAB grew alongside it.', links: [{ phrase: 'RapidMesh', project: 'rapidmesh' }, { phrase: 'RSLAB', project: 'rslab' }] },
+							{ text: 'The first prototypes of a 2D Method of Moments solver date back to March 2026. Demand for a MoM solver for planar RF layouts got development going in June. RapidMoM, its mesher RapidMesh and the linear algebra library RSLAB grew together from there.', links: [{ phrase: 'RapidMesh', project: 'rapidmesh' }, { phrase: 'RSLAB', project: 'rslab' }] },
 							'In July 2026 we started a joint evaluation with RapidRF. We compared RapidMoM with Momentum and finite element simulations on a set of RapidRF test structures in IHP SG13G2.'
 						]
 					}
