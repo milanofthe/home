@@ -215,6 +215,14 @@
 		902,
 		1181
 	],
+	"/images/timeline/analog-computer.png": [
+		1050,
+		591
+	],
+	"/images/timeline/analog-oscillator.png": [
+		1584,
+		784
+	],
 	"/images/timeline/ba-passivity.png": [
 		920,
 		1308
@@ -223,9 +231,17 @@
 		922,
 		1308
 	],
+	"/images/timeline/bouncing-ball.png": [
+		1024,
+		576
+	],
 	"/images/timeline/collisions.png": [
 		900,
 		900
+	],
+	"/images/timeline/fdtd-reflector.png": [
+		1133,
+		647
 	],
 	"/images/timeline/fdtd.png": [
 		796,
@@ -279,6 +295,14 @@
 		1600,
 		1067
 	],
+	"/images/timeline/micir-bode.png": [
+		2560,
+		1920
+	],
+	"/images/timeline/musen-2025.png": [
+		1080,
+		1080
+	],
 	"/images/timeline/netsynth-cauer.png": [
 		1400,
 		1050
@@ -286,6 +310,10 @@
 	"/images/timeline/pathsim-2023.png": [
 		1300,
 		1040
+	],
+	"/images/timeline/pathsim-history.png": [
+		1100,
+		623
 	],
 	"/images/timeline/qesfvm-field.png": [
 		1023,
@@ -314,6 +342,10 @@
 	"/images/timeline/slime.png": [
 		1105,
 		794
+	],
+	"/images/timeline/van-der-pol.png": [
+		1024,
+		576
 	],
 	"/images/timeline/vf-freq.png": [
 		3000,

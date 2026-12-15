@@ -1,17 +1,36 @@
 {
 	"hero": {
 		"heading": "MILAN ROTHER",
-		"tagline": "Solvers and engineering tools for dynamical systems, circuits and electromagnetics."
+		"tagline": "I build simulation tools and infrastructure and solve numerical modeling problems for engineering teams."
 	},
 	"about": {
 		"heading": "ABOUT ME",
 		"paragraphs": [
+			"I'm Milan Rother, an electrical engineer based in Germany. Those who have talked to me know that I can't stop talking about numerics, modeling, and simulation principles and ideas.",
 			{
-				"text": "I'm Milan Rother, an electrical engineer based in Germany. I write simulation software. During my master's at TU Braunschweig, I built a tool to draw and model inductors and transformers on a chip. It became RapidPassives. Today I work on the electromagnetic solver RapidMoM and the circuit simulator SANE.",
+				"text": "Long ago during my studies I was already building small numerical side projects. During my master's I dipped my toes into the RFIC EDA world and worked on compact modeling and layout generation of RFIC passives (inductors, transformers, baluns...). This has now become RapidPassives.",
 				"links": [
 					{
 						"phrase": "RapidPassives",
 						"project": "rapidpassives"
+					}
+				]
+			},
+			{
+				"text": "At the beginning of my PhD I diverged from the circuit path to the more general system level, where you have signal flow diagrams and ODEs instead of Maxwell and KVL/KCL. During that time PathSim started as a side project.",
+				"links": [
+					{
+						"phrase": "PathSim",
+						"project": "pathsim"
+					}
+				]
+			},
+			{
+				"text": "I'm now making a full roundtrip back to circuits, trying to bring it all together. I'm working on EM solvers (RapidFEM, RapidMoM), symbolic and numerical circuit analysis (SANE) and system simulation (PathSim, FastSim).",
+				"links": [
+					{
+						"phrase": "RapidFEM",
+						"project": "rapidfem"
 					},
 					{
 						"phrase": "RapidMoM",
@@ -20,29 +39,199 @@
 					{
 						"phrase": "SANE",
 						"project": "sane"
-					}
-				]
-			},
-			{
-				"text": "When I started my PhD at TU Ilmenau in 2023, I wanted to emulate an analog computer. I saved 31 snapshots as ZIP files. By the time I put the code on GitHub, it had grown into PathSim. Researchers at MIT and UKAEA now use it to model the tritium fuel cycle in fusion reactors.",
-				"links": [
+					},
 					{
 						"phrase": "PathSim",
 						"project": "pathsim"
+					},
+					{
+						"phrase": "FastSim",
+						"project": "fastsim"
 					}
 				]
 			},
-			"I coached competitive climbers at DAV Braunschweig for seven years."
+			{
+				"text": "I work as a freelancer. If you have something you want my take on, or need some ideas and even implementation, don't hesitate to reach out.",
+				"links": [
+					{
+						"phrase": "don't hesitate to reach out",
+						"href": "/#contact"
+					}
+				]
+			}
 		],
 		"timeline": [
 			{
-				"period": "2026",
-				"heading": "one stack",
-				"project": "sane",
+				"period": "Nov 2026",
+				"heading": "Parallelizing the solvers",
+				"project": "rsprobe",
+				"images": [
+					{
+						"src": "/images/rsprobe.svg",
+						"label": "Nested timing scopes",
+						"project": "rsprobe",
+						"fit": "contain"
+					},
+					{
+						"src": "/images/rspool.svg",
+						"label": "Four worker threads",
+						"project": "rspool",
+						"fit": "contain"
+					}
+				],
+				"body": [
+					"Say I want to simulate a circuit at 100 different frequencies. I can of course parallelize over frequency, but I can also parallelize the factorization of the system matrix at each frequency. And what if I now want to do a parameter sweep on top of that?",
+					{
+						"text": "By now I've written two little Rust libraries for this. With rspool I can distribute the threads I have available over all these nested loops and with rsprobe I can see where I actually spend my time.",
+						"links": [
+							{
+								"phrase": "rspool",
+								"project": "rspool"
+							},
+							{
+								"phrase": "rsprobe",
+								"project": "rsprobe"
+							}
+						]
+					}
+				]
+			},
+			{
+				"period": "Oct 2026",
+				"heading": "Vector fitting",
+				"project": "vectfit",
+				"images": [
+					{
+						"src": "/images/vectfit.svg",
+						"label": "Two responses with four common poles",
+						"project": "vectfit",
+						"fit": "contain"
+					}
+				],
 				"body": [
 					{
-						"text": "The full roundtrip back through circuits and fields, built as one stack rather than six tools: RapidFEM and RapidMoM for electromagnetic fields, RapidMesh generating the meshes RapidFEM solves on, RSLAB underneath as the sparse direct solver, SANE for symbolic and numeric circuit analysis, FastSim compiling system models to native code.",
+						"text": "During my bachelor's thesis I spent quite some time reading up on model order reduction, rational fitting, passivity enforcement and so on. Somewhere along the way I wrote a MIMO vector fitting implementation in Python. I've now ported it to Rust (vectfit) and can go all the way from sampled S-parameters to a Verilog-A model.",
 						"links": [
+							{
+								"phrase": "vectfit",
+								"project": "vectfit"
+							}
+						]
+					}
+				]
+			},
+			{
+				"period": "Oct 2026",
+				"heading": "Reference problems",
+				"body": [
+					{
+						"text": "To check the results I'm getting out of my solvers I've started collecting SPICE netlists and device models in the Circuit Reference Suite and RF layouts with corresponding measurements in the EM Reference Suite.",
+						"links": [
+							{
+								"phrase": "Circuit Reference Suite",
+								"project": "circuit-reference-suite"
+							},
+							{
+								"phrase": "EM Reference Suite",
+								"project": "em-reference-suite"
+							}
+						]
+					}
+				]
+			},
+			{
+				"period": "Sep 2026",
+				"heading": "Meshing in 3D",
+				"project": "rapidmesh",
+				"images": [
+					{
+						"src": "/images/rapidmesh-step-part.png",
+						"label": "Surface mesh of a STEP part",
+						"project": "rapidmesh",
+						"fit": "contain",
+						"background": "#131316"
+					},
+					{
+						"src": "/images/rapidfem-iris.png",
+						"label": "Waveguide iris filter",
+						"project": "rapidfem"
+					}
+				],
+				"body": [
+					{
+						"text": "I had already written a little 2D quadtree mesher for my electrochemical sensor simulations. For RapidFEM I now needed tetrahedra, preferably starting from a CAD model (STEP). That's how I got into 3D meshing with RapidMesh.",
+						"links": [
+							{
+								"phrase": "RapidFEM",
+								"project": "rapidfem"
+							},
+							{
+								"phrase": "RapidMesh",
+								"project": "rapidmesh"
+							}
+						]
+					}
+				]
+			},
+			{
+				"period": "Aug 2026",
+				"heading": "1,000 lines of Rust",
+				"images": [
+					{
+						"src": "/images/nanospice-slide-osc.png",
+						"label": "Ring oscillator",
+						"project": "nanospice",
+						"fit": "contain"
+					},
+					{
+						"src": "/images/nanofem-mesh.png",
+						"label": "Patch antenna feed",
+						"project": "nanofem",
+						"fit": "contain"
+					}
+				],
+				"body": [
+					{
+						"text": "How much of a SPICE simulator can I fit into 1,000 lines of Rust (including the netlist parser and the sparse LU solver)? I tried it with nanospice and a couple of days later did the same thing for a 3D FEM solver (nanofem).",
+						"links": [
+							{
+								"phrase": "nanospice",
+								"project": "nanospice"
+							},
+							{
+								"phrase": "nanofem",
+								"project": "nanofem"
+							}
+						]
+					}
+				]
+			},
+			{
+				"period": "Jun 2026",
+				"heading": "Back to circuits",
+				"project": "sane",
+				"images": [
+					{
+						"src": "/images/sane-common-emitter.png",
+						"label": "Common-emitter stage",
+						"project": "sane"
+					},
+					{
+						"src": "/images/rapidmom-block-current.png",
+						"label": "Amplifier current density",
+						"project": "rapidmom",
+						"fit": "contain",
+						"background": "#131316"
+					}
+				],
+				"body": [
+					{
+						"text": "After all this time working on system simulation I'm now making the full roundtrip back to circuits. I'm more or less back where I started with MiCir, doing symbolic circuit analysis (SANE). Only now I also have my own EM solvers (RapidFEM and RapidMoM).",
+						"links": [
+							{
+								"phrase": "SANE",
+								"project": "sane"
+							},
 							{
 								"phrase": "RapidFEM",
 								"project": "rapidfem"
@@ -50,118 +239,54 @@
 							{
 								"phrase": "RapidMoM",
 								"project": "rapidmom"
-							},
-							{
-								"phrase": "RapidMesh",
-								"project": "rapidmesh"
-							},
+							}
+						]
+					},
+					{
+						"text": "In the process I got into sparse linear algebra (RSLAB) and later on also into code generation and automatic differentiation of the device equations (RSDAG).",
+						"links": [
 							{
 								"phrase": "RSLAB",
 								"project": "rslab"
 							},
 							{
-								"phrase": "SANE",
-								"project": "sane"
-							},
-							{
-								"phrase": "FastSim",
-								"project": "fastsim"
+								"phrase": "RSDAG",
+								"project": "rsdag"
 							}
 						]
-					},
-					"One architecture throughout: SSA-style compute graphs at the heart of the engines, Rust cores, Python APIs, browser interfaces. The commercial EDA world splits these levels across vendors and decades of legacy; I think one coherent stack can do better.",
-					"The design question behind all of it: what do you actually want from simulation tools today? Rent cloud compute for a few days, spin the solvers up fast (a few MB of install, not GB), run big parallel optimization and data-generation batches headless, tear everything down again, train surrogates on the results. That takes deterministic solvers, resource management you can schedule (peak memory predicted from the symbolic analysis before anything runs), and models that are differentiable, written by agents if need be, and still readable and auditable by humans."
-				],
-				"images": [
-					{
-						"src": "/images/sane-common-emitter.png",
-						"label": "sane",
-						"project": "sane"
-					},
-					{
-						"src": "/images/rapidmesh-step-part.png",
-						"label": "rapidmesh, STEP part",
-						"project": "rapidmesh",
-						"fit": "contain",
-						"background": "#131316"
-					},
-					{
-						"src": "/images/rapidmesh-box-2spheres.png",
-						"label": "rapidmesh, tetrahedral",
-						"project": "rapidmesh",
-						"fit": "contain",
-						"background": "#131316"
-					},
-					{
-						"src": "/images/rapidfem-rfic.png",
-						"label": "rapidfem",
-						"project": "rapidfem"
-					},
-					{
-						"src": "/images/rapidfem-iris.png",
-						"label": "iris filter",
-						"project": "rapidfem"
-					},
-					{
-						"src": "/images/rapidmom-block-current.png",
-						"label": "rapidmom",
-						"project": "rapidmom",
-						"fit": "contain",
-						"background": "#131316"
-					},
-					{
-						"src": "/images/rslab-pardiso.png",
-						"label": "rslab benchmark",
-						"project": "rslab",
-						"fit": "contain",
-						"background": "#08080c"
-					}
-				],
-				"links": [
-					{
-						"text": "[ all projects -> ]",
-						"href": "/projects/"
-					},
-					{
-						"text": "[ rapidfem ]",
-						"href": "https://github.com/milanofthe/rapidfem"
-					},
-					{
-						"text": "[ rslab ]",
-						"href": "https://github.com/milanofthe/rslab"
 					}
 				]
 			},
 			{
-				"period": "2025-2026",
-				"heading": "fusion",
+				"period": "Apr 2026",
+				"heading": "PathSim at PyCon DE",
 				"project": "pathsim",
+				"links": [
+					{
+						"text": "[ PyCon DE ]",
+						"href": "https://2026.pycon.de/talks/DBDCU9/"
+					}
+				],
 				"body": [
 					{
-						"text": "The MIT Plasma Science and Fusion Center and the UK Atomic Energy Authority build tritium fuel-cycle models on PathSim: a zero-dimensional residence-time model of an ARC-class power plant, a one-dimensional liquid-metal bubble column, and full FESTIM finite-element transport, all coupled inside one timestepping loop.",
+						"text": "I gave a talk at PyCon DE and PyData on how to build and simulate block diagrams in pure Python with PathSim.",
 						"links": [
 							{
 								"phrase": "PathSim",
 								"project": "pathsim"
 							}
 						]
-					},
-					"The same system model runs against lab experiments like BABY and LIBRA and against whole power-plant concepts, and a thirty-component bubbler transient solves in seconds, fast enough for Monte Carlo and uncertainty quantification runs.",
-					{
-						"text": "PathView came out of the same collaboration: it started at the Plasma Science and Fusion Center as a way to build and inspect PathSim models visually. From November 2025 I rewrote it on my own stack and it moved to the PathSim organization, where it is hosted free for everyone.",
-						"links": [
-							{
-								"phrase": "PathView",
-								"project": "pathview"
-							}
-						]
-					},
-					"I presented the framework at the IAEA workshop on digital engineering for fusion energy in December 2025, and I am a co-author on the multi-fidelity fuel-cycle paper that came out of the collaboration."
-				],
+					}
+				]
+			},
+			{
+				"period": "Mar 2026",
+				"heading": "The tritium fuel cycle",
+				"project": "pathsim",
 				"images": [
 					{
 						"src": "/images/timeline/fusion-paper.png",
-						"label": "the paper",
+						"label": "Tritium fuel cycle models",
 						"href": "https://arxiv.org/abs/2603.25751",
 						"fit": "contain",
 						"background": "#ffffff"
@@ -173,71 +298,167 @@
 						"href": "https://arxiv.org/abs/2603.25751"
 					},
 					{
-						"text": "[ IAEA workshop ]",
-						"href": "https://conferences.iaea.org/event/412/"
-					},
-					{
 						"text": "[ FESTIM ]",
 						"href": "https://github.com/festim-dev/FESTIM"
 					}
-				]
-			},
-			{
-				"period": "2025",
-				"heading": "open source",
-				"project": "pathsim",
+				],
 				"body": [
 					{
-						"text": "The repository had been public since the summer of 2024, but March 2025 is when I actually announced PathSim: an open alternative to Simulink, with a clean API, mutability from the get-go, and robust solvers (stiffness, algebraic loops, no problem). Published in the Journal of Open Source Software, released on PyPI and conda-forge, and picked up faster than I expected.",
+						"text": "A couple of years ago I was emulating an analog computer in Python. Now I'm a co-author on a paper on the tritium fuel cycle of a fusion power plant! We used PathSim to couple models of the individual components, all the way down to finite element simulations of tritium transport with FESTIM.",
 						"links": [
 							{
 								"phrase": "PathSim",
 								"project": "pathsim"
 							}
 						]
-					},
-					"The domain toolboxes cover chemical engineering, batteries, vehicles, flight dynamics, RF and FMI co-simulation, several of them contributed by people I have never met. JSBSim picked it up for flight dynamics.",
+					}
+				]
+			},
+			{
+				"period": "Dec 2025",
+				"heading": "Nuclear fusion at MIT",
+				"project": "pathsim",
+				"links": [
 					{
-						"text": "PathView followed: the same models as drag-and-drop block diagrams in the browser, running entirely client-side through Pyodide, nothing to install. PySimHub came out of the same year, built together with Peter Corke and Jared Callaham: a tag-based community platform for simulation tools across Python's scattered domains.",
+						"text": "[ IAEA workshop ]",
+						"href": "https://conferences.iaea.org/event/412/"
+					}
+				],
+				"body": [
+					{
+						"text": "Through PathSim I got to work with people at the MIT Plasma Science and Fusion Center and the UK Atomic Energy Authority on modeling the tritium fuel cycle in fusion reactors. In December I presented our work at the IAEA workshop at MIT.",
+						"links": [
+							{
+								"phrase": "PathSim",
+								"project": "pathsim"
+							}
+						]
+					}
+				]
+			},
+			{
+				"period": "Nov 2025",
+				"heading": "PathView",
+				"project": "pathview",
+				"images": [
+					{
+						"src": "/images/pathview-pid.png",
+						"label": "PID controller in PathView",
+						"project": "pathview"
+					}
+				],
+				"links": [
+					{
+						"text": "[ pathview ]",
+						"project": "pathview"
+					}
+				],
+				"body": [
+					{
+						"text": "Of course if you have a block diagram simulation framework, at some point you'd also like to draw the block diagrams. PathView started at the MIT Plasma Science and Fusion Center. In November I started rewriting it. You can now build and simulate PathSim models entirely in your browser (even Python runs in the browser!).",
 						"links": [
 							{
 								"phrase": "PathView",
 								"project": "pathview"
 							},
 							{
-								"phrase": "PySimHub",
-								"href": "https://pysimhub.io"
+								"phrase": "PathSim",
+								"project": "pathsim"
 							}
 						]
 					}
+				]
+			},
+			{
+				"period": "2025",
+				"heading": "PySimHub",
+				"project": "pysimhub",
+				"images": [
+					{
+						"src": "/screenshots/pysimhub-io.png",
+						"label": "PySimHub",
+						"href": "https://pysimhub.io"
+					}
 				],
+				"links": [
+					{
+						"text": "[ pysimhub ]",
+						"href": "https://pysimhub.io"
+					}
+				],
+				"body": [
+					{
+						"text": "There are quite a few of us writing simulation software in Python, often in completely different fields. Together with Peter Corke and Jared Callaham I started PySimHub to collect all these projects in one place.",
+						"links": [
+							{
+								"phrase": "PySimHub",
+								"project": "pysimhub"
+							}
+						]
+					}
+				]
+			},
+			{
+				"period": "May 2025",
+				"heading": "The MUSEN colloquium",
+				"project": "pathsim",
+				"images": [
+					{
+						"src": "/images/timeline/musen-2025.png",
+						"label": "MUSEN, May 15, 2025",
+						"href": "/talks/musen-2025-abstract.png",
+						"fit": "contain"
+					},
+					{
+						"src": "/images/timeline/pathsim-history.png",
+						"label": "My PathSim timeline",
+						"href": "/talks/musen-pathsim-2025.pdf#page=3",
+						"fit": "contain",
+						"background": "#ffffff"
+					}
+				],
+				"links": [
+					{
+						"text": "[ Slides ]",
+						"href": "/talks/musen-pathsim-2025.pdf"
+					},
+					{
+						"text": "[ Abstract ]",
+						"href": "/talks/musen-2025-abstract.png"
+					},
+					{
+						"text": "[ JOSS paper ]",
+						"href": "https://doi.org/10.21105/joss.08158"
+					}
+				],
+				"body": [
+					{
+						"text": "On May 13 my PathSim paper came out in the Journal of Open Source Software. Two days later I gave a talk at the MUSEN colloquium at TU Braunschweig. I actually used a little timeline of the development of PathSim to structure the whole talk (see slide 3).",
+						"links": [
+							{
+								"phrase": "PathSim",
+								"project": "pathsim"
+							}
+						]
+					}
+				]
+			},
+			{
+				"period": "Mar 2025",
+				"heading": "Announcing PathSim",
+				"project": "pathsim",
 				"images": [
 					{
 						"src": "/images/pathsim-pitch.png",
-						"label": "the pitch slide",
+						"label": "PathSim block diagrams",
 						"project": "pathsim",
 						"fit": "contain",
 						"background": "#ffffff"
 					},
 					{
-						"src": "/images/pathview-pid.png",
-						"label": "pathview",
-						"project": "pathview"
-					},
-					{
 						"src": "/screenshots/pathsim-org.png",
-						"label": "pathsim.org",
+						"label": "PathSim website",
 						"href": "https://pathsim.org"
-					},
-					{
-						"src": "/screenshots/docs-pathsim-org.png",
-						"label": "docs",
-						"href": "https://docs.pathsim.org"
-					},
-					{
-						"src": "/screenshots/pysimhub-io.png",
-						"label": "pysimhub",
-						"href": "https://pysimhub.io"
 					}
 				],
 				"links": [
@@ -246,125 +467,120 @@
 						"href": "https://pathsim.org"
 					},
 					{
-						"text": "[ the JOSS paper ]",
-						"href": "https://doi.org/10.21105/joss.08158"
-					},
-					{
-						"text": "[ pathview ]",
-						"project": "pathview"
-					},
-					{
 						"text": "[ docs ]",
 						"href": "https://docs.pathsim.org"
-					},
-					{
-						"text": "[ pysimhub ]",
-						"href": "https://pysimhub.io"
 					}
-				]
-			},
-			{
-				"period": "2024-2025",
-				"heading": "Analog Insydes, revisited",
-				"project": "sane",
+				],
 				"body": [
 					{
-						"text": "From December 2024 I worked with Ralf Sommer, the inventor of Analog Insydes, on reviving that tool: symbolic circuit analysis in Mathematica, from the Fraunhofer ITWM, largely out of use today.",
-						"links": [
-							{
-								"phrase": "Analog Insydes",
-								"href": "https://www.itwm.fraunhofer.de/en/departments/sys/products-and-services/analog-insydes.html"
-							}
-						]
-					},
-					{
-						"text": "In June 2026 I picked those ideas back up on my own stack; this became SANE.",
-						"links": [
-							{
-								"phrase": "SANE",
-								"project": "sane"
-							}
-						]
-					}
-				]
-			},
-			{
-				"period": "2023-2024",
-				"heading": "PathSim",
-				"project": "pathsim",
-				"body": [
-					{
-						"text": "Started in early 2023 at the beginning of the PhD as an analog computer emulator side project, PathSim grew into a full hybrid system modeling and simulation framework: custom solvers, an event system for discrete behaviour alongside continuous dynamics, and a block-diagram API built from first principles. It stayed on my own machine for a year and a half, versioned as 31 zip snapshots, before the repository went public in the summer of 2024. The earliest snapshot, December 2023, already contains Simulation, Connection and the block names the API uses today.",
+						"text": "I finally announced PathSim as an open alternative to Simulink and a modern take on system modeling in general. By that time the code had already been on GitHub for about half a year. Since then people I've never met have contributed entire toolboxes!",
 						"links": [
 							{
 								"phrase": "PathSim",
 								"project": "pathsim"
 							}
 						]
-					},
-					"The same stretch brought three more: a minimalistic harmonic balance framework for nonlinear periodic steady-state response, a symbolic circuit analysis tool inspired by Analog Insydes, and a finite volume solver for quasi-electrostatic frequency-domain analysis that came out of the sensor modeling at the institute.",
-					"The solver needed a mesh, so I wrote a 2D QuadTree mesher that refines toward edges and balances itself. It was my first mesher, and the idea that a solver and its mesher should be designed together stuck; RapidMesh follows the same principle today."
-				],
-				"images": [
-					{
-						"src": "/images/timeline/pathsim-2023.png",
-						"label": "the first engine, re-run",
-						"fit": "contain",
-						"background": "#ffffff"
-					},
-					{
-						"src": "/images/timeline/harmonicbalance.png",
-						"label": "harmonic balance",
-						"fit": "contain",
-						"background": "#ffffff",
-						"href": "https://github.com/milanofthe/harmonicbalance"
-					},
-					{
-						"src": "/images/timeline/qesfvm-field.png",
-						"label": "electrostatic FVM",
-						"fit": "contain",
-						"background": "#ffffff",
-						"href": "https://github.com/milanofthe/QESFVM"
-					},
-					{
-						"src": "/images/timeline/quadtree.png",
-						"label": "quadtree refinement",
-						"fit": "contain",
-						"background": "#ffffff",
-						"href": "https://github.com/milanofthe/QuadTree"
-					}
-				],
-				"links": [
-					{
-						"text": "[ pathsim ]",
-						"href": "https://github.com/pathsim/pathsim"
-					},
-					{
-						"text": "[ harmonicbalance ]",
-						"href": "https://github.com/milanofthe/harmonicbalance"
-					},
-					{
-						"text": "[ qesfvm ]",
-						"href": "https://github.com/milanofthe/QESFVM"
-					},
-					{
-						"text": "[ quadtree ]",
-						"href": "https://github.com/milanofthe/QuadTree"
-					},
-					{
-						"text": "[ sca ]",
-						"href": "https://github.com/milanofthe/sca"
 					}
 				]
 			},
 			{
-				"period": "2023-2025",
-				"heading": "research associate, CMOS design",
-				"project": "rapidpassives",
-				"body": [
-					"Research associate at the Institut fuer CMOS Design, TU Braunschweig. Three strands ran in parallel: numerical modeling of electrochemical sensors for analog circuit design, system design and hardware for bio-impedance spectroscopy, and an EDA pipeline for RFIC passives that was validated in silicon for cryogenic quantum applications.",
+				"period": "Dec 2024",
+				"heading": "Analog Insydes",
+				"project": "sane",
+				"links": [
 					{
-						"text": "That last one started as a Tkinter window that drew inductors and exported GDS. It became RapidPassives: browser-based layout generation with real-time preview and a WebGL viewer that renders million-polygon GDS at 60 fps.",
+						"text": "[ sca ]",
+						"href": "https://github.com/milanofthe/sca"
+					}
+				],
+				"body": [
+					{
+						"text": "In December 2024 I started working with Ralf Sommer on reviving Analog Insydes, a Mathematica package he developed for symbolic circuit analysis. I picked up some of these ideas again when I started working on SANE.",
+						"links": [
+							{
+								"phrase": "Analog Insydes",
+								"href": "https://www.itwm.fraunhofer.de/en/departments/sys/products-and-services/analog-insydes.html"
+							},
+							{
+								"phrase": "SANE",
+								"project": "sane"
+							}
+						]
+					}
+				]
+			},
+			{
+				"period": "Nov 2024",
+				"heading": "We have events!",
+				"project": "pathsim",
+				"images": [
+					{
+						"src": "/images/timeline/bouncing-ball.png",
+						"label": "Bouncing ball",
+						"href": "/talks/musen-pathsim-2025.pdf#page=58",
+						"fit": "contain",
+						"background": "#ffffff"
+					}
+				],
+				"body": [
+					{
+						"text": "Initially I just wanted to emulate an analog computer. By November PathSim had evolved into a fully fledged continuous and discrete (hybrid, we have events!) system modeling and simulation framework. And of course one of the first things I simulated with the event handling mechanism was a bouncing ball.",
+						"links": [
+							{
+								"phrase": "PathSim",
+								"project": "pathsim"
+							}
+						]
+					}
+				]
+			},
+			{
+				"period": "Oct 2024",
+				"heading": "Harmonic balance",
+				"images": [
+					{
+						"src": "/images/timeline/harmonicbalance.png",
+						"label": "Harmonic balance",
+						"fit": "contain",
+						"background": "#ffffff",
+						"href": "https://github.com/milanofthe/harmonicbalance"
+					}
+				],
+				"links": [
+					{
+						"text": "[ harmonicbalance ]",
+						"href": "https://github.com/milanofthe/harmonicbalance"
+					}
+				],
+				"body": [
+					"Around that time I also wrote a little harmonic balance solver. I was interested in the periodic steady state of nonlinear circuits and wanted to calculate it directly in the frequency domain."
+				]
+			},
+			{
+				"period": "Oct 2024",
+				"heading": "RapidPassives",
+				"project": "rapidpassives",
+				"images": [
+					{
+						"src": "/images/timeline/rapidpassives-tkinter.png",
+						"label": "My first layout generator in Tkinter",
+						"project": "rapidpassives"
+					},
+					{
+						"src": "/screenshots/rapidpassives-transformer.png",
+						"label": "Transformer layout in RapidPassives",
+						"project": "rapidpassives"
+					}
+				],
+				"links": [
+					{
+						"text": "[ rapidpassives.org ]",
+						"href": "https://rapidpassives.org"
+					}
+				],
+				"body": [
+					{
+						"text": "The layout generator I had written during my master's started out as a little Tkinter window where I could change a couple of parameters, draw an inductor and export a GDS file. In October I put RapidPassives on GitHub.",
 						"links": [
 							{
 								"phrase": "RapidPassives",
@@ -372,198 +588,347 @@
 							}
 						]
 					}
+				]
+			},
+			{
+				"period": "Aug 2024",
+				"heading": "PathSim on GitHub",
+				"project": "pathsim",
+				"links": [
+					{
+						"text": "[ pathsim ]",
+						"href": "https://github.com/pathsim/pathsim"
+					}
 				],
+				"body": [
+					{
+						"text": "Up until then my version control for PathSim consisted of saving the whole thing as a ZIP file every now and then (I still have 31 of them). On August 11 I finally put it on GitHub.",
+						"links": [
+							{
+								"phrase": "PathSim",
+								"project": "pathsim"
+							}
+						]
+					}
+				]
+			},
+			{
+				"period": "Aug 2024",
+				"heading": "Electrochemical sensors",
 				"images": [
 					{
-						"src": "/images/timeline/rapidpassives-tkinter.png",
-						"label": "back then",
-						"project": "rapidpassives"
-					},
-					{
-						"src": "/screenshots/rapidpassives-transformer.png",
-						"label": "today",
-						"project": "rapidpassives"
+						"src": "/images/timeline/qesfvm-field.png",
+						"label": "Electric field",
+						"fit": "contain",
+						"background": "#ffffff",
+						"href": "https://github.com/milanofthe/QESFVM"
 					}
 				],
 				"links": [
 					{
-						"text": "[ rapidpassives ]",
-						"project": "rapidpassives"
-					},
+						"text": "[ qesfvm ]",
+						"href": "https://github.com/milanofthe/QESFVM"
+					}
+				],
+				"body": [
+					"At the institute I was working on models of electrochemical sensors for analog circuit design. I wrote a finite volume solver for the quasi-electrostatic field problem in the frequency domain and put it on GitHub as QESFVM."
+				]
+			},
+			{
+				"period": "2024",
+				"heading": "Numerical integration",
+				"project": "pathsim",
+				"images": [
 					{
-						"text": "[ rapidpassives.org ]",
-						"href": "https://rapidpassives.org"
+						"src": "/images/timeline/van-der-pol.png",
+						"label": "Van der Pol oscillator, ESDIRK43",
+						"href": "/talks/musen-pathsim-2025.pdf#page=51",
+						"fit": "contain",
+						"background": "#ffffff"
+					}
+				],
+				"body": [
+					{
+						"text": "Implementing explicit Runge-Kutta methods in PathSim was one thing. Now how do you implement an implicit method if each block has its own integrator and only knows about its own inputs and states? I spent a good part of the first half of 2024 working on this.",
+						"links": [
+							{
+								"phrase": "PathSim",
+								"project": "pathsim"
+							}
+						]
 					}
 				]
 			},
 			{
-				"period": "2023-now",
-				"heading": "PhD candidate, TU Ilmenau",
+				"period": "Late 2023",
+				"heading": "Starting over",
+				"project": "pathsim",
+				"images": [
+					{
+						"src": "/images/timeline/pathsim-2023.png",
+						"label": "PathSim in December 2023",
+						"fit": "contain",
+						"background": "#ffffff"
+					}
+				],
 				"body": [
-					"External PhD program in electrical engineering, run alongside the work in Braunschweig and everything that grew out of it."
+					{
+						"text": "Towards the end of 2023 I started over with a somewhat unconventional idea. What if each block in the simulation had its own numerical integrator? This became the basis of PathSim.",
+						"links": [
+							{
+								"phrase": "PathSim",
+								"project": "pathsim"
+							}
+						]
+					}
+				]
+			},
+			{
+				"period": "Nov 2023",
+				"heading": "My first mesher",
+				"images": [
+					{
+						"src": "/images/timeline/quadtree.png",
+						"label": "Quadtree mesh",
+						"fit": "contain",
+						"background": "#ffffff",
+						"href": "https://github.com/milanofthe/QuadTree"
+					}
+				],
+				"links": [
+					{
+						"text": "[ quadtree ]",
+						"href": "https://github.com/milanofthe/QuadTree"
+					}
+				],
+				"body": [
+					"For the finite volume simulations I needed a mesh. I started with a rectangle and recursively subdivided it into four smaller rectangles wherever I needed more resolution (e.g. at the edges of the electrodes). That was my first mesher."
+				]
+			},
+			{
+				"period": "Jul 2023",
+				"heading": "Vom Transistor zum Analogrechner",
+				"images": [
+					{
+						"src": "/images/timeline/analog-computer.png",
+						"label": "Analogrechner aus Systemsicht",
+						"href": "/talks/analogrechner-2023.pdf#page=85",
+						"fit": "contain"
+					}
+				],
+				"links": [
+					{
+						"text": "[ Slides in German ]",
+						"href": "/talks/analogrechner-2023.pdf"
+					}
+				],
+				"body": [
+					"I gave a talk on how to build an analog computer, starting all the way down at the transistor level. On slide 80 I finally got to the system level (die schoenste aller Ebenen). With two integrators, two summers and two amplifiers we could already solve a second order ODE."
+				]
+			},
+			{
+				"period": "Apr 2023",
+				"heading": "An analog computer in Python",
+				"project": "pathsim",
+				"images": [
+					{
+						"src": "/images/timeline/analog-oscillator.png",
+						"label": "Driven nonlinear oscillator",
+						"fit": "contain"
+					}
+				],
+				"body": [
+					{
+						"text": "At the beginning of my PhD I got interested in analog computers and started writing a little emulator in Python. You could already hook up integrators, amplifiers, summers, etc. and simulate a nonlinear oscillator. That was the very first prototype of PathSim.",
+						"links": [
+							{
+								"phrase": "PathSim",
+								"project": "pathsim"
+							}
+						]
+					}
+				]
+			},
+			{
+				"period": "2023",
+				"heading": "Braunschweig and Ilmenau",
+				"body": [
+					"After my master's I stayed at the Institut fuer CMOS Design at TU Braunschweig as a research associate. I worked on electrochemical sensors, bioimpedance spectroscopy and RFIC passives for cryogenic applications. In parallel I started my PhD in electrical engineering at TU Ilmenau."
+				]
+			},
+			{
+				"period": "Jan 2023",
+				"heading": "My interactive Bode plot",
+				"images": [
+					{
+						"src": "/images/timeline/interactive-bode.png",
+						"label": "Poles and zeros",
+						"href": "https://github.com/milanofthe/Interactive_BodePlot"
+					}
+				],
+				"links": [
+					{
+						"text": "[ bode plot ]",
+						"href": "https://github.com/milanofthe/Interactive_BodePlot"
+					}
+				],
+				"body": [
+					"For my tutorials I wrote a little program where you could grab a pole or a zero with the mouse, drag it around in the complex plane and see what happened to the magnitude, phase and step response. In January I put it on GitHub."
 				]
 			},
 			{
 				"period": "2022-2023",
-				"heading": "first repos",
-				"body": [
-					"The first experiments that went public: an interactive 2D electromagnetic FDTD environment with a live field view, a fast relaxed vector fitting implementation that turns measured MIMO frequency responses into compact circuit models, and an interactive Bode plot tool for teaching.",
-					"Vector fitting had been sitting in a folder since 2020 as rational interpolation experiments, complex fitting by iteratively reweighted least squares, and a stack of papers on passivity enforcement. December 2022 is when it went into a repository."
-				],
+				"heading": "GDSII layouts in Blender",
 				"images": [
 					{
-						"src": "/images/timeline/fdtd.png",
-						"label": "fdtd",
-						"href": "https://github.com/milanofthe/Interactive_2D_FDTD"
+						"src": "/images/timeline/gds-render-2d.png",
+						"label": "GDSII layout with PDK layer colors",
+						"fit": "contain"
 					},
 					{
+						"src": "/images/timeline/gds-render-3d.png",
+						"label": "3D rendering in Blender"
+					}
+				],
+				"body": [
+					"For a seminar during my master's I wrote a little GDSII viewer. I read the layer maps and display settings from the PDK so the layout would have the same colors I was used to. I also wanted to see the chip in 3D, so I extruded the layers and rendered the whole thing in Blender."
+				]
+			},
+			{
+				"period": "Dec 2022",
+				"heading": "MIMO vector fitting",
+				"images": [
+					{
 						"src": "/images/timeline/vf-freq.png",
-						"label": "vectorfitting",
+						"label": "MIMO vector fit",
 						"fit": "contain",
 						"background": "#ffffff",
 						"href": "https://github.com/milanofthe/Vectorfitting"
+					}
+				],
+				"links": [
+					{
+						"text": "[ vectorfitting ]",
+						"href": "https://github.com/milanofthe/Vectorfitting"
+					}
+				],
+				"body": [
+					{
+						"text": "I had been playing around with rational interpolation and fitting since 2020. By the end of 2022 I had a Python implementation of fast relaxed vector fitting for MIMO systems on GitHub. This is the one I later ported to Rust (vectfit).",
+						"links": [
+							{
+								"phrase": "vectfit",
+								"project": "vectfit"
+							}
+						]
+					}
+				]
+			},
+			{
+				"period": "Oct 2022",
+				"heading": "My master's thesis",
+				"project": "rapidpassives",
+				"images": [
+					{
+						"src": "/images/timeline/ma-title.png",
+						"label": "Master's thesis",
+						"fit": "contain",
+						"background": "#ffffff"
+					},
+					{
+						"src": "/images/timeline/ma-windings.png",
+						"label": "Polygonal windings",
+						"fit": "contain",
+						"background": "#ffffff"
+					},
+					{
+						"src": "/images/timeline/ma-stencils.png",
+						"label": "RLCk sensitivities",
+						"fit": "contain",
+						"background": "#ffffff"
+					}
+				],
+				"body": [
+					"During my master's at TU Braunschweig I dipped my toes into the RFIC EDA world. In October I started working on my thesis on compact modeling of on-chip inductors and transformers using neural networks.",
+					{
+						"text": "Somewhere in the process I ended up analytically deriving all the first and second partial derivatives of RLCk transfer functions with respect to the circuit parameters. Today I'd just do this with SANE.",
+						"links": [
+							{
+								"phrase": "SANE",
+								"project": "sane"
+							}
+						]
+					}
+				]
+			},
+			{
+				"period": "Aug 2022",
+				"heading": "Interactive 2D FDTD",
+				"images": [
+					{
+						"src": "/images/timeline/fdtd-reflector.png",
+						"label": "2D FDTD simulation of a reflector",
+						"href": "https://github.com/milanofthe/Interactive_2D_FDTD"
 					}
 				],
 				"links": [
 					{
 						"text": "[ 2d fdtd ]",
 						"href": "https://github.com/milanofthe/Interactive_2D_FDTD"
-					},
-					{
-						"text": "[ vectorfitting ]",
-						"href": "https://github.com/milanofthe/Vectorfitting"
-					},
-					{
-						"text": "[ bode plot ]",
-						"href": "https://github.com/milanofthe/Interactive_BodePlot"
 					}
+				],
+				"body": [
+					"One of my numerical side projects was a 2D FDTD solver for Maxwell's equations. I could play around with the geometry while the simulation was running (I used CUDA to speed things up)."
 				]
 			},
 			{
-				"period": "2022-2023",
-				"heading": "GDS rendering",
-				"accent": "rapidpassives",
-				"body": [
-					"A master's seminar on the visualization of GDSII layouts that turned into a real tool: a GDS renderer with a Tkinter GUI around it, reading the PDK's layermaps and display resources so a layout renders in its true layer colors, packaged as a single executable through eight versions.",
-					"The goal was full layout renderings, up to 3D: extrude the layerstack and render the chip in Blender. The computational geometry from this time is where the random polygon generator came from, and the RapidPassives viewer picks up the same problem in WebGL today."
-				],
+				"period": "Aug 2022",
+				"heading": "Slime mould",
 				"images": [
 					{
-						"src": "/images/timeline/gds-render-2d.png",
-						"label": "rendered GDS, true layer colors",
-						"fit": "contain"
-					},
-					{
-						"src": "/images/timeline/gds-render-3d.png",
-						"label": "extruded to 3D, Blender"
+						"src": "/images/timeline/slime.png",
+						"label": "Slime mould simulation"
 					}
+				],
+				"body": [
+					"I even simulated slime mould with a couple of hundred thousand agents. I used Numba for the CPU implementation and CUDA for the GPU."
 				]
 			},
 			{
-				"period": "2021-2022",
-				"heading": "desktop toys",
-				"body": [
-					"A run of interactive desktop toys, all pygame, all packaged with PyInstaller into a single executable so I could hand someone a file instead of an install guide. A Verlet physics sandbox with numba-compiled constraint solving, a few thousand particles on collision courses, a random polygon generator built out of packed circles, and a slime mould simulation with a few hundred thousand trail-following agents (numba on the CPU, CUDA when a GPU was available).",
-					"The one I kept using was the interactive Laplace domain: drag poles and zeros around the complex plane and watch magnitude, phase and step response follow in real time. It went into the tutorials."
-				],
+				"period": "2022",
+				"heading": "Playing around with pygame",
 				"images": [
-					{
-						"src": "/images/timeline/interactive-bode.png",
-						"label": "interactive laplace",
-						"href": "https://github.com/milanofthe/Interactive_BodePlot"
-					},
 					{
 						"src": "/images/timeline/collisions.png",
-						"label": "collisions",
+						"label": "Particle collisions",
 						"fit": "contain",
 						"background": "#ffffff"
 					},
 					{
 						"src": "/images/timeline/random-polygon.png",
-						"label": "random polygons",
+						"label": "Random polygons",
 						"fit": "contain",
 						"background": "#ffffff"
-					},
-					{
-						"src": "/images/timeline/slime.png",
-						"label": "slime mould"
 					}
+				],
+				"body": [
+					"I spent quite a bit of time playing around with pygame, simulating a few thousand colliding particles, implementing Verlet integration with constraints and so on. I also wrote a random polygon generator based on circle packing."
 				]
 			},
 			{
 				"period": "2021-2023",
-				"heading": "M.Sc. electrical engineering, TU Braunschweig",
-				"project": "sane",
+				"heading": "RF measurements",
 				"body": [
-					"Master of science with honors, thesis graded excellent. Written at the Institut fuer CMOS Design between October 2022 and March 2023: area optimized neural network based modelling of passive magnetic structures for chip-level integration.",
-					"Three things had to be built for it: a polygonal winding parametrization that reduces a spiral inductor to a handful of geometric parameters, a reduction of Infineon's B12HFC layerstack to the layers an EM solver actually needs (the full stack makes the simulation unaffordable), and a fully analytical derivation of the first and second partial derivatives of RLCk transfer functions with respect to the circuit parameters, read off the block structure of the MNA matrices.",
-					{
-						"text": "The goal back then was to give the optimizer exact gradients instead of finite differences. Today SANE computes the same sensitivities symbolically over a whole compute graph, and RapidPassives generates the windings and layerstacks.",
-						"links": [
-							{
-								"phrase": "SANE",
-								"project": "sane"
-							},
-							{
-								"phrase": "RapidPassives",
-								"project": "rapidpassives"
-							}
-						]
-					}
-				],
-				"images": [
-					{
-						"src": "/images/timeline/ma-title.png",
-						"label": "master thesis",
-						"fit": "contain",
-						"background": "#ffffff"
-					},
-					{
-						"src": "/images/timeline/ma-windings.png",
-						"label": "polygonal windings",
-						"fit": "contain",
-						"background": "#ffffff"
-					},
-					{
-						"src": "/images/timeline/ma-stencils.png",
-						"label": "derivative stencils",
-						"fit": "contain",
-						"background": "#ffffff"
-					}
+					"During my master's I worked as a student research assistant at the Institut fuer CMOS Design. I worked on calibration methods for RF measurements, designed the hardware to verify them and taught the circuit theory seminar."
 				]
 			},
 			{
-				"period": "2021-2023",
-				"heading": "research assistant, CMOS design",
-				"body": [
-					"High-frequency measurement calibration methods, design and implementation of verification hardware, teaching the circuit theory seminar."
-				]
-			},
-			{
-				"period": "2020-2021",
-				"heading": "writing it down",
-				"body": [
-					"The 120-page LaTeX manuscript on linear system theory, written over the summer of 2021 to help out a friend: Laplace analysis, poles and zeros in the complex plane, frequency response, state space. It has since been translated to English.",
-					"A separate writeup on state-space representations of linear time-invariant network models came first, in 2020. And for the tutorials I animated the parts that are hard to draw on a blackboard: the rotating phasor, resonance sweeping through a Bode plot, the step response of a damped oscillator."
-				],
+				"period": "2021",
+				"heading": "Linear system theory",
 				"images": [
 					{
 						"src": "/images/timeline/lti-manuscript.png",
-						"label": "the manuscript",
-						"fit": "contain",
-						"background": "#ffffff",
-						"href": "https://github.com/milanofthe/lti-manuscript-en"
-					},
-					{
-						"src": "/images/timeline/lti-transient.png",
-						"label": "transient response",
-						"fit": "contain",
-						"background": "#ffffff",
-						"href": "https://github.com/milanofthe/lti-manuscript-en"
-					},
-					{
-						"src": "/images/timeline/lti-frequency.png",
-						"label": "frequency response",
+						"label": "Linear system theory",
 						"fit": "contain",
 						"background": "#ffffff",
 						"href": "https://github.com/milanofthe/lti-manuscript-en"
@@ -578,125 +943,167 @@
 						"text": "[ manuscript, en ]",
 						"href": "https://github.com/milanofthe/lti-manuscript-en"
 					}
+				],
+				"body": [
+					"During the summer of 2021 I wrote a 120-page LaTeX manuscript on linear system theory to help out a friend. There's an English translation now as well."
+				]
+			},
+			{
+				"period": "2021",
+				"heading": "Animations for my tutorials",
+				"images": [
+					{
+						"src": "/images/timeline/lti-transient.png",
+						"label": "Step response",
+						"fit": "contain",
+						"background": "#ffffff",
+						"href": "https://github.com/milanofthe/lti-manuscript-en"
+					},
+					{
+						"src": "/images/timeline/lti-frequency.png",
+						"label": "Frequency response",
+						"fit": "contain",
+						"background": "#ffffff",
+						"href": "https://github.com/milanofthe/lti-manuscript-en"
+					}
+				],
+				"body": [
+					"How do you draw a rotating phasor on a blackboard? I ended up making a couple of animations for my tutorials (phasors, resonance, the step response of a damped oscillator and so on)."
 				]
 			},
 			{
 				"period": "2020-2021",
-				"heading": "eigenmodes",
-				"body": [
-					"A finite-difference eigenmode solver for the Schrödinger equation, 1D and 2D: discretize the Laplacian, add the potential on the diagonal, and hand the matrix to an eigensolver to get the bound states and energy levels.",
-					"Since the potential is just an array over the grid, anything works as input: potential wells, hand-drawn sketches, even photographs. I found it funny to feed it a photo of Schrödinger himself."
+				"heading": "My bachelor's thesis",
+				"images": [
+					{
+						"src": "/images/timeline/ba-title.png",
+						"label": "Bachelor's thesis",
+						"fit": "contain",
+						"background": "#ffffff"
+					},
+					{
+						"src": "/images/timeline/ba-passivity.png",
+						"label": "Passivity of an RLC network",
+						"fit": "contain",
+						"background": "#ffffff"
+					}
 				],
+				"body": [
+					"Towards the end of my bachelor's in electrical engineering at TU Braunschweig I worked on model order reduction of interconnects for SPICE simulations. That's how I first got into rational fitting and passivity enforcement."
+				]
+			},
+			{
+				"period": "Jul 2020",
+				"heading": "The Schroedinger equation",
 				"images": [
 					{
 						"src": "/images/timeline/schroedinger-2d.png",
-						"label": "radial well, first modes",
+						"label": "Eigenmodes of a radial well",
 						"fit": "contain"
 					},
 					{
 						"src": "/images/timeline/schroedinger-portrait.png",
-						"label": "Schrödinger as the potential",
+						"label": "Schroedinger as the potential",
 						"fit": "contain"
 					}
+				],
+				"body": [
+					"I also wrote a finite difference eigenmode solver for the Schroedinger equation in 1D and 2D. In 2D the potential is just a matrix, so of course you can also use an image. I found it funny to use a photo of Schroedinger himself."
 				]
 			},
 			{
-				"period": "2019-2021",
-				"heading": "before GitHub",
+				"period": "2020",
+				"heading": "MiCir",
 				"project": "sane",
-				"body": [
-					"The first real project never made it to a repository. MiCir was a symbolic network analysis library written in Python from scratch: my own matrix class, my own complex arithmetic, my own polynomial and symbolic element types in s. There was numpy, of course, but I wanted to understand what it was doing before using it.",
+				"images": [
 					{
-						"text": "It read netlists, solved networks symbolically, synthesised Cauer ladders from a driving-point impedance, and drew its own Bode and locus plots. In February 2020 I typeset the whole thing in LaTeX. SANE builds on the same idea today: keep the circuit's symbolic structure instead of collapsing it into numbers.",
+						"src": "/images/timeline/micir-bode.png",
+						"label": "Bode plot from MiCir",
+						"fit": "contain",
+						"background": "#ffffff"
+					}
+				],
+				"body": [
+					"One of my first numerical side projects was a symbolic circuit analysis tool in Python that I called MiCir. I wrote my own matrix class, my own complex arithmetic, polynomials in s and so on. Of course there was NumPy, but I wanted to understand how all of this worked.",
+					{
+						"text": "I could read a netlist, calculate the transfer function symbolically, draw Bode plots and even synthesize Cauer networks. MiCir never made it onto GitHub, but a couple of years later I basically started all over again with SANE.",
 						"links": [
 							{
 								"phrase": "SANE",
 								"project": "sane"
 							}
 						]
-					},
-					"The same folder holds the detours: Mandelbrot fractals in the complex plane, Monte Carlo estimates of pi, a DFT written out by hand."
-				],
+					}
+				]
+			},
+			{
+				"period": "Mar 2020",
+				"heading": "The Mandelbrot set",
 				"images": [
 					{
 						"src": "/images/timeline/mandelbrot.png",
-						"label": "mandelbrot",
+						"label": "Mandelbrot set",
 						"fit": "contain",
 						"background": "#ffffff"
 					}
+				],
+				"body": [
+					"While I was playing around with complex arithmetic I also had a go at plotting the Mandelbrot set."
 				]
 			},
 			{
 				"period": "2019-2020",
-				"heading": "internship, Volkswagen AG",
+				"heading": "Volkswagen in Wolfsburg",
 				"body": [
-					"Low-voltage and redundant power supply systems in Wolfsburg: concept, schematic, hardware, ASIL considerations."
+					"I did an internship at Volkswagen in Wolfsburg, where I worked on redundant low-voltage power supplies, from the circuit diagrams to the hardware."
 				]
 			},
 			{
 				"period": "2019",
-				"heading": "network synthesis",
-				"accent": "sane",
-				"body": [
-					"A seminar talk at the institute for electronic devices and circuits, on the synthesis of passive one-ports: which driving-point functions a network of resistors, inductors and capacitors can realise at all, and how to build one that does. Positive-real functions, Foster and Cauer ladders, and the Bott-Duffin recursion that reaches any of them.",
-					"This was my first contact with the synthesis direction, constructing a circuit from a given impedance function instead of analyzing a given circuit. MiCir picked up the Cauer ladders shortly after, and SANE builds on the same theme today."
-				],
+				"heading": "Network synthesis",
 				"images": [
 					{
 						"src": "/images/timeline/netsynth-cauer.png",
-						"label": "cauer ladder"
+						"label": "Cauer ladder"
 					}
+				],
+				"body": [
+					"Up until then I was usually given a circuit and had to calculate its impedance. For a seminar I got to look at the whole thing the other way around. Given Z(s), how do I build a network of resistors, inductors and capacitors that has exactly this impedance?"
 				]
 			},
 			{
 				"period": "2018-2021",
-				"heading": "teaching assistant, TU Braunschweig",
+				"heading": "My first tutorials",
 				"body": [
-					"Weekly independent tutorials on linear dynamical systems and circuit theory for 50+ students.",
-					"The Fachschaft tutorial for Netzwerke / Wechselstroeme und Netzwerke came with its own problem set, typeset and drawn from scratch and never quite finished: networks with switching instants, initial values, asymptotic stability, harmonic steady state."
+					"I gave weekly tutorials on linear dynamical systems and circuit theory for over 50 students at TU Braunschweig. For the Fachschaft tutorial on Wechselstroeme und Netzwerke I started putting together my own set of problems. I never quite finished it."
 				],
 				"images": [
 					{
 						"src": "/images/timeline/wun-title.png",
-						"label": "tutorial problems",
+						"label": "Tutorial problem set",
 						"fit": "contain",
 						"background": "#ffffff"
 					},
 					{
 						"src": "/images/timeline/wun-network.png",
-						"label": "a network",
+						"label": "Circuit with a switch",
 						"fit": "contain",
 						"background": "#ffffff"
 					}
 				]
 			},
 			{
-				"period": "2015-2021",
-				"heading": "B.Sc. electrical engineering, TU Braunschweig",
+				"period": "2015",
+				"heading": "Electrical engineering",
 				"body": [
-					"Bachelor of science, thesis graded excellent. Written over the winter of 2020/21: order reduction of interconnect network models for efficient calculation with SPICE simulators.",
-					"A reduced RLC network model is only usable if it stays passive and stable, and both properties are readable off the structure of the MNA system matrices before any reduction happens. Working on this I first encountered rational fitting, passivity enforcement, and the papers my vector fitting implementation later grew from."
-				],
-				"images": [
-					{
-						"src": "/images/timeline/ba-title.png",
-						"label": "bachelor thesis",
-						"fit": "contain",
-						"background": "#ffffff"
-					},
-					{
-						"src": "/images/timeline/ba-passivity.png",
-						"label": "passivity",
-						"fit": "contain",
-						"background": "#ffffff"
-					}
+					"I started studying electrical engineering at TU Braunschweig."
 				]
 			},
 			{
 				"period": "2014-2021",
-				"heading": "climbing coach, DAV Braunschweig",
+				"heading": "Climbing at DAV Braunschweig",
 				"body": [
-					"Led the competition climbing team from entry level to international level, over seven years."
+					"For seven years I coached the competition climbing team at DAV Braunschweig. I worked with beginners as well as climbers who competed internationally."
 				]
 			}
 		],
@@ -720,7 +1127,7 @@
 				]
 			},
 			{
-				"text": "Linear time-invariant systems. A 120-page manuscript. [ de ] [ en ]",
+				"text": "Linear time-invariant systems (120 pages). [ de ] [ en ]",
 				"links": [
 					{
 						"phrase": "[ de ]",
@@ -761,6 +1168,28 @@
 					{
 						"phrase": "[ workshop ]",
 						"href": "https://conferences.iaea.org/event/412/"
+					}
+				]
+			},
+			{
+				"text": "The Decentralized Perspective on Dynamical System Simulation. MUSEN colloquium, TU Braunschweig, May 15, 2025. [ slides ] [ abstract ]",
+				"links": [
+					{
+						"phrase": "[ slides ]",
+						"href": "/talks/musen-pathsim-2025.pdf"
+					},
+					{
+						"phrase": "[ abstract ]",
+						"href": "/talks/musen-2025-abstract.png"
+					}
+				]
+			},
+			{
+				"text": "Vom Transistor zum Analogrechner. July 19, 2023. [ slides ]",
+				"links": [
+					{
+						"phrase": "[ slides ]",
+						"href": "/talks/analogrechner-2023.pdf"
 					}
 				]
 			}

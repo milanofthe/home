@@ -1,13 +1,13 @@
 <script lang="ts">
+	import InlineProse from '$lib/components/InlineProse.svelte';
 	import Navigation from '$lib/components/Navigation.svelte';
 	import Seo from '$lib/components/Seo.svelte';
 	import ArticlePage from '$lib/components/ArticlePage.svelte';
 	import { ArticleGrid } from '$lib/layout/articleLayout';
 	import { about } from '$lib/data/content.json';
-	import { entryText, toTimeline, type TimelineEntryJson } from '$lib/content/timeline';
+	import { toTimeline, type TimelineEntryJson } from '$lib/content/timeline';
 
-	const entries = about.timeline as TimelineEntryJson[];
-	const timeline = toTimeline(entries);
+	const timeline = toTimeline(about.timeline as TimelineEntryJson[]);
 
 	function build(cols: number, cellRatio: number) {
 		const g = new ArticleGrid(cols, 'neutral', 6, cellRatio);
@@ -20,7 +20,7 @@
 
 <Seo
 	title="Timeline - Milan Rother"
-	description="My education, research and software projects in pictures, from my first circuit models to today's solvers."
+	description="I started writing simulation software during my studies in electrical engineering at TU Braunschweig."
 	path="/about/timeline/"
 />
 
@@ -29,10 +29,24 @@
 	{#snippet semantic()}
 		<h1>Timeline</h1>
 		<ul>
-			{#each entries as entry}
+			{#each timeline as entry}
 				<li>
 					<strong>{entry.period}: {entry.heading}.</strong>
-					{entryText(entry)}
+					{#each entry.body ?? [] as paragraph}
+						<p>
+							{#if typeof paragraph === 'string'}
+								{paragraph}
+							{:else}
+								<InlineProse segments={paragraph} />
+							{/if}
+						</p>
+					{/each}
+					{#each entry.images ?? [] as image}
+						{#if image.href}<a href={image.href}>{image.label}</a>{/if}
+					{/each}
+					{#each entry.links ?? [] as link}
+						<a href={link.href}>{link.text}</a>
+					{/each}
 				</li>
 			{/each}
 		</ul>

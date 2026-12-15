@@ -55,10 +55,3 @@ export function toTimeline(entries: TimelineEntryJson[]): TimelineEntry[] {
 			.filter((l): l is { text: string; href: string } => Boolean(l.href))
 	}));
 }
-
-// Plain-text flattening for the semantic (screen-reader / SEO) markup.
-export function entryText(entry: TimelineEntryJson): string {
-	return (entry.body ?? [])
-		.map((p) => (typeof p === 'string' ? p : p.text))
-		.join(' ');
-}

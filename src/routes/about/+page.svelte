@@ -1,8 +1,9 @@
 <script lang="ts">
+	import InlineProse from '$lib/components/InlineProse.svelte';
 	import Navigation from '$lib/components/Navigation.svelte';
 	import Seo from '$lib/components/Seo.svelte';
 	import ArticlePage from '$lib/components/ArticlePage.svelte';
-	import { ArticleGrid, type TextSegment } from '$lib/layout/articleLayout';
+	import { ArticleGrid } from '$lib/layout/articleLayout';
 	import { about } from '$lib/data/content.json';
 	import { toSegments } from '$lib/content/prose';
 
@@ -20,9 +21,9 @@
 		const g = new ArticleGrid(cols, 'neutral', 6, cellRatio);
 		g.title(about.heading);
 		if (g.twoCol) {
-			g.imageWithText('left', '/images/headshot_milan.webp', 'milan.png', 23, 12, story);
+			g.imageWithText('left', '/images/headshot_milan.webp', 'Milan Rother', 23, 12, story);
 		} else {
-			g.image('/images/headshot_milan.webp', 'milan.png', 28, 12);
+			g.image('/images/headshot_milan.webp', 'Milan Rother', 28, 12);
 			for (const p of story) g.paragraph(p);
 		}
 		g.cta(links);
@@ -36,21 +37,16 @@
 
 <Seo
 	title="About - Milan Rother"
-	description="How I got from RF circuit design and an analog computer emulator to RapidMoM, SANE and PathSim. My CV, publications and talks."
+	description="I started out in RF circuit design and wrote an analog computer emulator that grew into PathSim."
 	path="/about/"
 />
 
 <Navigation />
-{#snippet prose(segments: TextSegment[])}
-	{#each segments as segment}
-		{#if segment.href}<a href={segment.href}>{segment.text}</a>{:else}{segment.text}{/if}
-	{/each}
-{/snippet}
 <ArticlePage {build}>
 	{#snippet semantic()}
 		<h1>About Milan Rother</h1>
 		{#each story as p}
-			<p>{@render prose(p)}</p>
+			<p><InlineProse segments={p} /></p>
 		{/each}
 		{#each links as link}
 			<a href={link.href}>{link.text}</a>
@@ -59,7 +55,7 @@
 			<h2>{section.title}</h2>
 			<ul>
 				{#each section.items as item}
-					<li>{@render prose(item)}</li>
+					<li><InlineProse segments={item} /></li>
 				{/each}
 			</ul>
 		{/each}
