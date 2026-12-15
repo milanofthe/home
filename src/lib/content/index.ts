@@ -53,7 +53,7 @@ export const projectSections: { label: string; items: StackPage[] }[] = [
 				src: '/images/rapidfem-rfic.png', label: 'On-chip spiral inductor',
 				intro: 'I use the same Python model of the geometry, materials and ports for a frequency sweep and a transient simulation. RapidFEM implements both solvers in Rust.',
 				example: 'For the spiral inductor above, the frequency solver computes fields and S-parameters at selected frequencies. The time domain solver follows a pulse through the structure using a discontinuous Galerkin discretization.',
-				links: [{ text: 'Open the notebook', href: 'https://fem.rapidpassives.org/notebook?example=fd_iris_filter' }, { text: 'RapidFEM', href: 'https://fem.rapidpassives.org' }]
+				links: [{ text: 'Open RapidFEM', href: 'https://fem.rapidpassives.org/' }, github('rapidfem')]
 			},
 			{
 				slug: 'rapidmesh', title: 'RapidMesh', accent: 'rapidpassives',

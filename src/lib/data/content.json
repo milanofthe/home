@@ -487,12 +487,6 @@
 				"period": "Dec 2024",
 				"heading": "Analog Insydes",
 				"project": "sane",
-				"links": [
-					{
-						"text": "[ sca ]",
-						"href": "https://github.com/milanofthe/sca"
-					}
-				],
 				"body": [
 					{
 						"text": "In December 2024 I started working with Ralf Sommer on reviving Analog Insydes, a Mathematica package he developed for symbolic circuit analysis. I picked up some of these ideas again when I started working on SANE.",
