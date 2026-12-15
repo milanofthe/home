@@ -182,6 +182,12 @@ export class ArticleGrid {
 		this.row = topRows;
 	}
 
+	// Limit the width as well as the height so a portrait keeps a tight frame.
+	private frameWidth(available: number, aspect: number | undefined, maxRows: number, borders = 2): number {
+		if (!aspect) return available;
+		return Math.min(available, Math.floor(maxRows * aspect / this.cellRatio) + borders);
+	}
+
 	// Frame height (inner rows) for an image at its real aspect ratio, given
 	// the inner frame width in cells. Falls back to the declared height when
 	// the image is not in the dimensions map.
@@ -616,15 +622,17 @@ export class ArticleGrid {
 
 	// At a common height, each image needs a width proportional to its aspect ratio.
 	// Reserve the frame edges and gap before distributing whole character cells.
-	projectTiles(items: { title: string; href: string; src: string; tagline?: string; accent: AccentKey }[]) {
+	projectTiles(items: { title: string; href: string; src: string; tagline?: string; accent: AccentKey }[], maxRows = Infinity) {
 		const previous = this.accentKey;
 		const columns = this.twoCol ? 2 : 1;
 		for (let i = 0; i < items.length; i += columns) {
 			const band = items.slice(i, i + columns);
-			const width = band.length === columns ? this.contentWidth : Math.floor((this.contentWidth - TILE_GAP) / columns);
-			const inner = width - 2 * band.length - TILE_GAP * (band.length - 1);
+			const available = band.length === columns ? this.contentWidth : Math.floor((this.contentWidth - TILE_GAP) / columns);
+			const borders = 2 * band.length + TILE_GAP * (band.length - 1);
 			const ratios = band.map(item => imageAspect(item.src) ?? TILE_AR);
 			const total = ratios.reduce((sum, ratio) => sum + ratio, 0);
+			const width = this.frameWidth(available, total, maxRows, borders);
+			const inner = width - borders;
 			const height = Math.round(inner * this.cellRatio / total);
 			let col = this.centerCol(width);
 			let remaining = inner;
@@ -645,7 +653,7 @@ export class ArticleGrid {
 	}
 
 	image(src: string, label: string, w: number, h: number, opts?: { href?: string; fit?: 'cover' | 'contain'; background?: string }) {
-		const fw = Math.min(w, this.contentWidth);
+		const fw = this.frameWidth(Math.min(w, this.contentWidth), imageAspect(src), h);
 		const rows = this.imageRows(src, fw - 2, Math.min(h, 24));
 		const col = this.startCol + Math.floor((this.contentWidth - fw) / 2);
 		const consumed = this.drawFrame(this.row, col, fw, rows, label, src, opts);
@@ -659,16 +667,15 @@ export class ArticleGrid {
 		paragraphs: TextSegment[][], opts?: { href?: string; fit?: 'cover' | 'contain'; background?: string }
 	) {
 		if (!this.twoCol) {
-			const stackedRows = this.imageRows(src, this.contentWidth - 2, Math.min(imgH, 12));
-			const consumed = this.drawFrame(this.row, this.startCol, this.contentWidth, stackedRows, label, src, opts);
-			this.row += consumed + 1;
+			this.image(src, label, this.contentWidth, imgH, opts);
 			for (const p of paragraphs) this.paragraph(p);
 			return;
 		}
 		// Declared widths date from a single 104-cell content width. Now that prose
 		// has its own measure, a float can take more of the band: scale the declared
 		// width, and stop where the column beside it would stop being readable.
-		const w = Math.min(Math.round(imgW * IMAGE_SCALE), this.contentWidth - MIN_BESIDE - 2);
+		const available = Math.min(Math.round(imgW * IMAGE_SCALE), this.contentWidth - MIN_BESIDE - 2);
+		const w = this.frameWidth(available, imageAspect(src), imgH);
 		const rows = this.imageRows(src, w - 2, imgH);
 		const imgTotalH = rows + 2;
 		const gap = 2;

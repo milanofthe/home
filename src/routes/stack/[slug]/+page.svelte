@@ -7,11 +7,15 @@
 	import { toSegments } from '$lib/content/prose';
 	import InlineProse from '$lib/components/InlineProse.svelte';
 
+	const figureRows = 22;
+	const besideTextRows = 16;
+
 	let { data } = $props();
 	let page = $derived(getStackPage(data.slug)!);
 
 	const sections = $derived(page.sections.map(section => ({
 		...section,
+		image: section.image && { ...section.image, src: section.image.src ?? page.src },
 		paragraphs: section.paragraphs.map(toSegments)
 	})));
 
@@ -27,12 +31,12 @@
 		for (const { heading, image, comparison, paragraphs, code } of sections) {
 			g.sectionHeading(heading);
 			if (comparison) {
-				g.projectTiles(comparison.map(item => ({ ...item, href: item.src, accent: page.accent })));
+				g.projectTiles(comparison.map(item => ({ ...item, href: item.src, accent: page.accent })), besideTextRows);
 			}
 			if (image?.side) {
-				g.imageWithText(image.side, image.src ?? page.src, image.label, 46, 14, paragraphs, { fit: 'contain' });
+				g.imageWithText(image.side, image.src, image.label, 46, besideTextRows, paragraphs, { href: image.src, fit: 'contain' });
 			} else {
-				if (image) g.image(image.src ?? page.src, image.label, g.textWidth, 18, { fit: 'contain' });
+				if (image) g.image(image.src, image.label, g.contentWidth, figureRows, { href: image.src, fit: 'contain' });
 				for (const p of paragraphs) g.paragraph(p);
 			}
 			if (code) g.codeBlock(code.source, code.language);
@@ -63,7 +67,7 @@
 			{#each section.comparison ?? [] as item}
 				<a href={item.src}><img src={item.src} alt={item.title} /></a>
 			{/each}
-			{#if section.image}<img src={section.image.src ?? page.src} alt={section.image.label} />{/if}
+			{#if section.image}<a href={section.image.src}><img src={section.image.src} alt={section.image.label} /></a>{/if}
 			{#each section.paragraphs as paragraph}
 				<p><InlineProse segments={paragraph} /></p>
 			{/each}
