@@ -40,8 +40,8 @@
 		{
 			label: 'numerical libraries',
 			items: [
-				project('rslab', '/images/rslab-memory-plan.png'),
-				project('rsdag', '/images/rsdag-bodies.png'),
+				project('rslab', '/images/rslab.svg'),
+				project('rsdag', '/images/rsdag.svg'),
 				external('rspool', '/images/rspool.svg', 'A shared pool of worker threads for numerical libraries.'),
 				external('rsprobe', '/images/rsprobe.svg', 'Timing, memory and iteration counts across the layers of a solver.')
 			]

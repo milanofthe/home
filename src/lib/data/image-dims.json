@@ -163,6 +163,10 @@
 		1041,
 		1309
 	],
+	"/images/rsdag.svg": [
+		800,
+		460
+	],
 	"/images/rslab-memory-plan.png": [
 		1478,
 		726
@@ -170,6 +174,10 @@
 	"/images/rslab-pardiso.png": [
 		1487,
 		864
+	],
+	"/images/rslab.svg": [
+		800,
+		460
 	],
 	"/images/rspool.svg": [
 		800,
