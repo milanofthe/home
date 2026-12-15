@@ -137,6 +137,11 @@ export interface TimelineEntry {
 	links?: { text: string; href: string }[];
 }
 
+function imageAspect(src: string) {
+	const dims = IMAGE_DIMS[src];
+	return dims ? dims[0] / dims[1] : undefined;
+}
+
 export class ArticleGrid {
 	readonly cols: number;
 	readonly contentWidth: number;
@@ -181,10 +186,9 @@ export class ArticleGrid {
 	// the inner frame width in cells. Falls back to the declared height when
 	// the image is not in the dimensions map.
 	private imageRows(src: string, innerCols: number, fallback: number): number {
-		const dims = IMAGE_DIMS[src];
-		if (!dims) return fallback;
-		const [iw, ih] = dims;
-		const rows = Math.round((innerCols * this.cellRatio * ih) / iw);
+		const aspect = imageAspect(src);
+		if (!aspect) return fallback;
+		const rows = Math.round(innerCols * this.cellRatio / aspect);
 		return Math.max(4, Math.min(rows, 36));
 	}
 
@@ -198,10 +202,7 @@ export class ArticleGrid {
 	// tall and thin at two-up: three to a band gives them a sane height and a
 	// proportion closer to the page they are. Landscape stays two-up.
 	private tilesPerBand(images: TimelineImage[], imgColW: number): number {
-		const allPortrait = images.every((img) => {
-			const dims = IMAGE_DIMS[img.src];
-			return dims ? dims[0] / dims[1] < 1 : false;
-		});
+		const allPortrait = images.every(img => (imageAspect(img.src) ?? TILE_AR) < 1);
 		if (!allPortrait) return 2;
 		return Math.floor((imgColW - 2 * TILE_GAP) / 3) >= TILE_W_MIN ? 3 : 2;
 	}
@@ -623,23 +624,32 @@ export class ArticleGrid {
 		return h + 2;
 	}
 
-	// Project tiles share a baseline even when the screenshots have different proportions.
-	projectTiles(items: { title: string; href: string; src: string; tagline: string; accent: AccentKey }[]) {
+	// At a common height, each image needs a width proportional to its aspect ratio.
+	// Reserve the frame edges and gap before distributing whole character cells.
+	projectTiles(items: { title: string; href: string; src: string; tagline?: string; accent: AccentKey }[]) {
 		const previous = this.accentKey;
 		const columns = this.twoCol ? 2 : 1;
-		const width = Math.floor((this.contentWidth - (columns - 1) * TILE_GAP) / columns);
-		const height = Math.round((width - 2) * this.cellRatio / TILE_AR);
 		for (let i = 0; i < items.length; i += columns) {
 			const band = items.slice(i, i + columns);
-			const start = this.centerCol(band.length * width + (band.length - 1) * TILE_GAP);
+			const width = band.length === columns ? this.contentWidth : Math.floor((this.contentWidth - TILE_GAP) / columns);
+			const inner = width - 2 * band.length - TILE_GAP * (band.length - 1);
+			const ratios = band.map(item => imageAspect(item.src) ?? TILE_AR);
+			const total = ratios.reduce((sum, ratio) => sum + ratio, 0);
+			const height = Math.round(inner * this.cellRatio / total);
+			let col = this.centerCol(width);
+			let remaining = inner;
 			let lines = 0;
 			for (const [index, item] of band.entries()) {
-				const col = start + index * (width + TILE_GAP);
+				const cols = index === band.length - 1 ? remaining : Math.round(inner * ratios[index] / total);
 				this.setAccent(item.accent);
-				this.drawFrame(this.row, col, width, height, item.title, item.src, { href: item.href, fit: 'contain' });
-				lines = Math.max(lines, this.paragraph(item.tagline, width - 2, col + 1, this.row + height + 3));
+				this.drawFrame(this.row, col, cols + 2, height, item.title, item.src, { href: item.href, fit: 'contain' });
+				if (item.tagline) {
+					lines = Math.max(lines, this.paragraph(item.tagline, cols, col + 1, this.row + height + 3));
+				}
+				col += cols + 2 + TILE_GAP;
+				remaining -= cols;
 			}
-			this.row += height + 3 + lines + 2;
+			this.row += height + 3 + (lines ? lines + 2 : 0);
 		}
 		this.setAccent(previous);
 	}

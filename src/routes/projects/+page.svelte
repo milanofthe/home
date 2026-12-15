@@ -22,10 +22,10 @@
 			items: [
 				project('rapidmom', '/images/rapidmom-block-current.png'),
 				project('sane', '/images/sane-twin-t.png'),
-				project('rapidfem', '/images/rapidfem-iris.png'),
-				project('rapidmesh', '/images/rapidmesh-resonator.png'),
+				project('rapidfem', '/images/rapidfem-rfic.png'),
+				project('rapidmesh', '/images/rapidmesh-step-part.png'),
 				project('rapidpassives', '/screenshots/rapidpassives-transformer.png'),
-				external('vectfit', '/images/timeline/vf-freq.png', 'Vector fitting of multiport networks with passivity enforcement and Verilog-A export.')
+				external('vectfit', '/images/vectfit.svg', 'Vector fitting of multiport networks with passivity enforcement and Verilog-A export.')
 			]
 		},
 		{
@@ -33,15 +33,15 @@
 			items: [
 				project('pathsim', '/screenshots/pathsim-org.png'),
 				project('pathview', '/images/pathview-pid.png'),
-				project('fastsim', '/images/fastsim-casadi-cold.png'),
-				project('solvers', '/images/solvers-gallery.png')
+				project('fastsim', '/images/fastsim-codegen-ui.png'),
+				project('solvers', '/screenshots/solvers-library.png')
 			]
 		},
 		{
 			label: 'numerical libraries',
 			items: [
 				project('rslab', '/images/rslab-memory-plan.png'),
-				project('rsdag', '/images/rsdag-tape.png'),
+				project('rsdag', '/images/rsdag-bodies.png'),
 				external('rspool', '/images/rspool.svg', 'A shared pool of worker threads for numerical libraries.'),
 				external('rsprobe', '/images/rsprobe.svg', 'Timing, memory and iteration counts across the layers of a solver.')
 			]
@@ -57,7 +57,7 @@
 			label: 'small solvers',
 			items: [
 				project('nanospice', '/images/nanospice-slide-osc.png'),
-				project('nanofem', '/images/nanofem-field.png')
+				project('nanofem', '/images/nanofem-mesh.png')
 			]
 		},
 		{

@@ -9,21 +9,21 @@
 
 	const selected = [
 		{ slug: 'rapidmom', tiles: [
-			{ label: 'PA mesh', src: '/images/rapidmom-block-mesh.png' },
-			{ label: 'Current density', src: '/images/rapidmom-block-current.png' }
+			{ title: 'PA mesh', src: '/images/rapidmom-block-mesh.png' },
+			{ title: 'Current density', src: '/images/rapidmom-block-current.png' }
 		] },
 		{ slug: 'sane', tiles: [
-			{ label: 'Twin-T filter', src: '/images/sane-twin-t.png', href: 'https://sane.milanrother.com/?theme=dark' },
-			{ label: 'Symbolic graph', src: '/screenshots/sane-graph.png', href: 'https://sane.milanrother.com/?theme=dark#graph' }
+			{ title: 'Twin-T filter', src: '/images/sane-twin-t.png', href: 'https://sane.milanrother.com/?theme=dark' },
+			{ title: 'Common-emitter stage', src: '/images/sane-common-emitter.png', href: 'https://sane.milanrother.com/?theme=dark#graph' }
 		] },
 		{ slug: 'pathsim', tiles: [
-			{ label: 'PathSim', src: '/screenshots/pathsim-org.png', href: 'https://pathsim.org/?theme=dark' },
-			{ label: 'Docs', src: '/screenshots/docs-pathsim-org.png', href: 'https://docs.pathsim.org/?theme=dark' }
+			{ title: 'PathSim', src: '/screenshots/pathsim-org.png', href: 'https://pathsim.org/?theme=dark' },
+			{ title: 'Docs', src: '/screenshots/docs-pathsim-org.png', href: 'https://docs.pathsim.org/?theme=dark' }
 		] }
 	].map(({ slug, tiles }) => {
 		const { title, accent, tagline } = getStackPage(slug)!;
 		const href = '/stack/' + slug + '/';
-		return { title, accent, tagline, href, tiles: tiles.map(tile => ({ href, ...tile, w: 56, h: 14 })) };
+		return { title, accent, tagline, href, tiles: tiles.map(tile => ({ href, accent, ...tile })) };
 	});
 
 	function build(cols: number, cellRatio: number) {
@@ -38,7 +38,7 @@
 			g.setAccent(accent);
 			g.anchor(title.toLowerCase());
 			g.paragraph([{ text: title, href }, { text: ' / ' + tagline }]);
-			g.imageRow(tiles);
+			g.projectTiles(tiles);
 			g.cta([{ text: '[ more on ' + title + ' -> ]', href }]);
 			g.spacer();
 		}

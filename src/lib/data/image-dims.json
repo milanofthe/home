@@ -1,7 +1,11 @@
 {
 	"/images/circuit-reference-suite.png": [
-		1914,
-		587
+		989,
+		635
+	],
+	"/images/em-reference-suite.svg": [
+		346,
+		302
 	],
 	"/images/fastsim-casadi-cold.png": [
 		1600,
@@ -42,6 +46,10 @@
 	"/images/nanospice-slide-title.png": [
 		1386,
 		780
+	],
+	"/images/negentropy.svg": [
+		880,
+		336
 	],
 	"/images/pathsim-pitch.png": [
 		1193,
@@ -162,6 +170,14 @@
 	"/images/rslab-pardiso.png": [
 		1487,
 		864
+	],
+	"/images/rspool.svg": [
+		800,
+		460
+	],
+	"/images/rsprobe.svg": [
+		800,
+		460
 	],
 	"/images/sane-common-emitter.png": [
 		1240,
@@ -302,6 +318,10 @@
 	"/images/timeline/wun-title.png": [
 		914,
 		1307
+	],
+	"/images/vectfit.svg": [
+		800,
+		460
 	],
 	"/screenshots/docs-pathsim-org-dark.png": [
 		2880,
