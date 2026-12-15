@@ -540,20 +540,29 @@
 				"images": [
 					{
 						"src": "/images/timeline/harmonicbalance.png",
-						"label": "Harmonic balance",
+						"label": "Duffing oscillator at omega = 1",
 						"fit": "contain",
 						"background": "#ffffff",
-						"href": "https://github.com/milanofthe/harmonicbalance"
+						"href": "/images/timeline/harmonicbalance.png"
+					},
+					{
+						"src": "/images/timeline/duffing-continuation.png",
+						"label": "Arc-length continuation",
+						"fit": "contain",
+						"background": "#ffffff",
+						"href": "/images/timeline/duffing-continuation.png"
 					}
 				],
 				"links": [
 					{
-						"text": "[ harmonicbalance ]",
+						"text": "[ harmonicbalance on GitHub ]",
 						"href": "https://github.com/milanofthe/harmonicbalance"
 					}
 				],
 				"body": [
-					"Around that time I also wrote a little harmonic balance solver. I was interested in the periodic steady state of nonlinear circuits and wanted to calculate it directly in the frequency domain."
+					"Around that time I was helping out a friend with his master's thesis on alternating frequency-time harmonic balance (AFT-HB) and thought I'd give it a go myself. I wanted to see how little code it would take to build an object-oriented framework in Python.",
+					"With a bit of operator overloading I could write X**3 for the cubic spring term of the Duffing oscillator, even though X was a Fourier series.",
+					"I also implemented a predictor-corrector method for arc-length continuation. With five harmonics I got three different periodic solutions at omega = 3 (the red dots)."
 				]
 			},
 			{

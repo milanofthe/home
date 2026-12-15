@@ -239,6 +239,10 @@
 		900,
 		900
 	],
+	"/images/timeline/duffing-continuation.png": [
+		947,
+		468
+	],
 	"/images/timeline/fdtd-coupler.png": [
 		640,
 		630
@@ -285,7 +289,7 @@
 	],
 	"/images/timeline/harmonicbalance.png": [
 		947,
-		587
+		468
 	],
 	"/images/timeline/interactive-bode.png": [
 		1380,
