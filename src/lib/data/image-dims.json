@@ -107,6 +107,22 @@
 		1021,
 		760
 	],
+	"/images/rapidmom/balun-device.png": [
+		1080,
+		1080
+	],
+	"/images/rapidmom/bandpass-device.png": [
+		1080,
+		1080
+	],
+	"/images/rapidmom/siw-device.png": [
+		1080,
+		1080
+	],
+	"/images/rapidmom/transformer-device.png": [
+		1080,
+		1080
+	],
 	"/images/rapidmom-block-current.png": [
 		1600,
 		1110
@@ -122,10 +138,6 @@
 	"/images/rapidmom-momcap.png": [
 		1332,
 		1132
-	],
-	"/images/rapidmom-patch-array.png": [
-		817,
-		636
 	],
 	"/images/rapidmom-scaling.png": [
 		1258,

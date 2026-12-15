@@ -4,9 +4,20 @@
 	import ArticlePage from '$lib/components/ArticlePage.svelte';
 	import { ArticleGrid, type ArticleResult } from '$lib/layout/articleLayout';
 	import { getStackPage } from '$lib/content';
+	import { toSegments } from '$lib/content/prose';
+	import InlineProse from '$lib/components/InlineProse.svelte';
+
+	const figureRows = 22;
+	const besideTextRows = 16;
 
 	let { data } = $props();
 	let page = $derived(getStackPage(data.slug)!);
+
+	const sections = $derived(page.sections.map(section => ({
+		...section,
+		image: section.image && { ...section.image, src: section.image.src ?? page.src },
+		paragraphs: section.paragraphs.map(toSegments)
+	})));
 
 	let build = $derived((cols: number, cellRatio: number): ArticleResult => {
 		const g = new ArticleGrid(cols, page.accent, 6, cellRatio);
@@ -17,9 +28,19 @@
 		g.cta(page.links.map(({ text, href }) => ({ text: '[ ' + text + ' -> ]', href })));
 		g.spacer();
 		g.paragraph(page.intro);
-		g.image(page.src, page.label, 76, 18, { fit: 'contain' });
-		g.paragraph(page.example);
-		if (page.code) g.codeBlock(page.code.source, page.code.language);
+		for (const { heading, image, comparison, paragraphs, code } of sections) {
+			g.sectionHeading(heading);
+			if (comparison) {
+				g.projectTiles(comparison.map(item => ({ ...item, href: item.src, accent: page.accent })), figureRows);
+			}
+			if (image?.side) {
+				g.imageWithText(image.side, image.src, image.label, 46, besideTextRows, paragraphs, { href: image.src, fit: 'contain' });
+			} else {
+				if (image) g.image(image.src, image.label, g.contentWidth, figureRows, { href: image.src, fit: 'contain' });
+				for (const p of paragraphs) g.paragraph(p);
+			}
+			if (code) g.codeBlock(code.source, code.language);
+		}
 		return g.finish();
 	});
 </script>
@@ -41,8 +62,16 @@
 			<a href={link.href}>{link.text}</a>
 		{/each}
 		<p>{page.intro}</p>
-		<img src={page.src} alt={page.label} />
-		<p>{page.example}</p>
-		{#if page.code}<pre><code>{page.code.source}</code></pre>{/if}
+		{#each sections as section}
+			<h2>{section.heading}</h2>
+			{#each section.comparison ?? [] as item}
+				<a href={item.src}><img src={item.src} alt={item.title} /></a>
+			{/each}
+			{#if section.image}<a href={section.image.src}><img src={section.image.src} alt={section.image.label} /></a>{/if}
+			{#each section.paragraphs as paragraph}
+				<p><InlineProse segments={paragraph} /></p>
+			{/each}
+			{#if section.code}<pre><code>{section.code.source}</code></pre>{/if}
+		{/each}
 	{/snippet}
 </ArticlePage>
