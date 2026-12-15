@@ -20,22 +20,16 @@ each, all by automatic differentiation of one symbolic DAG.
 import numpy as np
 import sane
 
-model = sane.Circuit.parse("""
+ckt = sane.Circuit.parse("""
     V1 in 0 5
     R1 in out 1k
     C1 out 0 1u
-""").extract()
-
-op   = model.operating_point()          # DC bias, labeled by node
-ss   = model.small_signal("V1", "out")  # linearize at the bias
-ss.poles()                              # [-1000.+0.j], the RC pole
-traj = model.transient(np.linspace(0, 5e-3, 200))
-sens = op.sensitivity("out")            # exact dy/dp, one adjoint solve
-sens.ranked()                           # parameters by relative sensitivity
+""")
+ckt.set(R1=2e3)
+op = ckt.operating_point()
+op.sensitivity("out")
+ac = ckt.ac("V1", np.geomspace(10, 1e5, 50))
 ```
-
-Results are labeled by name and keep their solved state, and parameters read
-and write hierarchically: model.X1.R2 = 1e3.
 
 ## Frontends and devices
 

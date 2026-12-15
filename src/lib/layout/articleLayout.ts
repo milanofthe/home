@@ -1,12 +1,7 @@
-// Article grid engine: the /lab prototype's layout primitives, extracted and
-// parametrized. Builds the same Cell[][] the landing grid uses, but with an
-// article flow: title, paragraphs with inline links, floated framed images,
-// code blocks. Used by the /stack/<project> pages and the other subpages.
-
+import { CONTACT_EMAIL, GITHUB_URL, LINKEDIN_URL, X_URL } from '$lib/config';
 import { FILLER_SOURCE } from '$lib/data/filler-source';
 import imageDims from '$lib/data/image-dims.json';
-import type { AccentKey } from '$lib/accents';
-import { glowFor } from '$lib/content/prose';
+import { accentClass, type AccentKey } from '$lib/accents';
 import type { Cell, CellType } from './gridLayout';
 
 /// Timeline artifacts share one column width and pack two abreast; the height of
@@ -58,11 +53,6 @@ function accentTypes(accent: AccentKey): AccentTypes {
 		link: `link-${accent}` as CellType,
 		frame: `frame-${accent}` as CellType
 	};
-}
-
-// Accent for inline links that point at another project's page.
-export function linkTypeFor(accent: AccentKey): CellType {
-	return accentTypes(accent).link;
 }
 
 export interface ArticleImage {
@@ -156,6 +146,7 @@ export class ArticleGrid {
 	readonly twoCol: boolean;
 	readonly cellRatio: number; // charWidth / lineHeight of a grid cell
 
+	private accentKey: AccentKey;
 	private accent: AccentTypes;
 	private grid: Cell[][] = [];
 	private images: ArticleImage[] = [];
@@ -167,6 +158,7 @@ export class ArticleGrid {
 
 	constructor(cols: number, accent: AccentKey = 'neutral', topRows = 3, cellRatio = 0.4) {
 		this.cols = cols;
+		this.accentKey = accent;
 		this.accent = accentTypes(accent);
 		// Two widths, as on the landing page: images, rules and code span the full
 		// content column, prose wraps narrower because a 114-character line is not
@@ -215,6 +207,7 @@ export class ArticleGrid {
 	}
 
 	setAccent(accent: AccentKey) {
+		this.accentKey = accent;
 		this.accent = accentTypes(accent);
 	}
 
@@ -295,7 +288,7 @@ export class ArticleGrid {
 	// Section heading inside the article, padded with the fill char across the
 	// grid less a four-character margin (same divider look as the landing page).
 	sectionHeading(text: string, fillChar = '-') {
-		const target = this.cols - 8;
+		const target = this.contentWidth;
 		let line = text;
 		if (text.length < target - 4) {
 			const total = target - text.length - 2;
@@ -492,7 +485,7 @@ export class ArticleGrid {
 
 		for (const entry of entries) {
 			const entryAccent = entry.accent ? accentTypes(entry.accent) : this.accent;
-			const entryGlow = glowFor(entry.accent);
+			const entryGlow = accentClass(entry.accent);
 			const entryStart = this.row;
 
 			// Year, connector and heading share the first row of the entry.
@@ -624,21 +617,41 @@ export class ArticleGrid {
 		this.placeLine(startRow + h + 1, col, '+' + '-'.repeat(w - 2) + '+', this.accent.frame);
 		this.images.push({
 			src, label, href: opts?.href, fit: opts?.fit, background: opts?.background,
-			glow: opts?.glow,
+			glow: opts?.glow ?? accentClass(this.accentKey),
 			row: startRow + 1, col: col + 1, rows: h, cols: w - 2
 		});
 		return h + 2;
 	}
 
-	// Centered standalone framed image, height from the real aspect ratio.
+	// Project tiles share a baseline even when the screenshots have different proportions.
+	projectTiles(items: { title: string; href: string; src: string; tagline: string; accent: AccentKey }[]) {
+		const previous = this.accentKey;
+		const columns = this.twoCol ? 2 : 1;
+		const width = Math.floor((this.contentWidth - (columns - 1) * TILE_GAP) / columns);
+		const height = Math.round((width - 2) * this.cellRatio / TILE_AR);
+		for (let i = 0; i < items.length; i += columns) {
+			const band = items.slice(i, i + columns);
+			const start = this.centerCol(band.length * width + (band.length - 1) * TILE_GAP);
+			let lines = 0;
+			for (const [index, item] of band.entries()) {
+				const col = start + index * (width + TILE_GAP);
+				this.setAccent(item.accent);
+				this.drawFrame(this.row, col, width, height, item.title, item.src, { href: item.href, fit: 'contain' });
+				lines = Math.max(lines, this.paragraph(item.tagline, width - 2, col + 1, this.row + height + 3));
+			}
+			this.row += height + 3 + lines + 2;
+		}
+		this.setAccent(previous);
+	}
+
 	// A row of figures that belong together, drawn on one baseline. The declared
 	// widths divide the measure, so two pictures of different proportions can be
 	// given matching heights by writing the wider one wider.
-	imageRow(images: { src: string; label: string; w: number; h: number; fit?: 'contain' }[]) {
+	imageRow(images: (TimelineImage & { w: number; h: number })[]) {
 		// A single figure, or a grid too narrow for two columns (a phone): one per
 		// band, each at the full measure, rather than side by side at half of it.
 		if (images.length === 1 || !this.twoCol) {
-			for (const im of images) this.image(im.src, im.label, im.w, im.h, im.fit ? { fit: im.fit } : undefined);
+			for (const im of images) this.image(im.src, im.label, im.w, im.h, im);
 			return;
 		}
 		const gaps = TILE_GAP * (images.length - 1);
@@ -650,7 +663,7 @@ export class ArticleGrid {
 		let bandRows = 0;
 		images.forEach((im, index) => {
 			const rows = this.imageRows(im.src, widths[index] - 2, im.h);
-			this.drawFrame(this.row, col, widths[index], rows, im.label, im.src, im.fit ? { fit: im.fit } : undefined);
+			this.drawFrame(this.row, col, widths[index], rows, im.label, im.src, im);
 			bandRows = Math.max(bandRows, rows);
 			col += widths[index] + TILE_GAP;
 		});
@@ -666,7 +679,7 @@ export class ArticleGrid {
 	}
 
 	// Float an image to one side; the paragraph wraps beside it, then flows
-	// full width below (the /lab look). Falls back to stacked on narrow grids.
+	// full width below. Falls back to stacked on narrow grids.
 	imageWithText(
 		side: 'left' | 'right', src: string, label: string, imgW: number, imgH: number,
 		segments: string | TextSegment[], opts?: { href?: string; fit?: 'cover' | 'contain'; background?: string }
@@ -758,9 +771,7 @@ export class ArticleGrid {
 		return this.startCol + Math.max(0, Math.floor((this.contentWidth - length) / 2));
 	}
 
-	// The site-wide contact block: booking CTA, email, and the inline grid
-	// form, centered like the landing page contact section. ArticlePage
-	// renders the actual inputs over the field rows.
+	// ArticlePage places the native form controls over these rows.
 	contactSection(opts: { bookingUrl: string; email: string; privacy?: string }) {
 		this.anchor('contact');
 		this.sectionHeading('GET IN TOUCH', '=');
@@ -825,6 +836,14 @@ export class ArticleGrid {
 	}
 
 	finish(trailingRows = 3): ArticleResult {
+		this.spacer(2);
+		this.paragraph([
+			...(!this.formFields.length ? [{ text: CONTACT_EMAIL, href: 'mailto:' + CONTACT_EMAIL }] : []),
+			{ text: 'GitHub', href: GITHUB_URL },
+			{ text: 'LinkedIn', href: LINKEDIN_URL },
+			{ text: 'X', href: X_URL }
+		]);
+		this.paragraph([{ text: 'Impressum', href: '/impressum/' }, { text: 'Datenschutz', href: '/datenschutz/' }]);
 		this.ensureRow(this.row + trailingRows);
 		return {
 			cells: this.grid,

@@ -1,6 +1,3 @@
-// Shared contact form submission: validation + Formspark POST. Used by the
-// landing grid form (CodeRainPage) and the article page forms.
-
 export const CONTACT_ACTION = 'https://whatsmytraffic.com/f/dekijnkgbvrk';
 
 export interface SubmitResult {

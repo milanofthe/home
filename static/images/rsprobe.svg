@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 530 308">
+  <title>rsprobe</title>
+  <rect width="530" height="308" fill="#0f0f0f"/>
+  <g font-family="monospace" font-size="17" fill="#f0efe9" xml:space="preserve">
+    <text x="24" y="32"><tspan fill="#4e95d9">let</tspan> ctx = <tspan fill="#6b8afd">rsprobe</tspan>::Context::new();</text>
+    <text x="24" y="56">ctx.param(<tspan fill="#6fdc8e">"n"</tspan>, n);</text>
+    <text x="24" y="80"><tspan fill="#4e95d9">let</tspan> _on = ctx.enter();</text>
+    <text x="24" y="104">{</text>
+    <text x="24" y="128">    <tspan fill="#4e95d9">let</tspan> _s = <tspan fill="#6b8afd">rsprobe</tspan>::scope!(<tspan fill="#6fdc8e">"factor"</tspan>);</text>
+    <text x="24" y="152">    <tspan fill="#6b8afd">rsprobe</tspan>::add!(<tspan fill="#6fdc8e">"nnz"</tspan>, nnz);</text>
+    <text x="24" y="176">    <tspan fill="#6b8afd">rsprobe</tspan>::time!(DEBUG, <tspan fill="#6fdc8e">"wait"</tspan>, ns);</text>
+    <text x="24" y="200">    <tspan fill="#6b8afd">rsprobe</tspan>::max!(<tspan fill="#6fdc8e">"slots"</tspan>, slots);</text>
+    <text x="24" y="224">    <tspan fill="#4e95d9">let</tspan> _d = <tspan fill="#6b8afd">rsprobe</tspan>::scope!(DEBUG, <tspan fill="#6fdc8e">"pivot"</tspan>);</text>
+    <text x="24" y="248">}</text>
+    <text x="24" y="272">println!(<tspan fill="#6fdc8e">"{}"</tspan>, ctx.record());</text>
+  </g>
+</svg>

@@ -3,7 +3,6 @@
 	import Seo from '$lib/components/Seo.svelte';
 	import ArticlePage from '$lib/components/ArticlePage.svelte';
 	import { ArticleGrid, type ArticleResult, type TextSegment } from '$lib/layout/articleLayout';
-	import { BOOKING_URL, CONTACT_EMAIL, GITHUB_URL, LINKEDIN_URL, X_URL } from '$lib/config';
 	import content from '$lib/data/content.json';
 	import { paragraphText, toSegments, type ProseParagraph } from '$lib/content/prose';
 	import { entryText, toTimeline, type TimelineEntryJson } from '$lib/content/timeline';
@@ -14,9 +13,6 @@
 	const TIMELINE_JSON = content.about.timeline as TimelineEntryJson[];
 	const TIMELINE = toTimeline(TIMELINE_JSON);
 
-	// Story and side projects come from content.json, the same copy the landing
-	// page renders into the character grid. Here the inline links resolve to the
-	// stack detail pages instead of scroll targets.
 	const PARAGRAPHS = content.about.paragraphs as ProseParagraph[];
 	const STORY: TextSegment[][] = PARAGRAPHS.map(toSegments);
 
@@ -35,11 +31,6 @@
 		g.cta([{ text: '[ CV (pdf) -> ]', href: '/cv/milan-rother-cv.pdf' }]);
 		g.spacer();
 
-		g.sectionHeading('timeline');
-		g.spacer();
-		g.timeline(TIMELINE);
-		g.spacer();
-
 		g.sectionHeading('publications & writing');
 		g.spacer();
 		for (const p of PUBLICATIONS) {
@@ -54,22 +45,15 @@
 		}
 		g.spacer();
 
-		g.sectionHeading('elsewhere');
-		g.cta([
-			{ text: '[ GitHub ]', href: GITHUB_URL },
-			{ text: '[ LinkedIn ]', href: LINKEDIN_URL },
-			{ text: '[ X ]', href: X_URL },
-			{ text: '[ CV (pdf) ]', href: '/cv/milan-rother-cv.pdf' }
-		]);
-		g.spacer();
-		g.contactSection({ bookingUrl: BOOKING_URL, email: CONTACT_EMAIL });
+		g.sectionHeading('timeline');
+		g.timeline(TIMELINE);
 		return g.finish();
 	}
 </script>
 
 <Seo
 	title="About - Milan Rother"
-	description="I build the simulation stack for electronics: fields, circuits, systems. Custom solvers and engineering tools for client teams, built and integrated end to end."
+	description="My work in numerical simulation, with publications, talks and a timeline."
 	path="/about/"
 />
 
@@ -80,15 +64,6 @@
 		{#each PARAGRAPHS as p}
 			<p>{paragraphText(p)}</p>
 		{/each}
-		<h2>Timeline</h2>
-		<ul>
-			{#each TIMELINE_JSON as entry}
-				<li>
-					<strong>{entry.period}: {entry.heading}.</strong>
-					{entryText(entry)}
-				</li>
-			{/each}
-		</ul>
 		<h2>Publications and writing</h2>
 		<ul>
 			{#each content.about.publications as p}
@@ -102,5 +77,14 @@
 			{/each}
 		</ul>
 		<p><a href="/cv/milan-rother-cv.pdf">Curriculum vitae (PDF)</a></p>
+		<h2>Timeline</h2>
+		<ul>
+			{#each TIMELINE_JSON as entry}
+				<li>
+					<strong>{entry.period}: {entry.heading}.</strong>
+					{entryText(entry)}
+				</li>
+			{/each}
+		</ul>
 	{/snippet}
 </ArticlePage>

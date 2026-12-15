@@ -1,44 +1,16 @@
 # milanrother.com
 
-Personal website and portfolio for Milan Rother — research engineer and freelance consultant specializing in numerical simulation and scientific computing.
+This is Milan Rother's personal website. It presents his work on simulation software for electromagnetic fields, circuits and dynamical systems.
 
-## Tech Stack
-
-- **Framework**: SvelteKit with adapter-static
-- **Styling**: Tailwind CSS
-- **Language**: TypeScript
-- **Deployment**: GitHub Pages
-
-## Features
-
-- Code-rain character grid layout with monospace typography
-- Embedded portal tiles with screenshot previews of project sites
-- Embedded video tiles with autoplay (muted) and lazy loading
-- 3D tilt effect on hover for tiles and photo
-- Tile reveal animation (random cell-by-cell canvas uncover)
-- Inline contact form integrated into the character grid
-- GitHub stats tracking with historical data
-- Screenshot capture pipeline (Puppeteer)
-- Responsive design with dynamic column count
+The site uses SvelteKit, TypeScript and Tailwind CSS. The character grid renders text, links and framed images in the same monospace layout across the site.
 
 ## Development
 
-```bash
-npm install
-npm run dev
-```
+Run `npm ci` and `npm run dev` to start the local server. Run `npm run check` and `npm run check-accents` to check the source and the project palette.
 
-## Scripts
+The project articles live in `src/content/stack/`. Run `npm run image-dims` after adding or replacing images. Run `npm run build` to generate the static site in `build/`.
 
-```bash
-npm run screenshots       # Capture project site screenshots
-npm run fetch-stats       # Fetch GitHub stats (PathSim, PySimHub)
-npm run update-sitemap    # Update sitemap
-```
-
-## Deployment
-
-The site automatically deploys to GitHub Pages when pushing to the `main` branch via GitHub Actions.
+GitHub Actions deploys the site to GitHub Pages on pushes to `main`.
 
 ## License
 

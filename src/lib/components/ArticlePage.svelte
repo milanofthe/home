@@ -7,10 +7,6 @@
 	import { BOOKING_URL } from '$lib/config';
 	import CharacterGrid from './CharacterGrid.svelte';
 
-	// The same tilt the portal tiles use on the landing page, so a framed image
-	// behaves identically wherever it appears. Kept here rather than imported from
-	// PortalTile because that component owns a link and a screenshot; this is the
-	// gesture alone, applied to a frame the article grid has already placed.
 	function tilt(event: MouseEvent) {
 		const el = event.currentTarget as HTMLElement;
 		const rect = el.getBoundingClientRect();
@@ -154,7 +150,7 @@
 					onmouseleave={resetTilt}
 					style={box}
 				>
-					<img src={img.src} alt={img.label} class:fit-contain={img.fit === 'contain'} decoding="async" />
+					<img src={img.src} alt={img.label} class:fit-contain={img.fit === 'contain'} loading="lazy" decoding="async" />
 				</a>
 			{:else}
 				<div
@@ -165,7 +161,7 @@
 					role="presentation"
 					style={box}
 				>
-					<img src={img.src} alt={img.label} class:fit-contain={img.fit === 'contain'} decoding="async" />
+					<img src={img.src} alt={img.label} class:fit-contain={img.fit === 'contain'} loading="lazy" decoding="async" />
 				</div>
 			{/if}
 		{/each}
@@ -195,23 +191,23 @@
 
 				{#if fieldMap.has('field-name')}
 					{@const f = fieldMap.get('field-name')!}
-					<input type="text" name="name" required autocomplete="name" placeholder="your name" class="grid-input"
+					<input type="text" name="name" aria-label="name" required autocomplete="name" placeholder="your name" class="grid-input"
 						style="top: {f.row * lineHeight}px; left: {f.col * charWidth}px; width: {f.width * charWidth}px; height: {lineHeight}px; font-size: {fontSize}px; line-height: {lineHeight}px;" />
 				{/if}
 				{#if fieldMap.has('field-email')}
 					{@const f = fieldMap.get('field-email')!}
-					<input type="email" name="email" required autocomplete="email" placeholder="you@example.com" class="grid-input"
+					<input type="email" name="email" aria-label="email" required autocomplete="email" placeholder="you@example.com" class="grid-input"
 						style="top: {f.row * lineHeight}px; left: {f.col * charWidth}px; width: {f.width * charWidth}px; height: {lineHeight}px; font-size: {fontSize}px; line-height: {lineHeight}px;" />
 				{/if}
 				{#if fieldMap.has('field-subject')}
 					{@const f = fieldMap.get('field-subject')!}
-					<input type="text" name="subject" required placeholder="what's this about?" class="grid-input"
+					<input type="text" name="subject" aria-label="subject" required placeholder="what's this about?" class="grid-input"
 						style="top: {f.row * lineHeight}px; left: {f.col * charWidth}px; width: {f.width * charWidth}px; height: {lineHeight}px; font-size: {fontSize}px; line-height: {lineHeight}px;" />
 				{/if}
 				{#if fieldMap.has('field-message-1')}
 					{@const f1 = fieldMap.get('field-message-1')!}
 					{@const f3 = fieldMap.get('field-message-3')}
-					<textarea name="message" required placeholder="tell me about your project..." class="grid-input grid-textarea"
+					<textarea name="message" aria-label="message" required placeholder="tell me about your project..." class="grid-input grid-textarea"
 						style="top: {f1.row * lineHeight}px; left: {f1.col * charWidth}px; width: {f1.width * charWidth}px; height: {(f3 ? f3.row - f1.row + 1 : 3) * lineHeight}px; font-size: {fontSize}px; line-height: {lineHeight}px;"
 					></textarea>
 				{/if}
@@ -266,9 +262,6 @@
 		display: block;
 	}
 
-	/* Portal-tile behaviour: the frame tilts under the cursor and lights up in its
-	   project's colour. Same timings and glow as PortalTile so the two read as one
-	   component wherever they appear. */
 	.article-img.tilt {
 		transition: transform 0.15s ease-out, box-shadow 0.3s;
 		will-change: transform;

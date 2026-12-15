@@ -1,34 +1,12 @@
 {
 	"hero": {
 		"heading": "MILAN ROTHER",
-		"tagline": "Solvers and engineering tools for dynamical systems, circuits and electromagnetics.",
-		"cta": "[ Book an intro call -> ]   [ Consulting ]   [ View the Stack ]"
-	},
-	"paths": {
-		"heading": "WHAT I DO",
-		"items": [
-			{
-				"heading": "// consulting",
-				"text": "Custom solvers and engineering tools. Scoped into weekly sprints and multi-week projects.",
-				"link": "[ more about consulting -> ]"
-			},
-			{
-				"heading": "// products & licensing",
-				"text": "FastSim and SANE are source-available and free for academia, RapidMoM is proprietary; all three are commercially licensed with support and integration. Evaluation licenses on request.",
-				"link": "[ explore the stack -> ]"
-			},
-			{
-				"heading": "// who am I",
-				"text": "Author of PathSim and the rest of the stack. Numerics, modeling, and simulation tooling from first principles.",
-				"link": "[ full story -> ]"
-			}
-		]
+		"tagline": "Solvers and engineering tools for dynamical systems, circuits and electromagnetics."
 	},
 	"about": {
 		"heading": "WHO AM I",
 		"paragraphs": [
 			"I build simulation tools and infrastructure and solve numerical modeling problems for engineering teams.",
-			"Long ago during my studies I was already building small numerical side projects. A symbolic circuit analysis tool, an eigenmode solver for the Schrödinger equation, a CUDA-accelerated 2D FDTD solver, a MIMO vector fitting implementation, and so on. I even wrote a 120-page LaTeX manuscript on linear system theory during the summer of 2021 to help out a friend.",
 			{
 				"text": "During my master's I dipped my toes into the RFIC EDA world and worked on compact modeling and layout generation of RFIC passives (inductors, transformers, baluns...). This has now become RapidPassives, an open-source library.",
 				"links": [
@@ -39,7 +17,7 @@
 				]
 			},
 			{
-				"text": "At the beginning of my PhD (early 2023) I diverged from the circuit path to the more general system level, where you have signal flow diagrams and ODEs instead of Maxwell and KVL/KCL. During that time PathSim started as a side project. Initially just an analog computer emulator, it evolved into a fully fledged continuous and discrete (hybrid, we have events!) system modeling and simulation framework. I announced it in March 2025 as an open alternative to Simulink, and a modern take on system modeling in general. Clean API, mutability from the get-go, robust solvers (stiffness, algebraic loops, no problem). Today (mid 2026) we are at roughly 400 stars on GitHub and have many users and collaborators worldwide, some of them prominent figures such as the MIT Plasma Science and Fusion Center, scikit-rf, and JSBSim developers.",
+				"text": "At the beginning of my PhD in 2023 I started building an analog computer emulator. It evolved into PathSim, a framework for modeling and simulating dynamical systems.",
 				"links": [
 					{
 						"phrase": "PathSim",
@@ -48,12 +26,8 @@
 				]
 			},
 			{
-				"text": "Now I'm making the full roundtrip back through circuits and fields, bringing it all together into one vertically integrated stack: EM solvers (RapidFEM, RapidMoM), a symbolic circuit engine (SANE), and system-level simulation (PathSim, FastSim). One architecture: SSA-style compute graphs at the heart of the engines, Rust cores, Python APIs, browser interfaces. The commercial EDA world splits these levels across vendors and decades of legacy. I think one coherent, modern stack can do better.",
+				"text": "Now I'm making the full roundtrip back through circuits and fields. I work on RapidMoM for electromagnetic fields and SANE for symbolic and numeric circuit analysis.",
 				"links": [
-					{
-						"phrase": "RapidFEM",
-						"project": "rapidfem"
-					},
 					{
 						"phrase": "RapidMoM",
 						"project": "rapidmom"
@@ -61,27 +35,10 @@
 					{
 						"phrase": "SANE",
 						"project": "sane"
-					},
-					{
-						"phrase": "PathSim",
-						"project": "pathsim"
-					},
-					{
-						"phrase": "FastSim",
-						"project": "fastsim"
 					}
 				]
 			},
-			"Those who have talked to me know that I can't stop talking about numerics, modeling, and simulation principles and ideas.",
-			{
-				"text": "I work as a freelancer and license my tools commercially, free for academia. If you have something you want my take on, or need some ideas and even implementation, don't hesitate to reach out.",
-				"links": [
-					{
-						"phrase": "don't hesitate to reach out",
-						"href": "/consulting/"
-					}
-				]
-			}
+			"Those who have talked to me know that I can't stop talking about numerics, modeling, and simulation principles and ideas."
 		],
 		"timeline": [
 			{
@@ -168,8 +125,8 @@
 				],
 				"links": [
 					{
-						"text": "[ view the stack -> ]",
-						"href": "/#projects"
+						"text": "[ all projects -> ]",
+						"href": "/projects/"
 					},
 					{
 						"text": "[ rapidfem ]",
@@ -245,7 +202,7 @@
 							}
 						]
 					},
-					"It is past 400 stars and nine contributors. The domain toolboxes cover chemical engineering, batteries, vehicles, flight dynamics, RF and FMI co-simulation, several of them contributed by people I have never met. JSBSim picked it up for flight dynamics.",
+					"The domain toolboxes cover chemical engineering, batteries, vehicles, flight dynamics, RF and FMI co-simulation, several of them contributed by people I have never met. JSBSim picked it up for flight dynamics.",
 					{
 						"text": "PathView followed: the same models as drag-and-drop block diagrams in the browser, running entirely client-side through Pyodide, nothing to install. PySimHub came out of the same year, built together with Peter Corke and Jared Callaham: a tag-based community platform for simulation tools across Python's scattered domains.",
 						"links": [
@@ -749,8 +706,6 @@
 				]
 			}
 		],
-		"cta": "[ more about me -> ]",
-		"links": "GitHub   LinkedIn   X",
 		"publications": [
 			{
 				"text": "PathSim: a system simulation framework. Journal of Open Source Software 10(109), 8158, 2025. [ doi ]",
@@ -828,243 +783,5 @@
 				"text": "Die Anatomie eines Systemsimulators. IMMS, March 2025."
 			}
 		]
-	},
-	"projects": {
-		"heading": "THE STACK",
-		"intro": "One vertically integrated simulation stack, from electromagnetic fields through circuits to dynamical systems. Partly MIT open source, partly source-available with commercial licenses. Free for academia.",
-		"groups": [
-			{
-				"heading": "systems",
-				"items": [
-					{
-						"id": "pathsim",
-						"heading": "PathSim",
-						"headingType": "pathsim",
-						"paragraphs": [
-							"A pure-Python framework for modeling and simulating dynamical systems. Built from first principles with custom solvers, an event system, and a modular block-diagram API.",
-							"Published in JOSS. Adopted by JSBSim for flight dynamics and used at MIT PSFC for nuclear fusion fuel-cycle modeling. Domain toolboxes for chemical engineering, batteries, vehicles, flight dynamics, RF, and FMI co-simulation, several of them community-contributed."
-						],
-						"metrics": "MIT open source / 30+ solvers / 9 contributors / PyPI + conda-forge",
-						"statsTemplate": "{stars} stars / {forks} forks",
-						"statsSource": "pathsim",
-						"domain": "pathsim.org"
-					},
-					{
-						"id": "fastsim",
-						"heading": "FastSim",
-						"headingType": "fastsim",
-						"paragraphs": [
-							"A drop-in Rust replacement for PathSim. Same Python API: swap the import and go. Python callbacks are traced into an SSA graph, symbolically differentiated, and compiled to native code at runtime."
-						],
-						"metrics": "191x median per-step speedup (55-system benchmark catalog) / 21 ODE solvers / JIT + autodiff / FMI 3.0 / C99 code generation for embedded targets",
-						"statsText": "fast.pathsim.org / licensing: info@pathsim.org"
-					},
-					{
-						"id": "pathview",
-						"heading": "PathView",
-						"headingType": "pathsim",
-						"paragraphs": [
-							"A browser-based visual editor for PathSim and FastSim models. Drag-and-drop block diagrams, live simulation preview, and instant sharing. Runs entirely in the browser via Pyodide, nothing to install."
-						],
-						"statsTemplate": "{stars} stars / {forks} forks",
-						"statsSource": "pathview",
-						"domain": "view.pathsim.org"
-					}
-				]
-			},
-			{
-				"heading": "circuits",
-				"items": [
-					{
-						"id": "sane",
-						"heading": "SANE",
-						"headingType": "sane",
-						"paragraphs": [
-							"Symbolic Analog Network Engine: symbolic and numeric analog circuit analysis. One hash-consed symbolic DAG with automatic differentiation yields DC, transient, AC, poles/zeros, noise, harmonic balance, and exact first- and second-order parameter sensitivities. The graph preserves the circuit's symbolic structure and hierarchy and exploits it throughout.",
-							"SPICE and native Verilog-A frontends: compact models (BSIM, PSP, HICUM, ...) are lowered fully into the graph. Every parameter stays exposed to the autodiff, even in harmonic balance. Rust core, threaded sparse LU, optional JIT. Python API."
-						],
-						"metrics": "validated against ngspice & Xyce / scales past 100k parameters (IBM power-grid benchmarks)",
-						"statsText": "try it live: sane.milanrother.com / core engine early access: info@milanrother.com"
-					}
-				]
-			},
-			{
-				"heading": "fields",
-				"items": [
-					{
-						"id": "rapidmom",
-						"heading": "RapidMoM",
-						"headingType": "rapidmom",
-						"paragraphs": [
-							"A full-wave solver for the passive structure of RF circuits: chip and board metal in its layered stack, read from GDS. The network at the ports, S, Y and Z from DC up, and the current and charge behind it, for single devices and for complete blocks: a 180 GHz power amplifier from IHP's open SG13G2 tape-outs, 56 ports and 230,945 unknowns, in one solve per frequency.",
-							"Conductor model per metal, far field from the layered Green's function, an interactive viewer. A Rust core with a Python API, a command line and project files."
-						],
-						"metrics": "IHP SG13G2 open tape-outs / evaluation kit on SG13G2, SKY130 and PCB / N log N, measured past 200,000 unknowns",
-						"statsText": "proprietary / commercial and source licenses: rapidmom@milanrother.com"
-					},
-					{
-						"id": "rapidfem",
-						"heading": "RapidFEM",
-						"headingType": "rapidfem",
-						"paragraphs": [
-							"Open-source Maxwell FEM solver in Rust with two backends behind one Python API: frequency-domain edge elements and time-domain discontinuous Galerkin. Scale-invariant from sub-micron RFIC to metre-scale antennas. Local notebook UI with interactive geometry, mesh, and field renderers."
-						],
-						"metrics": "pip install rapidfem / wheels for Windows, Linux, macOS / validated examples from microstrips to horn antennas",
-						"statsText": "fem.rapidpassives.org"
-					},
-					{
-						"id": "rapidpassives",
-						"heading": "RapidPassives",
-						"headingType": "rapidpassives",
-						"paragraphs": [
-							"RFIC passive design tool. Browser-based layout generation with real-time preview, GDS export, and a custom instanced-WebGL viewer that renders million-polygon external GDS files at 60 fps."
-						],
-						"metrics": "SKY130, SG13G2, GF180MCU, ASAP7, FreePDK45 presets / fully client-side",
-						"statsText": "rapidpassives.org"
-					}
-				]
-			},
-			{
-				"heading": "foundations",
-				"intro": "The stack rests on its own numerical infrastructure. No black-box dependencies. All three are built for solver-in-the-loop operation: deterministic, budgetable, embeddable.",
-				"items": [
-					{
-						"id": "rslab",
-						"heading": "RSLAB",
-						"headingType": "rslab",
-						"paragraphs": [
-							"A sparse direct solver for real and complex matrices, a PARDISO-style embeddable backend in pure Rust with no BLAS, LAPACK, or MKL dependency. Symmetric LDLT, unsymmetric LU, and a KLU path for circuit matrices; every factor doubles as a preconditioner for the built-in Krylov solvers. Analyze once, then factor in place and solve without allocating, for sweeps and Newton loops. A memory plan predicts the peak heap of a factorization before any numeric work, and the configuration is deterministic, with no ML in the default path."
-						],
-						"metrics": "bit-identical across thread counts / 0.74 to 1.12x MKL PARDISO wall time / MIT / PyPI",
-						"statsText": "github.com/milanofthe/rslab"
-					},
-					{
-						"id": "rsdag",
-						"heading": "RSDAG",
-						"headingType": "rslab",
-						"paragraphs": [
-							"An expression graph compiler for ODE and DAE systems, taken out of FastSim and SANE into a library of its own. Models are traced into a hash-consed graph of ops and differentiated symbolically, then lowered to a flat tape with shared subexpressions, folded constants, slots by lifetime, and a prolog that runs once per parameter binding. The tape runs interpreted or as machine code that RSDAG emits itself, bit for bit the same. The solver goes into the graph too: a sparse LU on a fixed pattern is one program, the factorization in its prolog and the substitution per Newton step."
-						],
-						"metrics": "bit-identical across backends / native AArch64 + x86-64, interpreter anywhere / Rust + Python / AGPL-3.0",
-						"statsText": "github.com/milanofthe/rsdag"
-					},
-					{
-						"id": "rapidmesh",
-						"heading": "RapidMesh",
-						"headingType": "rapidpassives",
-						"paragraphs": [
-							"A tetrahedral and surface mesh generator for FEM and FVM in pure Rust. Exact CSG on a B-rep with true surfaces, built from primitives or read from STEP, meshed bottom-up (edges, faces, then each region by its constrained Delaunay tetrahedralization), so material interfaces conform by construction. Large models are cut into blocks meshed in parallel. Second-order elements on the true geometry, polyhedral cells for finite volumes, OpenFOAM, CalculiX and gmsh output. Twice as fast as gmsh, with the better worst element on every model compared."
-						],
-						"metrics": "bottom-up, conforming by construction / 2x faster than gmsh / FEM + FVM output / 223-geometry corpus",
-						"statsText": "mesh.rapidpassives.org / github.com/milanofthe/rapidmesh"
-					}
-				]
-			}
-		]
-	},
-	"other": {
-		"heading": "OTHER PROJECTS",
-		"intro": "Side quests: community projects, tools and infrastructure I needed myself, and solvers written small enough to read in one sitting.",
-		"items": [
-			{
-				"id": "pysimhub",
-				"heading": "PySimHub",
-				"headingType": "pysimhub",
-				"url": "https://pysimhub.io",
-				"paragraphs": [
-					"A community platform for simulation tools in the Python ecosystem, built together with Peter Corke and Jared Callaham. Tag-based cross-domain discovery instead of domain-siloed awesome lists, with automated stats and submissions."
-				],
-				"statsTemplate": "{projects} projects / {cumulativeStars} cumulative stars",
-				"statsSource": "pysimhub",
-				"domain": "pysimhub.io"
-			},
-			{
-				"id": "scidata",
-				"heading": "SciData",
-				"headingType": "scidata",
-				"url": "https://scidata.io",
-				"paragraphs": [
-					"A node-based environment for scientific data analysis. Drop a CSV, chain pandas, scipy, statsmodels and plotly blocks; the pipeline is a declarative graph that compiles to plain Python."
-				],
-				"statsText": "scidata.io"
-			},
-			{
-				"id": "thesisos",
-				"heading": "ThesisOS",
-				"headingType": "thesisos",
-				"url": "https://thesisos.io",
-				"paragraphs": [
-					"A local-first literature manager for researchers. Ingest PDFs, search them semantically, and trace citations across your library."
-				],
-				"statsText": "thesisos.io"
-			},
-			{
-				"id": "whatsmytraffic",
-				"heading": "WhatsMyTraffic",
-				"headingType": "whatsmytraffic",
-				"url": "https://whatsmytraffic.com",
-				"paragraphs": [
-					"Self-hosted web analytics with a form backend and passwordless auth. A Docker stack (Umami, Postgres, a SvelteKit dashboard behind Caddy) on a VPS."
-				],
-				"statsText": "whatsmytraffic.com"
-			},
-			{
-				"id": "falllow",
-				"heading": "falllow",
-				"headingType": "falllow",
-				"url": "https://falllow.com",
-				"paragraphs": [
-					"A distributed compute pool for tests and builds. Enrol the machines you already own; work lands on whichever is free, runs in a container with reserved threads and memory, and reports back the command's own exit code."
-				],
-				"statsText": "falllow.com"
-			},
-			{
-				"id": "sanity",
-				"heading": "sanity",
-				"headingType": "sanity",
-				"url": "https://sanity.milanrother.com",
-				"paragraphs": [
-					"Every file in a repository as a read-only panel on one zoomable canvas, packed by directory. Saves are picked up live and the lines that changed are marked."
-				],
-				"statsText": "sanity.milanrother.com"
-			},
-			{
-				"id": "nanospice",
-				"heading": "nanospice",
-				"url": "https://github.com/milanofthe/nanospice",
-				"paragraphs": [
-					"A classic SPICE circuit simulator in one Rust source file, capped at 1000 lines of code. MNA, Newton-Raphson, transient, AC, eleven device types."
-				],
-				"statsText": "github.com/milanofthe/nanospice"
-			},
-			{
-				"id": "nanofem",
-				"heading": "nanofem",
-				"url": "https://github.com/milanofthe/nanofem",
-				"paragraphs": [
-					"A 3D finite element electromagnetic field solver in one Rust source file, capped at 1000 lines of code. Nedelec edge elements, perfectly matched layers, S parameters."
-				],
-				"statsText": "github.com/milanofthe/nanofem"
-			},
-			{
-				"id": "solvers",
-				"heading": "solvers",
-				"url": "https://solvers.milanrother.com",
-				"paragraphs": [
-					"A reference library of ODE integration methods held as data. One JSON file per method with its coefficients and the paper they came from, everything else computed from them."
-				],
-				"statsText": "solvers.milanrother.com"
-			}
-		]
-	},
-	"contact": {
-		"heading": "GET IN TOUCH",
-		"intro": "Book a call directly, write me, or use the form below.",
-		"cta": "[ Book an intro call -> ]",
-		"email": "info@milanrother.com",
-		"privacy": "Your data is processed per our privacy policy."
-	},
-	"footer": {
-		"line": "Milan Rother   Impressum  Datenschutz   Email  GitHub  LinkedIn  X   (c) 2026"
 	}
 }

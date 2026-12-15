@@ -5,7 +5,7 @@
 	interface Props {
 		title: string;
 		description: string;
-		path: string; // e.g. "/consulting/"
+		path: string; // e.g. "/projects/"
 		ogType?: string;
 	}
 

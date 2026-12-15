@@ -7,7 +7,7 @@ const SITE = 'https://milanrother.com';
 export function GET() {
 	const staticPages: [string, string, string][] = [
 		['/', 'weekly', '1.0'],
-		['/consulting/', 'monthly', '0.9'],
+		['/projects/', 'monthly', '0.9'],
 		['/about/', 'monthly', '0.5'],
 		['/impressum/', 'yearly', '0.3'],
 		['/datenschutz/', 'yearly', '0.3']

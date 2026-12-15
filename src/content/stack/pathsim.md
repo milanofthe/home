@@ -8,7 +8,7 @@ site: pathsim.org|https://pathsim.org
 repo: github.com/pathsim/pathsim|https://github.com/pathsim/pathsim
 license: MIT open source / PyPI + conda-forge
 cta1: [ Read the docs -> ]|https://docs.pathsim.org
-cta2: [ PathSim integration & support -> ]|/consulting/
+cta2: [ PathSim integration & support -> ]|/#contact
 ---
 
 PathSim is a pure-Python framework for modeling and simulating dynamical
@@ -112,9 +112,9 @@ GitHub. In March 2025 I announced PathSim as an open alternative to Simulink.
 The original pitch slide from spring 2025: block diagram on the left, the
 same system in the API on the right, and the simulated response below.
 
-Since then: a JOSS publication, roughly 400 GitHub stars, nine contributors,
-adoption by JSBSim and the MIT Plasma Science and Fusion Center, and
-community-contributed domain toolboxes.
+I published [PathSim in JOSS](https://doi.org/10.21105/joss.08158) in 2025.
+Contributors have added domain toolboxes for flight dynamics, radio frequency
+engineering and other applications.
 [FastSim](/stack/fastsim/) accelerates the same API as a drop-in Rust engine,
 and [PathView](/stack/pathview/) edits PathSim models visually in the
 browser.

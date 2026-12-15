@@ -6,7 +6,6 @@
 	import { getStackPage } from '$lib/content';
 	import { blocksToHtml } from '$lib/content/markdown';
 	import { renderBlocks } from '$lib/content/render';
-	import { BOOKING_URL, CONTACT_EMAIL } from '$lib/config';
 
 	let { data } = $props();
 
@@ -23,7 +22,7 @@
 		const g = new ArticleGrid(cols, page.accent, 6, cellRatio);
 		const fm = page.doc.frontmatter;
 
-		g.linkLine('[ <- back ]', '/#projects', 'link');
+		g.linkLine('[ <- back ]', '/projects/', 'link');
 		g.spacer();
 		g.title(page.title, page.tagline);
 		g.metaLine(`${page.group}  /  ${fm.license ?? ''}`);
@@ -37,14 +36,13 @@
 		if (site) g.linkLine(site.label, site.href);
 		if (repo) g.linkLine(repo.label, repo.href);
 
-		// Project CTAs, then the site-wide contact block
+		// Project links
 		g.spacer();
 		const ctas = [fmLink(fm.cta1), fmLink(fm.cta2)].filter(Boolean) as { label: string; href: string }[];
 		if (ctas.length > 0) {
 			g.cta(ctas.map(c => ({ text: c.label, href: c.href })));
 		}
 		g.spacer();
-		g.contactSection({ bookingUrl: BOOKING_URL, email: CONTACT_EMAIL });
 		return g.finish();
 	});
 </script>

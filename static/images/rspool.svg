@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 530 308">
+  <title>rspool</title>
+  <rect width="530" height="308" fill="#0f0f0f"/>
+  <g font-family="monospace" font-size="17" fill="#f0efe9" xml:space="preserve">
+    <text x="24" y="32"><tspan fill="#4e95d9">fn</tspan> joins(depth: <tspan fill="#4e95d9">u32</tspan>, work: <tspan fill="#4e95d9">f64</tspan>) -&gt; <tspan fill="#4e95d9">u64</tspan> {</text>
+    <text x="24" y="56">    <tspan fill="#4e95d9">if</tspan> depth == 0 {</text>
+    <text x="24" y="80">        <tspan fill="#4e95d9">return</tspan> 1;</text>
+    <text x="24" y="104">    }</text>
+    <text x="24" y="128">    <tspan fill="#4e95d9">let</tspan> (a, b) = <tspan fill="#6b8afd">rspool</tspan>::join(</text>
+    <text x="24" y="152">        <tspan fill="#6b8afd">rspool</tspan>::Work::ns(work),</text>
+    <text x="24" y="176">        || joins(depth - 1, work),</text>
+    <text x="24" y="200">        || joins(depth - 1, work),</text>
+    <text x="24" y="224">    );</text>
+    <text x="24" y="248">    a + b</text>
+    <text x="24" y="272">}</text>
+  </g>
+</svg>

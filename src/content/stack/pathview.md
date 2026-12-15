@@ -8,7 +8,7 @@ site: view.pathsim.org|https://view.pathsim.org
 repo: github.com/pathsim/pathview|https://github.com/pathsim/pathview
 license: open source / free to use at view.pathsim.org
 cta1: [ Open PathView -> ]|https://view.pathsim.org
-cta2: [ Scientific UI/UX consulting -> ]|/consulting/
+cta2: [ PathView support -> ]|/#contact
 ---
 
 PathView is a visual node editor for [PathSim](/stack/pathsim/) and

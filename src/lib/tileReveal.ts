@@ -25,14 +25,6 @@ export function tileReveal(node: HTMLElement, params: RevealParams) {
 	const total = cols * rows;
 	if (total <= 0) return { destroy() {} };
 
-	// Lazy load: strip video src, preload early, play on reveal
-	const videoEls = node.querySelectorAll<HTMLVideoElement>('video');
-	for (const el of videoEls) {
-		el.dataset.lazySrc = el.src;
-		el.removeAttribute('src');
-		el.pause();
-	}
-
 	// Canvas overlay filled with page background, hides the content
 	const canvas = document.createElement('canvas');
 	const dpr = window.devicePixelRatio || 1;
@@ -52,33 +44,10 @@ export function tileReveal(node: HTMLElement, params: RevealParams) {
 		[order[i], order[j]] = [order[j], order[i]];
 	}
 
-	// Preload observer: start fetching videos when tile is ~800px from viewport
-	const preloadObserver = new IntersectionObserver((entries) => {
-		for (const entry of entries) {
-			if (entry.isIntersecting) {
-				preloadObserver.unobserve(entry.target);
-				for (const el of videoEls) {
-					if (el.dataset.lazySrc) {
-						el.src = el.dataset.lazySrc;
-						el.preload = 'auto';
-						el.load();
-						delete el.dataset.lazySrc;
-					}
-				}
-			}
-		}
-	}, { rootMargin: '800px' });
-	preloadObserver.observe(node);
-
-	// Reveal observer: start animation and play video when tile is visible
 	const revealObserver = new IntersectionObserver((entries) => {
 		for (const entry of entries) {
 			if (entry.isIntersecting) {
 				revealObserver.unobserve(entry.target);
-
-				for (const el of videoEls) {
-					el.play();
-				}
 
 				let i = 0;
 				const perFrame = Math.max(1, Math.ceil(total / REVEAL_FRAMES));
@@ -98,7 +67,6 @@ export function tileReveal(node: HTMLElement, params: RevealParams) {
 
 	return {
 		destroy() {
-			preloadObserver.disconnect();
 			revealObserver.disconnect();
 			canvas.remove();
 		}

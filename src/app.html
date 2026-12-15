@@ -64,54 +64,6 @@
 					]
 				},
 				{
-					"@type": "ProfessionalService",
-					"@id": "https://milanrother.com/#service",
-					"name": "Milan Rother - Simulation Consulting",
-					"url": "https://milanrother.com",
-					"logo": "https://milanrother.com/favicon.svg",
-					"description": "Custom solvers, custom tools, and integration for engineering teams.",
-					"founder": {
-						"@id": "https://milanrother.com/#person"
-					},
-					"areaServed": "Worldwide",
-					"serviceType": [
-						"Mathematical Model Development",
-						"Numerical Simulation Consulting",
-						"Digital Twin Integration",
-						"Co-Simulation Architecture"
-					],
-					"hasOfferCatalog": {
-						"@type": "OfferCatalog",
-						"name": "Simulation Services",
-						"itemListElement": [
-							{
-								"@type": "Offer",
-								"itemOffered": {
-									"@type": "Service",
-									"name": "Model Development",
-									"description": "Mathematical model formulation, system identification, and parameter estimation"
-								}
-							},
-							{
-								"@type": "Offer",
-								"itemOffered": {
-									"@type": "Service",
-									"name": "Numerical Problem Solving",
-									"description": "Fixing stability, convergence, and performance issues in simulations"
-								}
-							},
-							{
-								"@type": "Offer",
-								"itemOffered": {
-									"@type": "Service",
-									"name": "Digital Twin Integration",
-									"description": "Connecting multiple models into unified co-simulations"
-								}
-							}
-						]
-					}
-				},
-				{
 					"@type": "SoftwareApplication",
 					"@id": "https://milanrother.com/#pathsim",
 					"name": "PathSim",
@@ -124,7 +76,7 @@
 						"@id": "https://milanrother.com/#person"
 					},
 					"license": "https://opensource.org/licenses/MIT",
-					"codeRepository": "https://github.com/milanofthe/pathsim"
+					"codeRepository": "https://github.com/pathsim/pathsim"
 				},
 				{
 					"@type": "WebSite",
@@ -147,9 +99,7 @@
 		<!-- whatsmytraffic Analytics -->
 		<script defer src="https://whatsmytraffic.com/beacon.js" data-website-id="45b9c0da-0054-42f9-b7d3-df0c49a59362"></script>
 
-		<!-- whatsmytraffic Booking: opens the booking page as a modal on every
-		     [ Book a call ] target. Loaded after the beacon so it can report
-		     booking_open and booking_confirmed into the analytics. -->
+		<!-- The booking widget uses the analytics beacon above. -->
 		<script defer src="https://whatsmytraffic.com/whatsmytraffic-booking.js" data-page-id="7xthx4fxehmx"></script>
 	</body>
 </html>
