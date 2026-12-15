@@ -637,10 +637,82 @@
 					{
 						"text": "[ qesfvm ]",
 						"href": "https://github.com/milanofthe/QESFVM"
+					},
+					{
+						"text": "[ Heliyon 2025 ]",
+						"href": "https://doi.org/10.1016/j.heliyon.2025.e43066"
 					}
 				],
 				"body": [
 					"At the institute I was working on models of electrochemical sensors for analog circuit design. I wrote a finite volume solver for the quasi-electrostatic field problem in the frequency domain and put it on GitHub as QESFVM."
+				]
+			},
+			{
+				"period": "Jun 2024",
+				"heading": "How asymmetric is too asymmetric?",
+				"images": [
+					{
+						"src": "/images/timeline/trl-setup.png",
+						"label": "VNA and switching matrix",
+						"fit": "contain",
+						"background": "#ffffff",
+						"href": "/images/timeline/trl-setup.png"
+					},
+					{
+						"src": "/images/timeline/trl-standards.png",
+						"label": "TRL standards and test devices",
+						"fit": "contain",
+						"background": "#ffffff",
+						"href": "/images/timeline/trl-standards.png"
+					}
+				],
+				"links": [
+					{
+						"text": "[ ARFTG 2023 ]",
+						"href": "https://doi.org/10.1109/ARFTG56062.2023.10148885"
+					},
+					{
+						"text": "[ ARFTG 2024 ]",
+						"href": "https://doi.org/10.1109/ARFTG61196.2024.10660686"
+					}
+				],
+				"body": [
+					"During my master's I worked on de-embedding differential devices. If everything is perfectly symmetric you can treat the common and differential modes separately and do two ordinary two-port TRL calibrations. How much asymmetry can you get away with?",
+					"We made a set of test boards with deliberately unequal trace widths or lengths. We then compared the two-port results with a full four-port multimode TRL calibration."
+				]
+			},
+			{
+				"period": "Jun 2024",
+				"heading": "Back to 1D FDTD",
+				"images": [
+					{
+						"src": "/images/timeline/radar-permittivity.png",
+						"label": "Breast tissue permittivity",
+						"fit": "contain",
+						"background": "#ffffff",
+						"href": "/images/timeline/radar-permittivity.png"
+					},
+					{
+						"src": "/images/timeline/radar-chirp.png",
+						"label": "FMCW chirp in layered tissue",
+						"fit": "contain",
+						"background": "#ffffff",
+						"href": "/images/timeline/radar-chirp.png"
+					}
+				],
+				"links": [
+					{
+						"text": "[ IMBioC 2024 ]",
+						"href": "https://doi.org/10.1109/IMBioC60287.2024.10590196"
+					},
+					{
+						"text": "[ IEEE JMW 2025 ]",
+						"href": "https://doi.org/10.1109/JMW.2025.3541147"
+					}
+				],
+				"body": [
+					"A few years after my first experiments with 1D FDTD I was back to sending waves through layers of dielectric material. This time the source was an FMCW radar and the layers were different types of breast tissue.",
+					"I fitted multipole Debye models to published permittivity measurements and incorporated them into the FDTD simulation. We used this to study how tissue density affects the radar signal."
 				]
 			},
 			{
@@ -733,6 +805,30 @@
 				],
 				"body": [
 					"I gave a talk on how to build an analog computer, starting all the way down at the transistor level. On slide 80 I finally got to the system level (die schoenste aller Ebenen). With two integrators, two summers and two amplifiers we could already solve a second order ODE."
+				]
+			},
+			{
+				"period": "Jul 2023",
+				"heading": "Impedance spectroscopy on a chip",
+				"images": [
+					{
+						"src": "/images/timeline/teer-board.png",
+						"label": "EIS4TEER board, 84 by 44 mm",
+						"fit": "contain",
+						"background": "#ffffff",
+						"href": "/images/timeline/teer-board.png"
+					},
+					{
+						"src": "/images/timeline/teer-current.png",
+						"label": "Current density at 100 Hz",
+						"fit": "contain",
+						"background": "#ffffff",
+						"href": "/images/timeline/teer-current.png"
+					}
+				],
+				"body": [
+					"How do you measure the electrical resistance of a layer of cells growing in a microfluidic channel? That was one of the things I worked on at the Institut fuer CMOS Design.",
+					"Christian Ziegler and I worked on a little board for impedance spectroscopy (STM32 and MAX30002). In parallel I was simulating how the current through the cell layer depended on which electrodes we used."
 				]
 			},
 			{
@@ -871,6 +967,30 @@
 				]
 			},
 			{
+				"period": "Sep 2022",
+				"heading": "Waveguide modes",
+				"images": [
+					{
+						"src": "/images/timeline/waveguide-copper.png",
+						"label": "Copper cross section",
+						"fit": "contain",
+						"background": "#ffffff",
+						"href": "/images/timeline/waveguide-copper.png"
+					},
+					{
+						"src": "/images/timeline/waveguide-mode.png",
+						"label": "abs(Im(E)) at 600 MHz",
+						"fit": "contain",
+						"background": "#ffffff",
+						"href": "/images/timeline/waveguide-mode.png"
+					}
+				],
+				"body": [
+					"I had already written a little eigenmode solver for the Schroedinger equation. Could I do the same thing for a waveguide? I spent some time playing around with finite differences in the frequency domain (FDFD) and the sparse eigensolvers in SciPy.",
+					"For the microstrip I used a 60 by 40 grid with a spacing of 1 um and a relative permittivity of 4 for the substrate."
+				]
+			},
+			{
 				"period": "Aug 2022",
 				"heading": "Interactive 2D FDTD",
 				"images": [
@@ -979,6 +1099,30 @@
 				"heading": "RF measurements",
 				"body": [
 					"During my master's I worked as a student research assistant at the Institut fuer CMOS Design. I worked on calibration methods for RF measurements, designed the hardware to verify them and taught the circuit theory seminar."
+				]
+			},
+			{
+				"period": "Oct 2021",
+				"heading": "36 double pendulums",
+				"images": [
+					{
+						"src": "/images/timeline/pendulums-start.png",
+						"label": "At rest, t = 0 s",
+						"fit": "contain",
+						"background": "#ffffff",
+						"href": "/images/timeline/pendulums-start.png"
+					},
+					{
+						"src": "/images/timeline/pendulums-later.png",
+						"label": "The same pendulums at t = 8.1 s",
+						"fit": "contain",
+						"background": "#ffffff",
+						"href": "/images/timeline/pendulums-later.png"
+					}
+				],
+				"body": [
+					"I was playing around with Runge-Kutta methods in Python and tried simulating a pendulum. Then of course I had to try a double pendulum. And since I already had the code, why not simulate 36 of them and plot them all on top of each other?",
+					"I released all 36 from rest with both arms at the same angle. I varied that angle from 134.66 to 135.34 degrees."
 				]
 			},
 			{
@@ -1239,6 +1383,51 @@
 					{
 						"phrase": "[ doi ]",
 						"href": "https://doi.org/10.21105/joss.08158"
+					}
+				]
+			},
+			{
+				"text": "Microwave Imaging for Breast Cancer Detection - A Comparison Between VNA and FMCW Radar. Maier et al., IEEE Journal of Microwaves 5(2), 291-304, 2025. [ doi ]",
+				"links": [
+					{
+						"phrase": "[ doi ]",
+						"href": "https://doi.org/10.1109/JMW.2025.3541147"
+					}
+				]
+			},
+			{
+				"text": "A finite volume method with interface capacitance insertion on quad-tree meshes for impedance analysis in microfluidic devices. Rother, Bakhchova and Issakov, Heliyon 11(6), e43066, 2025. [ doi ]",
+				"links": [
+					{
+						"phrase": "[ doi ]",
+						"href": "https://doi.org/10.1016/j.heliyon.2025.e43066"
+					}
+				]
+			},
+			{
+				"text": "Comparative Study on De-embedding of Highly Assymetrical Differential Devices using Multimode TRL and Applicability of Mode Separation. Rother et al., 103rd ARFTG Microwave Measurement Conference, 2024. [ doi ]",
+				"links": [
+					{
+						"phrase": "[ doi ]",
+						"href": "https://doi.org/10.1109/ARFTG61196.2024.10660686"
+					}
+				]
+			},
+			{
+				"text": "Numerical Analysis of FMCW Radar-Based Breast Cancer Detection System using FDTD Method with Multipole Debye Tissue Models. Rother, Maier and Issakov, IEEE IMBioC, 2024. [ doi ]",
+				"links": [
+					{
+						"phrase": "[ doi ]",
+						"href": "https://doi.org/10.1109/IMBioC60287.2024.10590196"
+					}
+				]
+			},
+			{
+				"text": "Empirical Study on the Validity of the Modal Separation Approach for Deembedding of Highly Asymmetrical Passive Differential Devices. Rother et al., 100th ARFTG Microwave Measurement Conference, 2023. [ doi ]",
+				"links": [
+					{
+						"phrase": "[ doi ]",
+						"href": "https://doi.org/10.1109/ARFTG56062.2023.10148885"
 					}
 				]
 			},
