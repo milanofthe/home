@@ -37,98 +37,50 @@ export const projectSections: { label: string; items: StackPage[] }[] = [
 		items: [
 			{
 				slug: 'rapidmom', title: 'RapidMoM', accent: 'rapidpassives',
-				tagline: 'RapidMoM computes S-parameters and current densities for planar RF layouts.',
+				tagline: 'RapidMoM computes S-parameters, currents and charges for planar RF layouts.',
 				license: 'Proprietary',
 				src: '/images/rapidmom-block-current.png',
-				intro: 'At 180 GHz the supply lines and the ground of a power amplifier are very much part of the RF circuit. RapidMoM extracts the passive network between the transistors and pads from the GDS layout and the process stack. The resulting Touchstone file goes back into the circuit simulation.',
+				intro: 'RapidMoM is a full-wave Method of Moments solver for planar RF circuits. The inputs are a layout, the layer stack and the ports. A frequency sweep gives you a Touchstone file for circuit simulation and the current and charge distributions on the conductors.',
 				sections: [
 					{
 						heading: 'A 180 GHz power amplifier',
 						image: { src: '/images/rapidmom-block.png', label: 'Mesh, charge and current' },
 						paragraphs: [
-							'This four-way power amplifier comes from an open IHP SG13G2 tape-out. The mesh covers every metal layer. With a port at each transistor terminal and pad the model has 56 ports and 230,945 unknowns.',
+							'At 180 GHz the supply lines and ground are part of the RF circuit. This four-way power amplifier comes from an open IHP SG13G2 tape-out. The mesh covers every metal layer and has 230,945 unknowns. The 56 ports connect to the transistor terminals and pads.',
 							'The plots show the charge and current densities with port W2 driven at 180 GHz. Both scales span seven decades. The solve took 27 minutes including setup on 16 threads of an AMD EPYC 9B14. Peak memory use was 63 GB.'
 						]
 					},
 					{
-						heading: 'From layout to S-parameters',
+						heading: 'On-chip passives',
 						comparison: [
-							{ title: 'The integral equation', src: '/images/rapidmom/integral-equation.png' },
-							{ title: 'A via between two layers', src: '/images/rapidmom/vias.png' }
+							{ title: 'Transformer at 2 GHz', src: '/images/rapidmom/transformer-device.png' },
+							{ title: 'D-band balun at 155 GHz', src: '/images/rapidmom/balun-device.png' }
 						],
 						paragraphs: [
-							'RapidMoM solves the mixed-potential integral equation on the metal surfaces using the Method of Moments. The dielectric layers and the ground enter through the Green\'s functions. Only the conductors need a mesh.',
-							'Each interior edge carries a current and each cell carries a charge. A via adds one vertical current between the cells at its ends. Keeping charge as a separate unknown lets us solve the same equations at DC by setting the frequency to zero.',
-							'At each frequency block GMRES solves for all port excitations together. Driving one port with 1 V and shorting the others gives one column of the admittance matrix Y. The S-parameters follow from Y and the port reference impedances.'
+							'Both layouts use the IHP SG13G2 process. The transformer has four ports, one at each end of each winding. Its plots show the inductance and coupling coefficient. For the three-port balun the plots show insertion loss and input reflection.'
 						]
 					},
 					{
-						heading: 'Solving the linear system',
-						paragraphs: [
-							'Nearby parts of the layout couple through dense matrix blocks. For well separated parts, adaptive cross approximation constructs low-rank factors from a few rows and columns. A hierarchical LU factorization of the full operator, including the far blocks, preconditions GMRES.',
-							'The nonzero frequencies share the cluster tree and matching for the preconditioner. The DC point has its own analysis. Each frequency gets a separate factorization in double precision.'
-						]
-					},
-					{
-						heading: 'Three turns on TopMetal2',
+						heading: 'Printed circuit boards',
 						comparison: [
-							{ title: 'Current density at 1 MHz', src: '/images/rapidmom-spiral-1mhz.png' },
-							{ title: 'Current density at 40 GHz', src: '/images/rapidmom-spiral-40ghz.png' }
-						],
-						paragraphs: [
-							'The spiral has an outer diameter of 130 um. The three turns on TopMetal2 are 10 um wide and 3 um apart. The underpass runs on TopMetal1. In both simulations the voltage at port 1 is 1 V and port 2 is shorted.',
-							'At 2 GHz the inductance is 0.91 nH and the quality factor is 8.1. Adding a patterned ground shield underneath the winding reduces the peak Q from 18.3 to 15.7.'
-						]
-					},
-					{
-						heading: '12 solves for 161 frequencies',
-						paragraphs: [
-							'The Touchstone file for the spiral contains 161 frequency points from DC to 40 GHz. Only 12 of them required a full EM solve. A rational fit gives the S-parameters at the remaining frequencies.',
-							'To estimate the error, RapidMoM repeats the fit with a subset of the solutions left out and compares the predictions with those solutions. Where the error exceeds the tolerance, the sweep adds more frequencies. With the Green\'s functions already tabulated, the whole sweep took 10 s on 12 threads of an AMD Ryzen 9 5950X.'
-						],
-						code: { language: 'python', source: 'import rapidmom as rm\n\nproblem, sweep = rm.load("spiral.toml")\nresult = sweep.run(problem)\nproblem.show(result.exact)' }
-					},
-					{
-						heading: 'A patch array on a PCB',
-						image: { src: '/images/rapidmom-patch-array.png', label: 'Patch array and far field', side: 'left' },
-						paragraphs: [
-							'The far field follows from the current distribution on the four patches and their feed network. The model has 4,136 unknowns. A sweep from DC to 12 GHz gives a resonance at 9.88 GHz with a return loss of 29.2 dB.'
-						]
-					},
-					{
-						heading: 'A balun and a waveguide',
-						comparison: [
-							{ title: 'D-band balun at 155 GHz', src: '/images/rapidmom/balun-device.png' },
+							{ title: 'Bandpass at 5.7 GHz', src: '/images/rapidmom/bandpass-device.png' },
 							{ title: 'Waveguide at 15 GHz', src: '/images/rapidmom/siw-device.png' }
 						],
 						paragraphs: [
-							{
-								text: 'The D-band balun has three ports on the IHP SG13G2 stack. The sweep covers 10 to 200 GHz. [ solve ] [ Python ]',
-								links: [
-									{ phrase: '[ solve ]', href: '/images/rapidmom/balun-solve.png' },
-									{ phrase: '[ Python ]', href: '/images/rapidmom/balun-code.png' }
-								]
-							},
-							{
-								text: 'Two rows of vias form the side walls of the substrate-integrated waveguide. The sweep covers 10 to 20 GHz. [ solve ] [ Python ]',
-								links: [
-									{ phrase: '[ solve ]', href: '/images/rapidmom/siw-solve.png' },
-									{ phrase: '[ Python ]', href: '/images/rapidmom/siw-code.png' }
-								]
-							}
+							'The bandpass filter consists of coupled microstrip lines. Two rows of vias form the side walls of the substrate-integrated waveguide. Both plots show reflection and transmission. The vertical lines mark the frequencies of the current and charge distributions.'
 						]
 					},
 					{
 						heading: 'Evaluation kit',
 						paragraphs: [
-							'The kit contains eleven examples, from on-chip passives in IHP SG13G2 and SkyWater SKY130 to filters and antennas on printed circuit boards. Each includes the layout, project file, Touchstone results and solver log so you can repeat the simulation in another EM tool.'
+							'The evaluation kit contains eleven examples, from on-chip passives in IHP SG13G2 and SkyWater SKY130 to filters and antennas on printed circuit boards. Each includes the layout, project file, Touchstone results and solver log so you can repeat the simulation in another EM tool.'
 						]
 					},
 					{
 						heading: 'History',
 						paragraphs: [
-							{ text: 'The first prototypes of a 2D Method of Moments solver date back to March 2026. Demand for a MoM solver for planar RF layouts got development going in June. RapidMoM, its mesher RapidMesh and the linear algebra library RSLAB grew together from there.', links: [{ phrase: 'RapidMesh', project: 'rapidmesh' }, { phrase: 'RSLAB', project: 'rslab' }] },
-							'In July 2026 we started a joint evaluation with RapidRF. We compared RapidMoM with Momentum and finite element simulations on a set of RapidRF test structures in IHP SG13G2.'
+							{ text: 'My first prototypes date back to March 2026. A few months later there was demand for a MoM solver for planar RF layouts, so I picked up the project again in June. That was also when I started working on RapidMesh and RSLAB.', links: [{ phrase: 'RapidMesh', project: 'rapidmesh' }, { phrase: 'RSLAB', project: 'rslab' }] },
+							'In July 2026 we started a joint evaluation with RapidRF. We compared the results for their IHP SG13G2 test structures with simulations in Momentum and with finite element solutions.'
 						]
 					}
 				],

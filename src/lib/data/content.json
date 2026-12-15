@@ -159,7 +159,7 @@
 				],
 				"body": [
 					{
-						"text": "I had already written a little 2D quadtree mesher for my electrochemical sensor simulations. For RapidFEM I now needed tetrahedra, preferably starting from a CAD model (STEP). That's how I got into 3D meshing with RapidMesh.",
+						"text": "My first mesher was a little 2D quadtree for my electrochemical sensor simulations. For RapidFEM I needed tetrahedra, preferably starting from a STEP file. In June I started working on RapidMesh. In September I turned the whole procedure around and started meshing the interfaces between materials first.",
 						"links": [
 							{
 								"phrase": "RapidFEM",

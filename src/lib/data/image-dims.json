@@ -107,23 +107,11 @@
 		1021,
 		760
 	],
-	"/images/rapidmom/balun-code.png": [
-		1080,
-		1080
-	],
 	"/images/rapidmom/balun-device.png": [
 		1080,
 		1080
 	],
-	"/images/rapidmom/balun-solve.png": [
-		1080,
-		1080
-	],
-	"/images/rapidmom/integral-equation.png": [
-		1080,
-		1080
-	],
-	"/images/rapidmom/siw-code.png": [
+	"/images/rapidmom/bandpass-device.png": [
 		1080,
 		1080
 	],
@@ -131,11 +119,7 @@
 		1080,
 		1080
 	],
-	"/images/rapidmom/siw-solve.png": [
-		1080,
-		1080
-	],
-	"/images/rapidmom/vias.png": [
+	"/images/rapidmom/transformer-device.png": [
 		1080,
 		1080
 	],
@@ -155,21 +139,9 @@
 		1332,
 		1132
 	],
-	"/images/rapidmom-patch-array.png": [
-		817,
-		636
-	],
 	"/images/rapidmom-scaling.png": [
 		1258,
 		887
-	],
-	"/images/rapidmom-spiral-1mhz.png": [
-		740,
-		920
-	],
-	"/images/rapidmom-spiral-40ghz.png": [
-		740,
-		920
 	],
 	"/images/rapidmom-spiral.png": [
 		1219,
