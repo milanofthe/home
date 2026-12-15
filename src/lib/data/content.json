@@ -866,19 +866,39 @@
 				"heading": "Interactive 2D FDTD",
 				"images": [
 					{
-						"src": "/images/timeline/fdtd-reflector.png",
-						"label": "2D FDTD simulation of a reflector",
-						"href": "https://github.com/milanofthe/Interactive_2D_FDTD"
+						"src": "/images/timeline/fdtd-editor.png",
+						"label": "Material editor",
+						"href": "/images/timeline/fdtd-editor.png",
+						"fit": "contain"
+					},
+					{
+						"src": "/images/timeline/fdtd-dielectrics.png",
+						"label": "Same geometry at 1.93 ns",
+						"href": "/images/timeline/fdtd-dielectrics.png",
+						"fit": "contain"
+					},
+					{
+						"src": "/images/timeline/fdtd-ring.png",
+						"label": "Ring resonator at 25.46 ns",
+						"href": "/images/timeline/fdtd-ring.png",
+						"fit": "contain"
+					},
+					{
+						"src": "/images/timeline/fdtd-coupler.png",
+						"label": "Directional coupler at 19.15 ns",
+						"href": "/images/timeline/fdtd-coupler.png",
+						"fit": "contain"
 					}
 				],
 				"links": [
 					{
-						"text": "[ 2d fdtd ]",
+						"text": "[ GitHub ]",
 						"href": "https://github.com/milanofthe/Interactive_2D_FDTD"
 					}
 				],
 				"body": [
-					"One of my numerical side projects was a 2D FDTD solver for Maxwell's equations. I could play around with the geometry while the simulation was running (I used CUDA to speed things up)."
+					"By then I had written my own little GUI in pygame for the 2D FDTD solver. I even built a material editor where you could draw rectangles, circles and polygons and specify the relative permittivity and permeability for each of them.",
+					"Of course I also wanted to play around with waveguides, ring resonators, directional couplers and so on. I used CUDA to run the simulation on the GPU."
 				]
 			},
 			{
@@ -895,8 +915,23 @@
 				]
 			},
 			{
-				"period": "2022",
-				"heading": "Playing around with pygame",
+				"period": "Jun 2022",
+				"heading": "2D FDTD in pygame",
+				"images": [
+					{
+						"src": "/images/timeline/fdtd-lens.png",
+						"label": "Dielectric cylinder at 11.46 ns",
+						"href": "/images/timeline/fdtd-lens.png",
+						"fit": "contain"
+					}
+				],
+				"body": [
+					"I had already implemented 2D FDTD in a Jupyter notebook the summer before. Now I was playing around with pygame quite a bit, so why not use it to visualize the fields? I could even add sources by clicking somewhere in the simulation."
+				]
+			},
+			{
+				"period": "Jun 2022",
+				"heading": "Verlet integration",
 				"images": [
 					{
 						"src": "/images/timeline/collisions.png",
@@ -905,6 +940,21 @@
 						"background": "#ffffff"
 					},
 					{
+						"src": "/images/timeline/verlet-buoyancy.png",
+						"label": "Buoyancy and drag",
+						"href": "/images/timeline/verlet-buoyancy.png",
+						"fit": "contain"
+					}
+				],
+				"body": [
+					"I was playing around with particle collisions in pygame and ended up writing a little physics simulator. I used velocity Verlet for the integration and Numba for the collision handling. At some point I added water (well, buoyancy and drag). You could drop in a bunch of balls and raise and lower the water level with the arrow keys."
+				]
+			},
+			{
+				"period": "May 2022",
+				"heading": "Random polygons",
+				"images": [
+					{
 						"src": "/images/timeline/random-polygon.png",
 						"label": "Random polygons",
 						"fit": "contain",
@@ -912,7 +962,7 @@
 					}
 				],
 				"body": [
-					"I spent quite a bit of time playing around with pygame, simulating a few thousand colliding particles, implementing Verlet integration with constraints and so on. I also wrote a random polygon generator based on circle packing."
+					"Around that time I also wrote a little random polygon generator based on circle packing."
 				]
 			},
 			{
@@ -920,6 +970,27 @@
 				"heading": "RF measurements",
 				"body": [
 					"During my master's I worked as a student research assistant at the Institut fuer CMOS Design. I worked on calibration methods for RF measurements, designed the hardware to verify them and taught the circuit theory seminar."
+				]
+			},
+			{
+				"period": "Jul 2021",
+				"heading": "1D FDTD",
+				"images": [
+					{
+						"src": "/images/timeline/fdtd-pulse-675.png",
+						"label": "Time step 675 of 3,300",
+						"href": "/images/timeline/fdtd-pulse-675.png",
+						"fit": "contain"
+					},
+					{
+						"src": "/images/timeline/fdtd-pulse-1260.png",
+						"label": "Time step 1,260 of 3,300",
+						"href": "/images/timeline/fdtd-pulse-1260.png",
+						"fit": "contain"
+					}
+				],
+				"body": [
+					"During my studies I implemented the finite-difference time-domain method for Maxwell's equations in 1D. I started out with a Gaussian pulse propagating through a dielectric slab (relative permittivity of 3.4) and of course had to try out a second slab, different materials, different excitations, etc."
 				]
 			},
 			{
@@ -972,6 +1043,26 @@
 				]
 			},
 			{
+				"period": "Mar 2021",
+				"heading": "The Schroedinger equation in 2D",
+				"images": [
+					{
+						"src": "/images/timeline/schroedinger-2d.png",
+						"label": "Eigenmodes of a radial well",
+						"fit": "contain"
+					},
+					{
+						"src": "/images/timeline/schroedinger-portrait.png",
+						"label": "Schroedinger as the potential",
+						"fit": "contain"
+					}
+				],
+				"body": [
+					"The following spring I extended my little eigenmode solver to 2D. Now even a 100 by 100 grid gives you a 10,000 by 10,000 matrix (with at most five nonzero entries per row). I got into sparse matrices and also played around with eigensolvers on the GPU using CuPy.",
+					"In 2D the potential is just an image, so of course I had to try out a photo of Schroedinger himself."
+				]
+			},
+			{
 				"period": "2020-2021",
 				"heading": "My bachelor's thesis",
 				"images": [
@@ -994,21 +1085,23 @@
 			},
 			{
 				"period": "Jul 2020",
-				"heading": "The Schroedinger equation",
+				"heading": "The Schroedinger equation in 1D",
 				"images": [
 					{
-						"src": "/images/timeline/schroedinger-2d.png",
-						"label": "Eigenmodes of a radial well",
+						"src": "/images/timeline/schroedinger-box.png",
+						"label": "Particle in a box, 6 modes",
+						"href": "/images/timeline/schroedinger-box.png",
 						"fit": "contain"
 					},
 					{
-						"src": "/images/timeline/schroedinger-portrait.png",
-						"label": "Schroedinger as the potential",
+						"src": "/images/timeline/schroedinger-oscillator.png",
+						"label": "Harmonic oscillator, 8 modes",
+						"href": "/images/timeline/schroedinger-oscillator.png",
 						"fit": "contain"
 					}
 				],
 				"body": [
-					"I also wrote a finite difference eigenmode solver for the Schroedinger equation in 1D and 2D. In 2D the potential is just a matrix, so of course you can also use an image. I found it funny to use a photo of Schroedinger himself."
+					"I wrote a little finite difference solver for the time-independent Schroedinger equation in 1D. Once I had discretized the second derivative, I could just add the potential to the diagonal of the matrix and use an eigensolver to get the energy levels and the corresponding wave functions. I tried this out with a particle in a box, a harmonic oscillator and all sorts of combinations of Coulomb potentials."
 				]
 			},
 			{

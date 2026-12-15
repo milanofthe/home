@@ -239,9 +239,33 @@
 		900,
 		900
 	],
-	"/images/timeline/fdtd-reflector.png": [
-		1133,
-		647
+	"/images/timeline/fdtd-coupler.png": [
+		640,
+		630
+	],
+	"/images/timeline/fdtd-dielectrics.png": [
+		484,
+		460
+	],
+	"/images/timeline/fdtd-editor.png": [
+		484,
+		460
+	],
+	"/images/timeline/fdtd-lens.png": [
+		664,
+		666
+	],
+	"/images/timeline/fdtd-pulse-1260.png": [
+		3150,
+		1050
+	],
+	"/images/timeline/fdtd-pulse-675.png": [
+		3150,
+		1050
+	],
+	"/images/timeline/fdtd-ring.png": [
+		716,
+		624
 	],
 	"/images/timeline/fdtd.png": [
 		796,
@@ -335,6 +359,14 @@
 		1100,
 		1334
 	],
+	"/images/timeline/schroedinger-box.png": [
+		3000,
+		5000
+	],
+	"/images/timeline/schroedinger-oscillator.png": [
+		3000,
+		5000
+	],
 	"/images/timeline/schroedinger-portrait.png": [
 		1100,
 		1753
@@ -346,6 +378,10 @@
 	"/images/timeline/van-der-pol.png": [
 		1024,
 		576
+	],
+	"/images/timeline/verlet-buoyancy.png": [
+		500,
+		500
 	],
 	"/images/timeline/vf-freq.png": [
 		3000,
