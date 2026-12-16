@@ -44,7 +44,7 @@ export const projectSections: { label: string; items: StackPage[] }[] = [
 		items: [
 			{
 				slug: 'rapidmom', title: 'RapidMoM', accent: 'rapidpassives',
-				tagline: 'RapidMoM turns a chip or board layout into S-parameters for circuit simulation. You can inspect the currents and charges on each conductor.',
+				tagline: 'RapidMoM is a commercial electromagnetic solver that extracts S-parameters from chip and board layouts.',
 				license: 'Proprietary',
 				src: '/images/rapidmom-block-current.png',
 				intro: 'RapidMoM is a full-wave Method of Moments solver for planar RF circuits. The inputs are a layout, the layer stack and the ports. A frequency sweep gives you a Touchstone file for circuit simulation and the current and charge distributions on the conductors.',
@@ -95,7 +95,7 @@ export const projectSections: { label: string; items: StackPage[] }[] = [
 			},
 			{
 				slug: 'sane', title: 'SANE', accent: 'sane',
-				tagline: 'SANE derives the equations of a circuit from a SPICE netlist. I use it to find out which component values have the greatest effect on a filter response.',
+				tagline: 'SANE derives circuit equations from SPICE netlists and computes parameter sensitivities.',
 				license: 'PolyForm Noncommercial / commercial licenses',
 				src: '/images/sane-twin-t.png',
 				intro: 'During my master\'s thesis I worked out the parameter sensitivities of a circuit from the structure of its nodal equations. What would it take to do that for an arbitrary SPICE netlist, all the way down to the parameters of an individual transistor?',
@@ -265,7 +265,7 @@ export const projectSections: { label: string; items: StackPage[] }[] = [
 		items: [
 			{
 				slug: 'pathsim', title: 'PathSim', accent: 'pathsim',
-				tagline: 'PathSim lets you build a system from blocks in Python. A block can be as simple as an integrator or run an entire finite element simulation.',
+				tagline: 'PathSim is an open-source Python framework for dynamical systems. Researchers at MIT and UKAEA use it to model the tritium fuel cycle in fusion reactors.',
 				license: 'MIT',
 				src: '/screenshots/pathsim-org.png',
 				intro: 'At the beginning of my PhD in 2023 I started writing a little analog computer emulator in Python. You could already wire up integrators, summers and amplifiers. Towards the end of the year I started over with a somewhat unconventional idea. What if each block had its own numerical integrator?',

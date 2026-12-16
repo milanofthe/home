@@ -8,10 +8,10 @@
 	import { toSegments } from '$lib/content/prose';
 
 	const story = about.paragraphs.map(toSegments);
+	const approach = about.approach.map(toSegments);
 	const links = [
 		{ text: '[ CV (pdf) -> ]', href: '/cv/milan-rother-cv.pdf' },
-		{ text: '[ timeline -> ]', href: '/about/timeline/' },
-		{ text: '[ writing -> ]', href: '/writing/' }
+		{ text: '[ timeline -> ]', href: '/about/timeline/' }
 	];
 	const sections = [
 		{ title: 'Publications', items: about.publications.map(toSegments) },
@@ -28,6 +28,8 @@
 			for (const p of story) g.paragraph(p);
 		}
 		g.cta(links);
+		g.sectionHeading('How I build solvers');
+		for (const p of approach) g.paragraph(p);
 		for (const section of sections) {
 			g.sectionHeading(section.title);
 			for (const p of section.items) g.paragraph(p);
@@ -38,7 +40,7 @@
 
 <Seo
 	title="About - Milan Rother"
-	description="I studied electrical engineering at TU Braunschweig and now develop simulation software independently. Here are my publications, talks and project history."
+	description="I develop simulation software in Rust and Python. Here is how I build my solvers, along with my background, publications and talks."
 	path="/about/"
 />
 
@@ -51,6 +53,10 @@
 		{/each}
 		{#each links as link}
 			<a href={link.href}>{link.text}</a>
+		{/each}
+		<h2>How I build solvers</h2>
+		{#each approach as p}
+			<p><InlineProse segments={p} /></p>
 		{/each}
 		{#each sections as section}
 			<h2>{section.title}</h2>
