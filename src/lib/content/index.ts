@@ -446,7 +446,7 @@ export const projectSections: { label: string; items: StackPage[] }[] = [
 						heading: 'Five models with 32 states',
 						paragraphs: [
 							'For the first two examples I connected the same 31 diodes in a chain and in a binary tree. Both Jacobians have 94 nonzero entries. The other three examples are a ring of masses coupled by nonlinear springs, a Brusselator on a 4 by 4 grid and 32 globally coupled Kuramoto oscillators.',
-							{ text: 'Each Python call evaluates the equations and their Jacobian for one state vector or a batch of 512. The benchmark gives the median time per vector over 60 rounds on one logical CPU of a Threadripper 9980X.', links: [{ phrase: 'benchmark', href: 'https://github.com/milanofthe/rsdag#five-models-with-32-states' }] }
+							{ text: 'Each Python call evaluates the equations and their Jacobian for one state vector or a batch of 512. For RSDAG, CasADi and OpenVAF I bound the input and output buffers before timing the repeated calls. The benchmark gives the median time per vector over 60 rounds on one logical CPU of a Threadripper 9980X.', links: [{ phrase: 'benchmark', href: 'https://github.com/milanofthe/rsdag#five-models-with-32-states' }] }
 						]
 					},
 					{
