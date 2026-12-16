@@ -443,9 +443,39 @@ export const projectSections: { label: string; items: StackPage[] }[] = [
 						]
 					},
 					{
+						heading: 'Five models with 32 states',
+						paragraphs: [
+							'For the first two examples I connected the same 31 diodes in a chain and in a binary tree. Both Jacobians have 94 nonzero entries. The other three examples are a ring of masses coupled by nonlinear springs, a Brusselator on a 4 by 4 grid and 32 globally coupled Kuramoto oscillators.',
+							{ text: 'Each Python call evaluates the equations and their Jacobian for one state vector or a batch of 512. The benchmark gives the median time per vector over 60 rounds on one logical CPU of a Threadripper 9980X.', links: [{ phrase: 'benchmark', href: 'https://github.com/milanofthe/rsdag#five-models-with-32-states' }] }
+						]
+					},
+					{
+						heading: 'Interpreted tapes',
+						image: { src: '/images/rsdag-interpreters.svg', label: 'RSDAG Tape and CasADi SX' },
+						paragraphs: [
+							'Both interpreters evaluate the equations and the nonzero derivatives together. In the batch case RSDAG can run the same instruction on several state vectors at once.'
+						]
+					},
+					{
+						heading: 'Native code',
+						image: { src: '/images/rsdag-compare.svg', label: 'RSDAG Native, CasADi C, JAX and OpenVAF' },
+						paragraphs: [
+							'RSDAG generates machine code directly. For CasADi I compiled the generated C with GCC and -O3. OpenVAF compiles the two diode networks from Verilog-A.'
+						]
+					},
+					{
+						heading: 'The first call',
+						image: { src: '/images/rsdag-setup.svg', label: 'Time from the model equations to the first result' },
+						paragraphs: [
+							'Here the clock starts before I build the graph and stops at the first result. Each marker gives the median of eight builds, including differentiation and, for the native versions, code generation.'
+						]
+					},
+					{
 						heading: 'History',
 						paragraphs: [
-							{ text: 'While working on FastSim I got interested in just how much you can learn about a system of differential equations from its computational graph. Besides the Jacobian you get its sparsity pattern and can tell which terms are nonlinear. In September 2026 I took the graph code from FastSim and SANE and put it in a library of its own.', links: [{ phrase: 'FastSim', project: 'fastsim' }, { phrase: 'SANE', project: 'sane' }] }
+							{ text: "Jared Callaham pointed me to Matt Keeter's Fidget, a library for evaluating implicit surfaces. That got me reading up on graph compilers.", links: [{ phrase: 'Fidget', href: 'https://github.com/mkeeter/fidget' }] },
+							{ text: "In FastSim and SANE I had essentially the same problem. How do you evaluate an expression graph over and over with different inputs and keep the code simple and fast? I didn't want to use CasADi, so I wrote my own graph compiler.", links: [{ phrase: 'FastSim', project: 'fastsim' }, { phrase: 'SANE', project: 'sane' }] },
+							'In September 2026 I took the graph code from both simulators and put it in a library of its own.'
 						]
 					}
 				],

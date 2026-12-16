@@ -163,9 +163,21 @@
 		361,
 		178
 	],
+	"/images/rsdag-compare.svg": [
+		669,
+		500
+	],
+	"/images/rsdag-interpreters.svg": [
+		669,
+		360
+	],
 	"/images/rsdag-pipeline.svg": [
 		637,
 		156
+	],
+	"/images/rsdag-setup.svg": [
+		667,
+		360
 	],
 	"/images/rsdag-solver-path.svg": [
 		563,
@@ -176,8 +188,8 @@
 		284
 	],
 	"/images/rsdag.svg": [
-		800,
-		460
+		505,
+		268
 	],
 	"/images/rslab-memory-plan.png": [
 		1478,
