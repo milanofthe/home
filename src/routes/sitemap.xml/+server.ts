@@ -8,6 +8,9 @@ export function GET() {
 	const staticPages: [string, string, string][] = [
 		['/', 'weekly', '1.0'],
 		['/projects/', 'monthly', '0.9'],
+		['/work/', 'monthly', '0.9'],
+		['/approach/', 'monthly', '0.8'],
+		['/writing/', 'monthly', '0.8'],
 		['/about/', 'monthly', '0.5'],
 		['/about/timeline/', 'yearly', '0.4'],
 		['/impressum/', 'yearly', '0.3'],

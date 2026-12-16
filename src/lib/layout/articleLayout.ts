@@ -741,9 +741,10 @@ export class ArticleGrid {
 	}
 
 	// ArticlePage places the native form controls over these rows.
-	contactSection(opts: { bookingUrl: string; email: string; privacy?: string }) {
+	contactSection(opts: { bookingUrl: string; email: string; intro: string; privacy?: string }) {
 		this.anchor('contact');
-		this.sectionHeading('GET IN TOUCH', '=');
+		this.sectionHeading('WORKING WITH ME', '=');
+		this.paragraph(opts.intro);
 
 		const centered = (text: string, type: CellType) => {
 			for (const line of ArticleGrid.wordWrap(text, this.contentWidth)) {
@@ -751,9 +752,6 @@ export class ArticleGrid {
 				this.row += 1;
 			}
 		};
-
-		centered('You can book a call or send me a message.', 'content');
-		this.spacer();
 
 		const booking = '[ Book an intro call -> ]';
 		const bookingCol = this.centerCol(booking.length);

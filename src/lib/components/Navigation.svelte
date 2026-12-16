@@ -20,7 +20,10 @@
 	}
 
 	const navLinks = [
+		{ href: '/work/', label: 'Work' },
 		{ href: '/projects/', label: 'Projects' },
+		{ href: '/approach/', label: 'Approach' },
+		{ href: '/writing/', label: 'Writing' },
 		{ href: '/about/', label: 'About' },
 		{ href: '/#contact', label: 'Contact' }
 	];
@@ -45,7 +48,7 @@
 			</a>
 
 			<!-- Desktop Navigation -->
-			<div class="hidden md:flex items-center gap-8">
+			<div class="hidden md:flex items-center gap-4 lg:gap-8">
 				{#each navLinks as link}
 					<a
 						href={link.href}

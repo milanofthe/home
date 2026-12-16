@@ -10,10 +10,11 @@
 	const story = about.paragraphs.map(toSegments);
 	const links = [
 		{ text: '[ CV (pdf) -> ]', href: '/cv/milan-rother-cv.pdf' },
-		{ text: '[ timeline -> ]', href: '/about/timeline/' }
+		{ text: '[ timeline -> ]', href: '/about/timeline/' },
+		{ text: '[ writing -> ]', href: '/writing/' }
 	];
 	const sections = [
-		{ title: 'Publications & writing', items: about.publications.map(toSegments) },
+		{ title: 'Publications', items: about.publications.map(toSegments) },
 		{ title: 'Selected talks', items: about.talks.map(toSegments) }
 	];
 
@@ -37,7 +38,7 @@
 
 <Seo
 	title="About - Milan Rother"
-	description="I started out in RF circuit design and wrote an analog computer emulator that grew into PathSim."
+	description="I studied electrical engineering at TU Braunschweig and now develop simulation software independently. Here are my publications, talks and project history."
 	path="/about/"
 />
 

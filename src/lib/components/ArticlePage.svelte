@@ -108,11 +108,19 @@
 
 	onMount(() => {
 		computeLayout();
-		const markFontsReady = () => {
+		const initialHash = location.hash.slice(1);
+		const markFontsReady = async () => {
 			if (fontsReady) return;
 			fontsReady = true;
 			computeLayout();
 			if (!mounted) mounted = true;
+			// A direct link can arrive before the grid has placed its anchors.
+			if (initialHash && article?.anchors.some(a => a.id === initialHash)) {
+				await tick();
+				if (containerEl?.isConnected && location.hash === '#' + initialHash) {
+					document.getElementById(initialHash)?.scrollIntoView({ behavior: 'instant' });
+				}
+			}
 		};
 		document.fonts.ready.then(markFontsReady);
 		setTimeout(markFontsReady, 1200);
