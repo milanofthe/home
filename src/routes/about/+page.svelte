@@ -40,7 +40,7 @@
 
 <Seo
 	title="About - Milan Rother"
-	description="I develop simulation software in Rust and Python. Here is how I build my solvers, along with my background, publications and talks."
+	description="I started out in RF circuit design and wrote an analog computer emulator that grew into PathSim."
 	path="/about/"
 />
 
