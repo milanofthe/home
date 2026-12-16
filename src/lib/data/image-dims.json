@@ -164,12 +164,20 @@
 		178
 	],
 	"/images/rsdag-compare.svg": [
-		671,
-		490
+		669,
+		500
+	],
+	"/images/rsdag-interpreters.svg": [
+		669,
+		360
 	],
 	"/images/rsdag-pipeline.svg": [
 		637,
 		156
+	],
+	"/images/rsdag-setup.svg": [
+		667,
+		360
 	],
 	"/images/rsdag-solver-path.svg": [
 		563,

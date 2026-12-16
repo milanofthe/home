@@ -444,10 +444,30 @@ export const projectSections: { label: string; items: StackPage[] }[] = [
 					},
 					{
 						heading: 'Five models with 32 states',
-						image: { src: '/images/rsdag-compare.svg', label: 'Time per state vector and number of Jacobian entries for five models' },
 						paragraphs: [
 							'For the first two examples I connected the same 31 diodes in a chain and in a binary tree. Both Jacobians have 94 nonzero entries. The other three examples are a ring of masses coupled by nonlinear springs, a Brusselator on a 4 by 4 grid and 32 globally coupled Kuramoto oscillators.',
-							{ text: 'Each Python call evaluates the equations and their Jacobian for one state vector or a batch of 512. The markers give the median time per vector over 24 rounds on one logical CPU of a Threadripper 9980X. The benchmark includes OpenVAF for the two circuits.', links: [{ phrase: 'benchmark', href: 'https://github.com/milanofthe/rsdag#five-models-with-32-states' }] }
+							{ text: 'Each Python call evaluates the equations and their Jacobian for one state vector or a batch of 512. The benchmark gives the median time per vector over 60 rounds on one logical CPU of a Threadripper 9980X.', links: [{ phrase: 'benchmark', href: 'https://github.com/milanofthe/rsdag#five-models-with-32-states' }] }
+						]
+					},
+					{
+						heading: 'Interpreted tapes',
+						image: { src: '/images/rsdag-interpreters.svg', label: 'RSDAG Tape and CasADi SX' },
+						paragraphs: [
+							'Both interpreters evaluate the equations and the nonzero derivatives together. In the batch case RSDAG can run the same instruction on several state vectors at once.'
+						]
+					},
+					{
+						heading: 'Native code',
+						image: { src: '/images/rsdag-compare.svg', label: 'RSDAG Native, CasADi C, JAX and OpenVAF' },
+						paragraphs: [
+							'RSDAG generates machine code directly. For CasADi I compiled the generated C with GCC and -O3. OpenVAF compiles the two diode networks from Verilog-A.'
+						]
+					},
+					{
+						heading: 'The first call',
+						image: { src: '/images/rsdag-setup.svg', label: 'Time from the model equations to the first result' },
+						paragraphs: [
+							'Here the clock starts before I build the graph and stops at the first result. Each marker gives the median of eight builds, including differentiation and, for the native versions, code generation.'
 						]
 					},
 					{

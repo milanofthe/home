@@ -11,6 +11,8 @@ const sources = {
 	rslab: 'rslab/docs/figures/fill.svg',
 	rsdag: 'rsdag/docs/diagrams/diode.svg',
 	'rsdag-compare': 'rsdag/docs/bench/compare.svg',
+	'rsdag-interpreters': 'rsdag/docs/bench/interpreters.svg',
+	'rsdag-setup': 'rsdag/docs/bench/setup.svg',
 	rspool: 'rspool/figures/sections.svg',
 	rsprobe: 'rsprobe/figures/scopes.svg',
 	vectfit: 'vectfit/figures/response.svg',
