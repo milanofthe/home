@@ -7,25 +7,65 @@
 	"about": {
 		"heading": "ABOUT ME",
 		"paragraphs": [
-			"I'm Milan, an electrical engineer based in Germany. For my master's thesis at TU Braunschweig I used neural networks to model on-chip inductors and transformers. Somewhere along the way I ended up differentiating transfer functions by hand.",
-			"I decided to stick with classical numerical methods and systems theory. I already had a head start there and could take the same modeling questions further. In machine learning I would have had to catch up on much of the field's history and foundations first.",
+			"I'm Milan Rother, an electrical engineer based in Germany. Those who have talked to me know that I can't stop talking about numerics, modeling, and simulation principles and ideas.",
 			{
-				"text": "Later, as a research associate at the Institute for CMOS Design, I wrote a little analog computer emulator in Python. It grew into PathSim. I've worked independently since November 2025. With SANE I can now get those same derivatives straight from a SPICE netlist.",
+				"text": "Long ago during my studies I was already building small numerical side projects. During my master's I dipped my toes into the RFIC EDA world and worked on compact modeling and layout generation of RFIC passives (inductors, transformers, baluns...). This has now become RapidPassives.",
 				"links": [
+					{
+						"phrase": "RapidPassives",
+						"project": "rapidpassives"
+					}
+				]
+			},
+			{
+				"text": "At the beginning of my PhD I diverged from the circuit path to the more general system level, where you have signal flow diagrams and ODEs instead of Maxwell and KVL/KCL. During that time PathSim started as a side project.",
+				"links": [
+					{
+						"phrase": "PathSim",
+						"project": "pathsim"
+					}
+				]
+			},
+			{
+				"text": "I'm now making a full roundtrip back to circuits, trying to bring it all together. I'm working on EM solvers (RapidFEM, RapidMoM), symbolic and numerical circuit analysis (SANE) and system simulation (PathSim, FastSim).",
+				"links": [
+					{
+						"phrase": "RapidFEM",
+						"project": "rapidfem"
+					},
+					{
+						"phrase": "RapidMoM",
+						"project": "rapidmom"
+					},
+					{
+						"phrase": "SANE",
+						"project": "sane"
+					},
 					{
 						"phrase": "PathSim",
 						"project": "pathsim"
 					},
 					{
-						"phrase": "SANE",
-						"project": "sane"
+						"phrase": "FastSim",
+						"project": "fastsim"
+					}
+				]
+			},
+			{
+				"text": "I work as a freelancer. If you have something you want my take on, or need some ideas and even implementation, don't hesitate to reach out.",
+				"links": [
+					{
+						"phrase": "don't hesitate to reach out",
+						"href": "/#contact"
 					}
 				]
 			}
 		],
 		"approach": [
+			"I tried a bit of machine learning during my master's, then stuck with numerics and systems theory. I could get further with what I already knew.",
+			"How many operations does a simulation really need? Numerical analysts have spent decades on that question. I think their work matters even more when AI agents run thousands of simulations.",
 			{
-				"text": "I build circuit and system solvers in Rust with Python APIs. They share numerical libraries that I can optimize independently. I write my own tools for profiling and continuous integration too.",
+				"text": "I build solvers in Rust with Python APIs, shared numerical libraries and my own tools for profiling and CI.",
 				"links": [
 					{
 						"phrase": "numerical libraries",
@@ -36,13 +76,12 @@
 						"project": "rsprobe"
 					},
 					{
-						"phrase": "continuous integration",
+						"phrase": "CI",
 						"project": "falllow"
 					}
 				]
 			},
-			"When you pay for compute by the second, even installation time counts. I want teams to be able to budget time and memory for a whole batch. I offer company-wide licenses so engineers and their agents can run jobs in parallel without counting seats.",
-			"How many operations does a simulation really need? Numerical analysts have spent decades on that question. As AI generates more designs to check, I think fast, easy-to-use implementations of classical methods will only become more valuable."
+			"When you pay by the second, even installation time counts. I offer company-wide licenses so you can plan parallel runs around time and memory budgets."
 		],
 		"timeline": [
 			{
