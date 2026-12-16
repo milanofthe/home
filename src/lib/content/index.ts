@@ -10,7 +10,7 @@ interface Link {
 interface ProjectSection {
 	heading: string;
 	comparison?: { title: string; src: string }[];
-	image?: { label: string; src?: string; side?: 'left' | 'right' };
+	image?: { label: string; src?: string; layout?: 'left' | 'right' | 'wide' };
 	paragraphs: ProseParagraph[];
 	code?: { language: string; source: string };
 }
@@ -44,7 +44,7 @@ export const projectSections: { label: string; items: StackPage[] }[] = [
 				sections: [
 					{
 						heading: 'A 180 GHz power amplifier',
-						image: { src: '/images/rapidmom-block.png', label: 'Mesh, charge and current' },
+						image: { src: '/images/rapidmom-block.png', label: 'Mesh, charge and current', layout: 'wide' },
 						paragraphs: [
 							'At 180 GHz the supply lines and ground are part of the RF circuit. This four-way power amplifier comes from an open IHP SG13G2 tape-out. The mesh covers every metal layer and has 230,945 unknowns. The 56 ports connect to the transistor terminals and pads.',
 							'The plots show the charge and current densities with port W2 driven at 180 GHz. Both scales span seven decades. The solve took 27 minutes including setup on 16 threads of an AMD EPYC 9B14. Peak memory use was 63 GB.'
@@ -95,7 +95,7 @@ export const projectSections: { label: string; items: StackPage[] }[] = [
 				sections: [
 					{
 						heading: 'Which component moves the notch?',
-						image: { label: 'Twin-T filter', side: 'right' },
+						image: { label: 'Twin-T filter' },
 						paragraphs: [
 							'At the notch frequency the contributions from the two branches of a Twin-T filter cancel. Changing one of the capacitors can shift the notch and change its depth.',
 							'At each frequency in the AC sweep, SANE computes the derivative of the complex output voltage with respect to each resistance and capacitance.'
@@ -103,7 +103,7 @@ export const projectSections: { label: string; items: StackPage[] }[] = [
 					},
 					{
 						heading: 'One transistor',
-						image: { src: '/images/sane-common-emitter.png', label: 'Common-emitter stage', side: 'left' },
+						image: { src: '/images/sane-common-emitter.png', label: 'Common-emitter stage' },
 						paragraphs: [
 							'There is only one transistor in this common-emitter amplifier. Most of the graph comes from its Gummel-Poon model.',
 							{ text: 'The device equations and their derivatives share an expression graph in RSDAG. Verilog-A models go into the same graph, so their internal parameters are accessible to the sensitivity analysis as well.', links: [{ phrase: 'RSDAG', project: 'rsdag' }] }
@@ -127,21 +127,21 @@ export const projectSections: { label: string; items: StackPage[] }[] = [
 				sections: [
 					{
 						heading: 'An on-chip inductor',
-						image: { label: 'On-chip spiral inductor', side: 'right' },
+						image: { label: 'On-chip spiral inductor', layout: 'right' },
 						paragraphs: [
 							'The narrow gaps between the turns of this spiral already require a fine mesh. Second-order elements would add a lot of unknowns precisely there. The mesh can mix first-order elements in the gaps with second-order elements in coarser regions.'
 						]
 					},
 					{
 						heading: 'A driven problem',
-						image: { src: '/images/rapidfem-iris.png', label: 'Filter at 10.82 GHz', side: 'left' },
+						image: { src: '/images/rapidfem-iris.png', label: 'Filter at 10.82 GHz', layout: 'left' },
 						paragraphs: [
 							'Port 1 of this iris-coupled waveguide filter is excited at 10.82 GHz. The notebook shows the field in both cavities overlaid on the tetrahedral mesh.'
 						]
 					},
 					{
 						heading: 'An eigenmode problem',
-						image: { src: '/images/rapidfem-eigenmode.png', label: 'Dielectric resonator', side: 'right' },
+						image: { src: '/images/rapidfem-eigenmode.png', label: 'Dielectric resonator', layout: 'right' },
 						paragraphs: [
 							'Which mode did the eigensolver find? The frequency alone is often of little help. This is the field distribution of the second mode of a dielectric resonator at 2.2763 GHz.'
 						]
@@ -164,7 +164,7 @@ export const projectSections: { label: string; items: StackPage[] }[] = [
 				sections: [
 					{
 						heading: 'Five layers of a Luneburg lens',
-						image: { src: '/images/rapidmesh-luneburg.png', label: 'Luneburg lens', side: 'right' },
+						image: { src: '/images/rapidmesh-luneburg.png', label: 'Luneburg lens', layout: 'right' },
 						paragraphs: [
 							'The five concentric layers approximate the radial permittivity profile of the Luneburg lens. Meshing the layers independently would give two unrelated triangulations on each interface.',
 							'rsmsh discretizes the edges first and triangulates each face once. The two adjacent regions then share the same triangles when the mesher fills them with tetrahedra.'
@@ -172,7 +172,7 @@ export const projectSections: { label: string; items: StackPage[] }[] = [
 					},
 					{
 						heading: 'From STEP to finite elements',
-						image: { src: '/images/rapidmesh-step-part.png', label: 'STEP surface mesh', side: 'left' },
+						image: { src: '/images/rapidmesh-step-part.png', label: 'STEP surface mesh', layout: 'left' },
 						paragraphs: [
 							'This is the NIST FTC-10 test part imported from STEP. In a second-order mesh the mid-edge nodes lie on the original curves and surfaces.',
 							'The mesh records which edges and faces belong to a port or boundary and how each element orients them. Those signs enter the assembly of the field equations for edge elements.'
@@ -180,7 +180,7 @@ export const projectSections: { label: string; items: StackPage[] }[] = [
 					},
 					{
 						heading: 'Meshing eight STEP files',
-						image: { src: '/images/rsmsh-step.svg', label: 'Time, tetrahedron count and first percentile of the minimum dihedral angle for rsmsh and Gmsh HXT' },
+						image: { src: '/images/rsmsh-step.svg', label: 'Time, tetrahedron count and first percentile of the minimum dihedral angle for rsmsh and Gmsh HXT', layout: 'wide' },
 						paragraphs: [
 							'I ran the development version of rsmsh and Gmsh 4.15.2 with HXT on one thread of a Ryzen 9 9900X. The times are the medians of three runs from STEP import to the arrays of points, tetrahedra and material labels.',
 							'The motor gave about 22,000 tetrahedra with either mesher. On the ESP32 module the same size limit gave 70,837 with rsmsh and 461,791 with Gmsh. The last column gives the first percentile of the smallest dihedral angle per tetrahedron.',
@@ -205,21 +205,21 @@ export const projectSections: { label: string; items: StackPage[] }[] = [
 				sections: [
 					{
 						heading: 'The first version',
-						image: { src: '/images/timeline/rapidpassives-tkinter.png', label: 'The tkinter GUI in 2024', side: 'left' },
+						image: { src: '/images/timeline/rapidpassives-tkinter.png', label: 'The tkinter GUI in 2024', layout: 'left' },
 						paragraphs: [
 							'This is the little tkinter GUI I put on top of the Python package in 2024. The windings in the browser version still use the same parametrization.'
 						]
 					},
 					{
 						heading: 'From a winding to a layout',
-						image: { label: 'Transformer layout', side: 'right' },
+						image: { label: 'Transformer layout', layout: 'right' },
 						paragraphs: [
 							{ text: 'The 3D view makes it easier to check where a winding changes layers and how the crossovers connect. The GDSII file and the process stack together define the geometry for a field simulation in RapidFEM.', links: [{ phrase: 'RapidFEM', project: 'rapidfem' }] }
 						]
 					},
 					{
 						heading: 'A whole CPU',
-						image: { src: '/images/rapidpassives-kai-harris-cpu-render.png', label: 'Openframe CPU' },
+						image: { src: '/images/rapidpassives-kai-harris-cpu-render.png', label: 'Openframe CPU', layout: 'wide' },
 						paragraphs: [
 							'Of course the GDSII viewer also works on other layouts. This is Kai Harris\' openframe CPU. The 230 MB file contains 11.3 million polygons on 22 layers. The browser reads the file locally.'
 						]
@@ -236,7 +236,7 @@ export const projectSections: { label: string; items: StackPage[] }[] = [
 				sections: [
 					{
 						heading: 'Two responses, four poles',
-						image: { label: 'Two responses, four poles' },
+						image: { label: 'Two responses, four poles', layout: 'right' },
 						paragraphs: [
 							'This test uses two synthetic responses sampled at 60 frequencies each. Both share the same two complex conjugate pole pairs. The residues differ, so the same resonances contribute quite differently to the two curves.'
 						]
@@ -265,7 +265,7 @@ export const projectSections: { label: string; items: StackPage[] }[] = [
 				sections: [
 					{
 						heading: 'Two integrators',
-						image: { src: '/images/timeline/pathsim-2023.png', label: 'Oscillator test, Dec 2023', side: 'right' },
+						image: { src: '/images/timeline/pathsim-2023.png', label: 'Oscillator test, Dec 2023', layout: 'right' },
 						paragraphs: [
 							'One of my first tests was a damped harmonic oscillator. The first integrator gives the velocity and the second one the displacement. Both signals feed back through amplifiers. Their sum gives the acceleration.',
 							'My version control at the time consisted of saving a ZIP file every now and then. I still have 31 of them from December 2023 up to the first commit on GitHub in August 2024. This plot comes from rerunning the oscillator test from the oldest one, dated December 17, 2023.'
@@ -280,7 +280,7 @@ export const projectSections: { label: string; items: StackPage[] }[] = [
 					},
 					{
 						heading: 'The tritium fuel cycle',
-						image: { src: '/images/timeline/fusion-paper.png', label: 'Tritium fuel cycle models', side: 'left' },
+						image: { src: '/images/timeline/fusion-paper.png', label: 'Tritium fuel cycle models', layout: 'left' },
 						paragraphs: [
 							{ text: 'A couple of years later I got to work with people at MIT and the UK Atomic Energy Authority on a very different system. In our tritium fuel cycle model some blocks describe a component with a single residence time. Others run a finite element simulation of tritium transport with FESTIM.', links: [{ phrase: 'tritium fuel cycle model', href: 'https://arxiv.org/abs/2603.25751' }] },
 							{ text: 'The JOSS paper came out on May 13, 2025. Two days later I gave a talk at the MUSEN colloquium in Braunschweig. The third slide has a little timeline of the development of PathSim.', links: [{ phrase: 'JOSS', href: 'https://doi.org/10.21105/joss.08158' }, { phrase: 'MUSEN colloquium', href: '/talks/musen-pathsim-2025.pdf' }] }
@@ -298,14 +298,14 @@ export const projectSections: { label: string; items: StackPage[] }[] = [
 				sections: [
 					{
 						heading: 'A feedback loop',
-						image: { label: 'PID controller' },
+						image: { label: 'PID controller', layout: 'wide' },
 						paragraphs: [
 							'The scope sits right next to the PID controller. Change a gain and run the simulation again to see what happens to the step response. Even Python runs in the browser, through Pyodide.'
 						]
 					},
 					{
 						heading: 'Adding a block',
-						image: { src: '/images/pathview-blocks.png', label: 'Block library', side: 'right' },
+						image: { src: '/images/pathview-blocks.png', label: 'Block library', layout: 'right' },
 						paragraphs: [
 							{ text: 'Each block is a Python class. When you load a PathSim toolbox, PathView inspects the module and adds its blocks to the library. A local Python server can run models that need native packages unavailable in Pyodide.', links: [{ phrase: 'PathSim', project: 'pathsim' }] },
 							'A diagram saved in the browser also converts to a standalone Python script.'
@@ -330,7 +330,7 @@ export const projectSections: { label: string; items: StackPage[] }[] = [
 				sections: [
 					{
 						heading: 'Tracing a Python function',
-						image: { src: '/images/fastsim-pathview-model.png', label: 'FastSim in PathView', side: 'right' },
+						image: { src: '/images/fastsim-pathview-model.png', label: 'FastSim in PathView', layout: 'right' },
 						paragraphs: [
 							'FastSim calls the function with symbolic inputs and records the arithmetic operations in a graph. Differentiating the graph gives the Jacobian for an implicit solver. The same operations can then be compiled to native code.',
 							{ text: 'The Python API follows PathSim. This model runs in PathView with the Rust engine compiled to WebAssembly.', links: [{ phrase: 'PathSim', project: 'pathsim' }, { phrase: 'PathView', project: 'pathview' }] }
@@ -338,7 +338,7 @@ export const projectSections: { label: string; items: StackPage[] }[] = [
 					},
 					{
 						heading: 'Taking the model out of Python',
-						image: { label: 'C code generation' },
+						image: { label: 'C code generation', layout: 'wide' },
 						paragraphs: [
 							'The same graph also serves as the input to the C99 code generator. The export settings include the solver, numeric type and how the model is split into source and header files. The generated code only needs the standard math library.',
 							'For a sample-by-sample comparison with the simulation in FastSim, sim.verify_c() compiles the generated C locally and runs the exported model.'
@@ -362,14 +362,14 @@ export const projectSections: { label: string; items: StackPage[] }[] = [
 				sections: [
 					{
 						heading: 'From the paper to a method',
-						image: { label: 'Stability regions' },
+						image: { label: 'Stability regions', layout: 'wide' },
 						paragraphs: [
 							'Each method has a JSON file with its coefficients and a reference to the original paper. The order conditions and the stability region follow from the coefficients. For rational entries the browser checks the order conditions in exact arithmetic.'
 						]
 					},
 					{
 						heading: 'Measuring the order',
-						image: { src: '/images/solvers-pathsim-convergence.png', label: 'Convergence tests in 2024' },
+						image: { src: '/images/solvers-pathsim-convergence.png', label: 'Convergence tests in 2024', layout: 'wide' },
 						paragraphs: [
 							{ text: 'These are some of my original convergence tests for PathSim from 2024. Each point comes from solving the same problem with a different time step. The slope of the error curve gives the observed order.', links: [{ phrase: 'PathSim', project: 'pathsim' }] }
 						]
@@ -451,21 +451,21 @@ export const projectSections: { label: string; items: StackPage[] }[] = [
 					},
 					{
 						heading: 'Interpreted tapes',
-						image: { src: '/images/rsdag-interpreters.svg', label: 'RSDAG Tape and CasADi SX' },
+						image: { src: '/images/rsdag-interpreters.svg', label: 'RSDAG Tape and CasADi SX', layout: 'wide' },
 						paragraphs: [
 							'Both interpreters evaluate the equations and the nonzero derivatives together. In the batch case RSDAG can run the same instruction on several state vectors at once.'
 						]
 					},
 					{
 						heading: 'Native code',
-						image: { src: '/images/rsdag-compare.svg', label: 'RSDAG Native, CasADi C, JAX and OpenVAF' },
+						image: { src: '/images/rsdag-compare.svg', label: 'RSDAG Native, CasADi C, JAX and OpenVAF', layout: 'wide' },
 						paragraphs: [
 							'RSDAG generates machine code directly. For CasADi I compiled the generated C with GCC and -O3. OpenVAF compiles the two diode networks from Verilog-A.'
 						]
 					},
 					{
 						heading: 'The first call',
-						image: { src: '/images/rsdag-setup.svg', label: 'Time from the model equations to the first result' },
+						image: { src: '/images/rsdag-setup.svg', label: 'Time from the model equations to the first result', layout: 'wide' },
 						paragraphs: [
 							'Here the clock starts before I build the graph and stops at the first result. Each marker gives the median of eight builds, including differentiation and, for the native versions, code generation.'
 						]
@@ -490,7 +490,7 @@ export const projectSections: { label: string; items: StackPage[] }[] = [
 				sections: [
 					{
 						heading: 'Two jobs on four threads',
-						image: { label: 'Nested work on four threads' },
+						image: { label: 'Nested work on four threads', layout: 'left' },
 						paragraphs: [
 							'Each of the two outer tasks has four pieces of work at 3 microseconds apiece. With the estimates from Dispatch::assumed(4), a single task takes 8 microseconds on four threads. When both tasks run together, they get two threads each and take 9 microseconds in parallel, excluding the outer dispatch.'
 						]
@@ -573,7 +573,7 @@ export const projectSections: { label: string; items: StackPage[] }[] = [
 					},
 					{
 						heading: 'How to read the curves',
-						image: { label: 'Runtime by circuit simulator' },
+						image: { label: 'Runtime by circuit simulator', layout: 'wide' },
 						paragraphs: [
 							'The horizontal axis gives the runtime relative to the fastest simulator for each analysis. The vertical axis counts the analyses that finished within that factor of the fastest run.',
 							'At a factor of two, for example, a run counts if it took at most twice as long as the fastest run of that analysis. A separate comparison plots the error against runtime for cases with reference solutions.'
@@ -596,7 +596,7 @@ export const projectSections: { label: string; items: StackPage[] }[] = [
 				sections: [
 					{
 						heading: 'Where did the 1,000 lines go?',
-						image: { src: '/images/nanospice-slide-budget.png', label: 'Lines of Rust by section', side: 'right' },
+						image: { src: '/images/nanospice-slide-budget.png', label: 'Lines of Rust by section', layout: 'right' },
 						paragraphs: [
 							'Reading the netlist ended up taking more lines than solving the circuit. All eleven device models together took 64 lines.',
 							'Each device contributes either a current or an equation for a branch voltage. The parser turns a junction capacitance into an internal capacitor, so the same code handles charge storage for all the devices.'
@@ -604,7 +604,7 @@ export const projectSections: { label: string; items: StackPage[] }[] = [
 					},
 					{
 						heading: 'A ring oscillator',
-						image: { label: 'Ring oscillator transient' },
+						image: { label: 'Ring oscillator transient', layout: 'left' },
 						paragraphs: [
 							'The ring oscillator uses the transient solver with adaptive time steps. The same device models also support operating point calculations, DC sweeps and small-signal AC analysis.',
 							'The line count also includes the sparse LU factorization. The real system in a transient step and the complex system in an AC sweep use the same factorization code.'
@@ -628,14 +628,14 @@ export const projectSections: { label: string; items: StackPage[] }[] = [
 				sections: [
 					{
 						heading: 'A patch antenna',
-						image: { label: 'Mesh at the antenna feed', side: 'right' },
+						image: { label: 'Mesh at the antenna feed', layout: 'right' },
 						paragraphs: [
 							'This cut through the mesh shows the feed of the antenna. The electric field uses first-order Nedelec elements. Each edge points from the lower to the higher global node number, so neighboring tetrahedra agree on the orientation of the shared edge.'
 						]
 					},
 					{
 						heading: 'One assembly for a sweep',
-						image: { src: '/images/nanofem-field.png', label: 'Field at resonance', side: 'left' },
+						image: { src: '/images/nanofem-field.png', label: 'Field at resonance', layout: 'left' },
 						paragraphs: [
 							'Each matrix entry is a linear combination of 1, k0, k0 squared and the square root of k0, where k0 is the free-space wavenumber. The last term comes from the surface resistance of a conducting sheet.',
 							'The assembly runs once for the whole sweep. Only the linear combination changes with frequency. The plot shows a cut through the electric field at resonance.'
@@ -663,7 +663,7 @@ export const projectSections: { label: string; items: StackPage[] }[] = [
 				sections: [
 					{
 						heading: 'Running a job',
-						image: { label: 'Compute pool', side: 'right' },
+						image: { label: 'Compute pool', layout: 'right' },
 						paragraphs: [
 							'The command below runs the tests on another machine with the current contents of the working directory, including uncommitted changes.',
 							'The pool reserves cores and memory for the job and runs it in a container. The output appears in the submitting terminal as the tests run. The exit code is the one from cargo test.'
@@ -689,14 +689,14 @@ export const projectSections: { label: string; items: StackPage[] }[] = [
 				sections: [
 					{
 						heading: 'Five files at once',
-						image: { src: '/images/sanity-change.png', label: 'Five simultaneous edits', side: 'right' },
+						image: { src: '/images/sanity-change.png', label: 'Five simultaneous edits' },
 						paragraphs: [
 							'Each file has a read-only panel in its directory. When an agent writes a file the panel flashes and the changed lines are highlighted. Zooming in gives you the diff in context. Zooming out shows several directories at once.'
 						]
 					},
 					{
 						heading: 'Going back a commit',
-						image: { src: '/images/sanity-history.png', label: 'Four files in one commit', side: 'left' },
+						image: { src: '/images/sanity-history.png', label: 'Four files in one commit' },
 						paragraphs: [
 							'The same view works for the Git history. This commit touched four files. Stepping through the commits keeps the files in place on the canvas.',
 							'The desktop app reads a local checkout. In the web demo you can try this with a few public repositories.'
@@ -721,7 +721,7 @@ export const projectSections: { label: string; items: StackPage[] }[] = [
 					},
 					{
 						heading: 'An existing codebase',
-						image: { label: 'Code review checklist' },
+						image: { label: 'Code review checklist', layout: 'wide' },
 						paragraphs: [
 							'A first run on a large repository can produce hundreds of findings. For a pull request the interesting question is usually which ones the change introduced.',
 							'The first command compares the findings with the ones on main. The second prints the next group of changes to work through.'
@@ -739,7 +739,7 @@ export const projectSections: { label: string; items: StackPage[] }[] = [
 				sections: [
 					{
 						heading: 'From analytics to forms',
-						image: { label: 'WhatsMyTraffic', side: 'right' },
+						image: { label: 'WhatsMyTraffic', layout: 'right' },
 						paragraphs: [
 							'What I liked about the old setup was that a single script tag with a site identifier was enough. That part stayed. Then it occurred to me that the same server could just as well forward the contents of a contact form to my inbox.',
 							'A plain HTML form can post directly to an endpoint for that site. This also works with JavaScript disabled.'
@@ -768,7 +768,7 @@ export const projectSections: { label: string; items: StackPage[] }[] = [
 				sections: [
 					{
 						heading: 'Looking for a simulator',
-						image: { src: '/screenshots/pysimhub-pathsim.png', label: 'PathSim on PySimHub', side: 'right' },
+						image: { src: '/screenshots/pysimhub-pathsim.png', label: 'PathSim on PySimHub', layout: 'right' },
 						paragraphs: [
 							{ text: 'You can browse by application or look up a package by name. This is the entry for PathSim. If you\'ve written a package yourself or know of one we missed, you can submit it to the directory.', links: [{ phrase: 'PathSim', project: 'pathsim' }] }
 						]
@@ -784,7 +784,7 @@ export const projectSections: { label: string; items: StackPage[] }[] = [
 				sections: [
 					{
 						heading: 'From a graph to a script',
-						image: { label: 'Data analysis in SciData' },
+						image: { label: 'Data analysis in SciData', layout: 'wide' },
 						paragraphs: [
 							'In SciData the steps form a graph. The blocks use pandas for the data, SciPy and statsmodels for the analysis and Plotly for the plots.',
 							'The export gives you a Python script for the whole graph. For the next measurement you can change the input file and run the script directly.'
@@ -801,7 +801,7 @@ export const projectSections: { label: string; items: StackPage[] }[] = [
 				sections: [
 					{
 						heading: 'Following a citation',
-						image: { label: 'Literature search', side: 'left' },
+						image: { label: 'Literature search', layout: 'left' },
 						paragraphs: [
 							'ThesisOS indexes the PDFs in a local collection. A search can describe the problem a method solves even when the paper uses the name of the method throughout.',
 							'Another way in is through the bibliography of a paper you remember. ThesisOS links its references to papers already in your collection.'

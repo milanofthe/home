@@ -4,19 +4,11 @@ import imageDims from '$lib/data/image-dims.json';
 import { accentClass, type AccentKey } from '$lib/accents';
 import type { Cell, CellType } from './gridLayout';
 
-/// Timeline artifacts share one column width and pack two abreast; the height of
-/// each tile comes from the picture's own proportions, so nothing is cropped to fit
-/// a frame it never had. A uniform width is what makes the column read as a grid,
-/// a uniform height would only mean cutting landscape screenshots into portraits.
-// Prose is centred inside the image band, so a paragraph sits between the frames
-// rather than flush against one edge of them. Float images scale up from their
-// declared width and stop where the column beside one would fall below MIN_BESIDE.
-const IMAGE_SCALE = 1.25;
-
 // Where a line sits inside its column.
 type Align = 'left' | 'center' | 'right';
 const MIN_BESIDE = 46;
 
+// Timeline tiles share a column width but keep their individual aspect ratios.
 const TILE_W_MIN = 26;
 const TILE_W_MAX = 46;
 
@@ -26,6 +18,7 @@ const TILE_AR = 1.55;
 
 /// Gap between two tiles sharing a row.
 const TILE_GAP = 2;
+export const MAX_IMAGE_ROWS = 36;
 
 /// Text measure beside the timeline. Narrower than the prose above it: this column
 /// sits next to the picture column, and the pictures want the width more than a
@@ -183,9 +176,9 @@ export class ArticleGrid {
 	}
 
 	// Limit the width as well as the height so a portrait keeps a tight frame.
-	private frameWidth(available: number, aspect: number | undefined, maxRows: number, borders = 2): number {
+	private frameWidth(available: number, aspect: number | undefined, maxRows: number): number {
 		if (!aspect) return available;
-		return Math.min(available, Math.floor(maxRows * aspect / this.cellRatio) + borders);
+		return Math.min(available, Math.floor(maxRows * aspect / this.cellRatio) + 2);
 	}
 
 	// Frame height (inner rows) for an image at its real aspect ratio, given
@@ -195,7 +188,7 @@ export class ArticleGrid {
 		const aspect = imageAspect(src);
 		if (!aspect) return fallback;
 		const rows = Math.round(innerCols * this.cellRatio / aspect);
-		return Math.max(4, Math.min(rows, 36));
+		return Math.max(4, Math.min(rows, MAX_IMAGE_ROWS));
 	}
 
 	// Inner rows for a timeline tile of the given inner width: the picture's own
@@ -622,16 +615,15 @@ export class ArticleGrid {
 
 	// At a common height, each image needs a width proportional to its aspect ratio.
 	// Reserve the frame edges and gap before distributing whole character cells.
-	projectTiles(items: { title: string; href: string; src: string; tagline?: string; accent: AccentKey }[], maxRows = Infinity) {
+	projectTiles(items: { title: string; href: string; src: string; tagline?: string; accent: AccentKey }[]) {
 		const previous = this.accentKey;
 		const columns = this.twoCol ? 2 : 1;
 		for (let i = 0; i < items.length; i += columns) {
 			const band = items.slice(i, i + columns);
-			const available = band.length === columns ? this.contentWidth : Math.floor((this.contentWidth - TILE_GAP) / columns);
+			const width = band.length === columns ? this.contentWidth : Math.floor((this.contentWidth - TILE_GAP) / columns);
 			const borders = 2 * band.length + TILE_GAP * (band.length - 1);
 			const ratios = band.map(item => imageAspect(item.src) ?? TILE_AR);
 			const total = ratios.reduce((sum, ratio) => sum + ratio, 0);
-			const width = this.frameWidth(available, total, maxRows, borders);
 			const inner = width - borders;
 			const height = Math.round(inner * this.cellRatio / total);
 			let col = this.centerCol(width);
@@ -660,31 +652,27 @@ export class ArticleGrid {
 		this.row += consumed + 1;
 	}
 
-	// Float an image to one side; the paragraphs wrap beside it, then flows
-	// full width below. Falls back to stacked on narrow grids.
+	// The text wraps beside the image when the remaining column is wide enough.
+	// On narrow screens the image sits above the paragraphs.
 	imageWithText(
-		side: 'left' | 'right', src: string, label: string, imgW: number, imgH: number,
+		side: 'left' | 'right', src: string, label: string, imgH: number,
 		paragraphs: TextSegment[][], opts?: { href?: string; fit?: 'cover' | 'contain'; background?: string }
 	) {
-		if (!this.twoCol) {
-			this.image(src, label, this.contentWidth, imgH, opts);
+		const half = Math.floor((this.contentWidth - TILE_GAP) / 2);
+		const w = this.frameWidth(half, imageAspect(src), imgH);
+		const narrowWidth = this.contentWidth - w - TILE_GAP;
+		if (!this.twoCol || narrowWidth < MIN_BESIDE) {
+			this.image(src, label, this.textWidth, imgH, opts);
 			for (const p of paragraphs) this.paragraph(p);
 			return;
 		}
-		// Declared widths date from a single 104-cell content width. Now that prose
-		// has its own measure, a float can take more of the band: scale the declared
-		// width, and stop where the column beside it would stop being readable.
-		const available = Math.min(Math.round(imgW * IMAGE_SCALE), this.contentWidth - MIN_BESIDE - 2);
-		const w = this.frameWidth(available, imageAspect(src), imgH);
 		const rows = this.imageRows(src, w - 2, imgH);
 		const imgTotalH = rows + 2;
-		const gap = 2;
-		const narrowWidth = this.contentWidth - w - gap;
 		const imgCol = side === 'right' ? this.startCol + this.contentWidth - w : this.startCol;
 		// The text beside a float uses the band, not the prose rail: a figure and its
 		// column are one block, and pulling the column onto the rail would cost it
 		// the 17 cells the centring takes.
-		const textCol = side === 'right' ? this.startCol : this.startCol + w + gap;
+		const textCol = side === 'right' ? this.startCol : this.startCol + w + TILE_GAP;
 		const r0 = this.row;
 		this.drawFrame(r0, imgCol, w, rows, label, src, opts);
 

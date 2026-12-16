@@ -22,7 +22,7 @@
 		const g = new ArticleGrid(cols, 'neutral', 6, cellRatio);
 		g.title(about.heading);
 		if (g.twoCol) {
-			g.imageWithText('left', '/images/headshot_milan.webp', 'Milan Rother', 23, 12, story);
+			g.imageWithText('left', '/images/headshot_milan.webp', 'Milan Rother', 12, story);
 		} else {
 			g.image('/images/headshot_milan.webp', 'Milan Rother', 28, 12);
 			for (const p of story) g.paragraph(p);
