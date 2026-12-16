@@ -446,28 +446,36 @@ export const projectSections: { label: string; items: StackPage[] }[] = [
 						heading: 'Five models with 32 states',
 						paragraphs: [
 							'For the first two examples I connected the same 31 diodes in a chain and in a binary tree. Both Jacobians have 94 nonzero entries. The other three examples are a ring of masses coupled by nonlinear springs, a Brusselator on a 4 by 4 grid and 32 globally coupled Kuramoto oscillators.',
-							{ text: 'Each Python call evaluates the equations and their Jacobian for one state vector or a batch of 512. For RSDAG, CasADi and OpenVAF I bound the input and output buffers before timing the repeated calls. The benchmark gives the median time per vector over 60 rounds on one logical CPU of a Threadripper 9980X.', links: [{ phrase: 'benchmark', href: 'https://github.com/milanofthe/rsdag#five-models-with-32-states' }] }
+							{ text: 'Each evaluation returns 32 values and all nonzero entries of the Jacobian. The benchmark runs on one logical CPU of a Threadripper 9980X.', links: [{ phrase: 'benchmark', href: 'https://github.com/milanofthe/rsdag#five-models-with-32-states' }] }
 						]
 					},
 					{
-						heading: 'Interpreted tapes',
-						image: { src: '/images/rsdag-interpreters.svg', label: 'RSDAG Tape and CasADi SX', layout: 'wide' },
+						heading: 'Direct calls from Rust and C',
+						image: { src: '/images/rsdag-direct.svg', label: 'Time per operating point for interpreted and compiled models', layout: 'wide' },
 						paragraphs: [
-							'Both interpreters evaluate the equations and the nonzero derivatives together. In the batch case RSDAG can run the same instruction on several state vectors at once.'
+							'In SANE the operating point changes with every Newton step. To measure that kind of workload, I cycled through 32 inputs and evaluated them one at a time. The Rust and C loops reuse the same work buffers throughout.',
+							'Each marker shows the median of seven runs in separate processes. The lines span the range of the seven medians, each measured over 30 rounds.'
 						]
 					},
 					{
-						heading: 'Native code',
-						image: { src: '/images/rsdag-compare.svg', label: 'RSDAG Native, CasADi C, JAX and OpenVAF', layout: 'wide' },
+						heading: 'Interpreted tapes from Python',
+						image: { src: '/images/rsdag-interpreters.svg', label: 'RSDAG Tape and CasADi SX from Python', layout: 'wide' },
 						paragraphs: [
-							'RSDAG generates machine code directly. For CasADi I compiled the generated C with GCC and -O3. OpenVAF compiles the two diode networks from Verilog-A.'
+							'A Python call can take a single vector or a whole batch. In the right column each call evaluates 512 independent vectors. Both columns give the time per vector over 60 rounds. The markers show the median and the lines span the middle 50 percent.'
 						]
 					},
 					{
-						heading: 'The first call',
+						heading: 'Compiled models from Python',
+						image: { src: '/images/rsdag-compare.svg', label: 'RSDAG Native, CasADi C, JAX and OpenVAF from Python', layout: 'wide' },
+						paragraphs: [
+							'RSDAG emits machine code directly. GCC compiles the C code from CasADi with -O3. For JAX I used jit and vmap. The two diode networks also have a Verilog-A implementation that I compiled with OpenVAF.'
+						]
+					},
+					{
+						heading: 'Time to first result',
 						image: { src: '/images/rsdag-setup.svg', label: 'Time from the model equations to the first result', layout: 'wide' },
 						paragraphs: [
-							'Here the clock starts before I build the graph and stops at the first result. Each marker gives the median of eight builds, including differentiation and, for the native versions, code generation.'
+							'Here the clock starts before I build the graph in Python and stops at the first result. Each marker gives the median of eight builds, including differentiation and, for the compiled versions, code generation and loading.'
 						]
 					},
 					{
