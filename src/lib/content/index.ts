@@ -163,10 +163,10 @@ export const projectSections: { label: string; items: StackPage[] }[] = [
 				intro: 'Field solvers need a mesh that preserves the interfaces between different materials. For a finite element simulation the tetrahedra on either side of an interface have to agree on every triangle, right down to its three vertices.',
 				sections: [
 					{
-						heading: 'Seven layers of a Luneburg lens',
+						heading: 'Five layers of a Luneburg lens',
 						image: { src: '/images/rapidmesh-luneburg.png', label: 'Luneburg lens', side: 'right' },
 						paragraphs: [
-							'The radial permittivity profile of this Luneburg lens is approximated by seven concentric shells. Meshing the shells independently would give two unrelated triangulations on each interface.',
+							'The five concentric layers approximate the radial permittivity profile of the Luneburg lens. Meshing the layers independently would give two unrelated triangulations on each interface.',
 							'rsmsh discretizes the edges first and triangulates each face once. The two adjacent regions then share the same triangles when the mesher fills them with tetrahedra.'
 						]
 					},
