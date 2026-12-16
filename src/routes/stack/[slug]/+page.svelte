@@ -2,12 +2,11 @@
 	import Navigation from '$lib/components/Navigation.svelte';
 	import Seo from '$lib/components/Seo.svelte';
 	import ArticlePage from '$lib/components/ArticlePage.svelte';
-	import { ArticleGrid, type ArticleResult } from '$lib/layout/articleLayout';
+	import { ArticleGrid, MAX_IMAGE_ROWS, type ArticleResult } from '$lib/layout/articleLayout';
 	import { getStackPage } from '$lib/content';
 	import { toSegments } from '$lib/content/prose';
 	import InlineProse from '$lib/components/InlineProse.svelte';
 
-	const figureRows = 22;
 	const besideTextRows = 16;
 
 	let { data } = $props();
@@ -31,12 +30,15 @@
 		for (const { heading, image, comparison, paragraphs, code } of sections) {
 			g.sectionHeading(heading);
 			if (comparison) {
-				g.projectTiles(comparison.map(item => ({ ...item, href: item.src, accent: page.accent })), figureRows);
+				g.projectTiles(comparison.map(item => ({ ...item, href: item.src, accent: page.accent })));
 			}
-			if (image?.side) {
-				g.imageWithText(image.side, image.src, image.label, 46, besideTextRows, paragraphs, { href: image.src, fit: 'contain' });
+			if (image?.layout === 'left' || image?.layout === 'right') {
+				g.imageWithText(image.layout, image.src, image.label, besideTextRows, paragraphs, { href: image.src, fit: 'contain' });
 			} else {
-				if (image) g.image(image.src, image.label, g.contentWidth, figureRows, { href: image.src, fit: 'contain' });
+				if (image) {
+					const width = image.layout === 'wide' ? g.contentWidth : g.textWidth;
+					g.image(image.src, image.label, width, MAX_IMAGE_ROWS, { href: image.src, fit: 'contain' });
+				}
 				for (const p of paragraphs) g.paragraph(p);
 			}
 			if (code) g.codeBlock(code.source, code.language);
