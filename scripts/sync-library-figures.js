@@ -10,6 +10,7 @@ const sources = {
 	'rsmsh-stages': 'rapidmesh-dev/docs/figures/stages.svg',
 	rslab: 'rslab/docs/figures/fill.svg',
 	rsdag: 'rsdag/docs/diagrams/diode.svg',
+	'rsdag-compare': 'rsdag/docs/bench/compare.svg',
 	rspool: 'rspool/figures/sections.svg',
 	rsprobe: 'rsprobe/figures/scopes.svg',
 	vectfit: 'vectfit/figures/response.svg',

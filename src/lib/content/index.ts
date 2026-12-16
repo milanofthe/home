@@ -443,6 +443,14 @@ export const projectSections: { label: string; items: StackPage[] }[] = [
 						]
 					},
 					{
+						heading: 'Five models with 32 states',
+						image: { src: '/images/rsdag-compare.svg', label: 'Time per state vector and number of Jacobian entries for five models' },
+						paragraphs: [
+							'For the first two examples I connected the same 31 diodes in a chain and in a binary tree. Both Jacobians have 94 nonzero entries. The other three examples are a ring of masses coupled by nonlinear springs, a Brusselator on a 4 by 4 grid and 32 globally coupled Kuramoto oscillators.',
+							{ text: 'Each Python call evaluates the equations and their Jacobian for one state vector or a batch of 512. The markers give the median time per vector over 24 rounds on one logical CPU of a Threadripper 9980X. The benchmark includes OpenVAF for the two circuits.', links: [{ phrase: 'benchmark', href: 'https://github.com/milanofthe/rsdag#five-models-with-32-states' }] }
+						]
+					},
+					{
 						heading: 'History',
 						paragraphs: [
 							{ text: "Jared Callaham pointed me to Matt Keeter's Fidget, a library for evaluating implicit surfaces. That got me reading up on graph compilers.", links: [{ phrase: 'Fidget', href: 'https://github.com/mkeeter/fidget' }] },
