@@ -10,6 +10,7 @@ const sources = {
 	'rsmsh-stages': 'rapidmesh-dev/docs/figures/stages.svg',
 	rslab: 'rslab/docs/figures/fill.svg',
 	rsdag: 'rsdag/docs/diagrams/diode.svg',
+	'rsdag-direct': 'rsdag/docs/bench/direct.svg',
 	'rsdag-compare': 'rsdag/docs/bench/compare.svg',
 	'rsdag-interpreters': 'rsdag/docs/bench/interpreters.svg',
 	'rsdag-setup': 'rsdag/docs/bench/setup.svg',
