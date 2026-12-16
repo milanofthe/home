@@ -42,15 +42,7 @@
 				]
 			},
 			"When you pay for compute by the second, even installation time counts. I want teams to be able to budget time and memory for a whole batch. I offer company-wide licenses so engineers and their agents can run jobs in parallel without counting seats.",
-			{
-				"text": "How many operations does a simulation really need? Numerical analysts have spent decades on that question. As AI generates more designs to check, I think fast, easy-to-use implementations of classical methods will only become more valuable.",
-				"links": [
-					{
-						"phrase": "How many operations does a simulation really need?",
-						"href": "/writing/"
-					}
-				]
-			}
+			"How many operations does a simulation really need? Numerical analysts have spent decades on that question. As AI generates more designs to check, I think fast, easy-to-use implementations of classical methods will only become more valuable."
 		],
 		"timeline": [
 			{
@@ -844,7 +836,6 @@
 				"period": "2023",
 				"heading": "Braunschweig and Ilmenau",
 				"body": [
-					"Partway through the thesis I found myself working out first and second derivatives of transfer functions by hand. I realized I could get further with the same modeling questions by building on what I already knew about classical numerical methods and systems theory. To get as far in machine learning, I'd have had to spend quite some time catching up on the history and foundations of the field.",
 					"After my master's I stayed at the Institut fuer CMOS Design at TU Braunschweig as a research associate. I worked on electrochemical sensors, bioimpedance spectroscopy and RFIC passives for cryogenic applications. In parallel I started my PhD in electrical engineering at TU Ilmenau."
 				]
 			},
@@ -1417,6 +1408,28 @@
 						"href": "https://doi.org/10.1109/ARFTG56062.2023.10148885"
 					}
 				]
+			},
+			{
+				"text": "Linear time-invariant systems (120 pages). [ de ] [ en ]",
+				"links": [
+					{
+						"phrase": "[ de ]",
+						"href": "https://github.com/milanofthe/Lineare-Zeitinvariante-Systeme-Skript"
+					},
+					{
+						"phrase": "[ en ]",
+						"href": "https://github.com/milanofthe/lti-manuscript-en"
+					}
+				]
+			},
+			{
+				"text": "I built an open-source Simulink alternative that runs in your browser. dev.to. [ article ]",
+				"links": [
+					{
+						"phrase": "[ article ]",
+						"href": "https://dev.to/milan_rother/i-built-an-open-source-simulink-alternative-that-runs-in-your-browser-4gpg"
+					}
+				]
 			}
 		],
 		"talks": [
@@ -1464,29 +1477,5 @@
 				]
 			}
 		]
-	},
-	"writing": [
-		{
-			"text": "Linear time-invariant systems (120 pages). [ de ] [ en ]",
-			"links": [
-				{
-					"phrase": "[ de ]",
-					"href": "https://github.com/milanofthe/Lineare-Zeitinvariante-Systeme-Skript"
-				},
-				{
-					"phrase": "[ en ]",
-					"href": "https://github.com/milanofthe/lti-manuscript-en"
-				}
-			]
-		},
-		{
-			"text": "I built an open-source Simulink alternative that runs in your browser. dev.to. [ article ]",
-			"links": [
-				{
-					"phrase": "[ article ]",
-					"href": "https://dev.to/milan_rother/i-built-an-open-source-simulink-alternative-that-runs-in-your-browser-4gpg"
-				}
-			]
-		}
-	]
+	}
 }

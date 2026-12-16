@@ -7,7 +7,7 @@ interface Link {
 	href: string;
 }
 
-interface ArticleSection {
+interface ProjectSection {
 	heading: string;
 	comparison?: { title: string; src: string }[];
 	image?: { label: string; src?: string; side?: 'left' | 'right' };
@@ -15,23 +15,16 @@ interface ArticleSection {
 	code?: { language: string; source: string };
 }
 
-interface Article {
-	title: string;
-	intro: string;
-	sections: ArticleSection[];
-	links: Link[];
-}
-
-export interface ArticlePageContent extends Article {
-	path: string;
-}
-
-export interface StackPage extends Article {
+export interface StackPage {
 	slug: string;
+	title: string;
 	accent: AccentKey;
 	tagline: string;
 	license?: string;
 	src: string;
+	intro: string;
+	sections: ProjectSection[];
+	links: Link[];
 }
 
 function github(repo: string): Link {
