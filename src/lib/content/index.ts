@@ -445,7 +445,9 @@ export const projectSections: { label: string; items: StackPage[] }[] = [
 					{
 						heading: 'History',
 						paragraphs: [
-							{ text: 'While working on FastSim I got interested in just how much you can learn about a system of differential equations from its computational graph. Besides the Jacobian you get its sparsity pattern and can tell which terms are nonlinear. In September 2026 I took the graph code from FastSim and SANE and put it in a library of its own.', links: [{ phrase: 'FastSim', project: 'fastsim' }, { phrase: 'SANE', project: 'sane' }] }
+							{ text: "Jared Callaham pointed me to Matt Keeter's Fidget, a library for evaluating implicit surfaces. That got me reading up on graph compilers.", links: [{ phrase: 'Fidget', href: 'https://github.com/mkeeter/fidget' }] },
+							{ text: "In FastSim and SANE I had essentially the same problem. How do you evaluate an expression graph over and over with different inputs and keep the code simple and fast? I didn't want to use CasADi, so I wrote my own graph compiler.", links: [{ phrase: 'FastSim', project: 'fastsim' }, { phrase: 'SANE', project: 'sane' }] },
+							'In September 2026 I took the graph code from both simulators and put it in a library of its own.'
 						]
 					}
 				],
