@@ -836,7 +836,6 @@
 				"period": "2023",
 				"heading": "Braunschweig and Ilmenau",
 				"body": [
-					"Partway through the thesis I found myself working out first and second derivatives of transfer functions by hand. I realized I could get further with the same modeling questions by building on what I already knew about classical numerical methods and systems theory. To get as far in machine learning, I'd have had to spend quite some time catching up on the history and foundations of the field.",
 					"After my master's I stayed at the Institut fuer CMOS Design at TU Braunschweig as a research associate. I worked on electrochemical sensors, bioimpedance spectroscopy and RFIC passives for cryogenic applications. In parallel I started my PhD in electrical engineering at TU Ilmenau."
 				]
 			},
