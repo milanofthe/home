@@ -179,6 +179,15 @@ export const projectSections: { label: string; items: StackPage[] }[] = [
 						]
 					},
 					{
+						heading: 'Meshing eight STEP files',
+						image: { src: '/images/rsmsh-step.svg', label: 'Time, tetrahedron count and first percentile of the minimum dihedral angle for rsmsh and Gmsh HXT' },
+						paragraphs: [
+							'I ran the development version of rsmsh and Gmsh 4.15.2 with HXT on one thread of a Ryzen 9 9900X. The times are the medians of three runs from STEP import to the arrays of points, tetrahedra and material labels.',
+							'The motor gave about 22,000 tetrahedra with either mesher. On the ESP32 module the same size limit gave 70,837 with rsmsh and 461,791 with Gmsh. The last column gives the first percentile of the smallest dihedral angle per tetrahedron.',
+							{ text: 'Gmsh reported a periodic surface error on USB-C and exceeded the 60 second limit on FTC 07. I also recorded a timing breakdown for rsmsh.', links: [{ phrase: 'timing breakdown', href: '/images/rsmsh-stages.svg' }] }
+						]
+					},
+					{
 						heading: 'History',
 						paragraphs: [
 							{ text: 'My first mesher was a 2D quadtree for a quasi-electrostatic finite volume solver in 2023. In June 2026 I started writing a replacement for Gmsh in RapidFEM. I originally called it RapidMesh. The first versions meshed the whole model at once and tried to recover the interfaces afterwards. In September I reversed the order and started with the interfaces.', links: [{ phrase: 'RapidFEM', project: 'rapidfem' }] }

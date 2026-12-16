@@ -6,6 +6,8 @@ const repos = new URL('../../', import.meta.url);
 const images = new URL('../static/images/', import.meta.url);
 const sources = {
 	rsmsh: 'rapidmesh-dev/docs/figures/interface.svg',
+	'rsmsh-step': 'rapidmesh-dev/docs/figures/step.svg',
+	'rsmsh-stages': 'rapidmesh-dev/docs/figures/stages.svg',
 	rslab: 'rslab/docs/figures/fill.svg',
 	rsdag: 'rsdag/docs/diagrams/diode.svg',
 	rspool: 'rspool/figures/sections.svg',
