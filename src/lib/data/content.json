@@ -42,15 +42,7 @@
 				]
 			},
 			"When you pay for compute by the second, even installation time counts. I want teams to be able to budget time and memory for a whole batch. I offer company-wide licenses so engineers and their agents can run jobs in parallel without counting seats.",
-			{
-				"text": "How many operations does a simulation really need? Numerical analysts have spent decades on that question. As AI generates more designs to check, I think fast, easy-to-use implementations of classical methods will only become more valuable.",
-				"links": [
-					{
-						"phrase": "How many operations does a simulation really need?",
-						"href": "/writing/"
-					}
-				]
-			}
+			"How many operations does a simulation really need? Numerical analysts have spent decades on that question. As AI generates more designs to check, I think fast, easy-to-use implementations of classical methods will only become more valuable."
 		],
 		"timeline": [
 			{
@@ -1417,6 +1409,28 @@
 						"href": "https://doi.org/10.1109/ARFTG56062.2023.10148885"
 					}
 				]
+			},
+			{
+				"text": "Linear time-invariant systems (120 pages). [ de ] [ en ]",
+				"links": [
+					{
+						"phrase": "[ de ]",
+						"href": "https://github.com/milanofthe/Lineare-Zeitinvariante-Systeme-Skript"
+					},
+					{
+						"phrase": "[ en ]",
+						"href": "https://github.com/milanofthe/lti-manuscript-en"
+					}
+				]
+			},
+			{
+				"text": "I built an open-source Simulink alternative that runs in your browser. dev.to. [ article ]",
+				"links": [
+					{
+						"phrase": "[ article ]",
+						"href": "https://dev.to/milan_rother/i-built-an-open-source-simulink-alternative-that-runs-in-your-browser-4gpg"
+					}
+				]
 			}
 		],
 		"talks": [
@@ -1464,29 +1478,5 @@
 				]
 			}
 		]
-	},
-	"writing": [
-		{
-			"text": "Linear time-invariant systems (120 pages). [ de ] [ en ]",
-			"links": [
-				{
-					"phrase": "[ de ]",
-					"href": "https://github.com/milanofthe/Lineare-Zeitinvariante-Systeme-Skript"
-				},
-				{
-					"phrase": "[ en ]",
-					"href": "https://github.com/milanofthe/lti-manuscript-en"
-				}
-			]
-		},
-		{
-			"text": "I built an open-source Simulink alternative that runs in your browser. dev.to. [ article ]",
-			"links": [
-				{
-					"phrase": "[ article ]",
-					"href": "https://dev.to/milan_rother/i-built-an-open-source-simulink-alternative-that-runs-in-your-browser-4gpg"
-				}
-			]
-		}
-	]
+	}
 }
