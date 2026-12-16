@@ -2,47 +2,52 @@
 	"hero": {
 		"heading": "MILAN ROTHER",
 		"tagline": "I build numerical solvers for electromagnetic fields, electronic circuits and dynamical systems.",
-		"intro": "I'm an independent electrical engineer based in Germany. I develop RapidMoM, a commercial solver for RF design. I also wrote PathSim, the open-source framework researchers at MIT and UKAEA use to model the tritium fuel cycle in fusion reactors.",
-		"contact": "I develop custom solvers and help engineering teams integrate simulation into their products. I also offer company-wide licenses for my commercial solvers. If you have a problem in mind, tell me what you need to compute and how often."
+		"contact": "I build custom solvers and license my software to engineering teams. What do you need to simulate, and how often?"
 	},
 	"about": {
 		"heading": "ABOUT ME",
 		"paragraphs": [
-			"I'm Milan, an electrical engineer based in Germany. One of my first projects at TU Braunschweig was a symbolic circuit analysis tool called MiCir. I wrote my own matrix class and even implemented complex arithmetic in Python. I was curious how it all worked.",
+			"I'm Milan, an electrical engineer based in Germany. For my master's thesis at TU Braunschweig I used neural networks to model on-chip inductors and transformers. Somewhere along the way I ended up differentiating transfer functions by hand.",
+			"I decided to stick with classical numerical methods and systems theory. I already had a head start there and could take the same modeling questions further. In machine learning I would have had to catch up on much of the field's history and foundations first.",
 			{
-				"text": "During my studies I worked on RF measurements. For my master's thesis I used neural networks to model on-chip inductors and transformers. The little layout generator I wrote for that work became RapidPassives.",
-				"links": [
-					{
-						"phrase": "RapidPassives",
-						"project": "rapidpassives"
-					}
-				]
-			},
-			"Partway through the thesis I found myself working out first and second derivatives of transfer functions by hand. I realized I could get further with the same modeling questions by building on what I already knew about classical numerical methods and systems theory. To get as far in machine learning, I'd have had to spend quite some time catching up on the history and foundations of the field.",
-			"After my master's I stayed at the Institute for CMOS Design as a research associate. I worked on electrochemical sensors and bioimpedance measurements. Around the same time I started my PhD at TU Ilmenau and got interested in analog computers.",
-			{
-				"text": "I wanted to see how far I could get with a few integrators, summers and amplifiers in Python. One of the first things I simulated was a damped oscillator. A few years later, I used that same framework, PathSim, to model the tritium fuel cycle of a fusion power plant with researchers at MIT and the UK Atomic Energy Authority.",
+				"text": "Later, as a research associate at the Institute for CMOS Design, I wrote a little analog computer emulator in Python. It grew into PathSim. I've worked independently since November 2025. With SANE I can now get those same derivatives straight from a SPICE netlist.",
 				"links": [
 					{
 						"phrase": "PathSim",
 						"project": "pathsim"
 					},
 					{
-						"phrase": "tritium fuel cycle",
-						"href": "/work/"
+						"phrase": "SANE",
+						"project": "sane"
+					}
+				]
+			}
+		],
+		"approach": [
+			{
+				"text": "I build circuit and system solvers in Rust with Python APIs. They share numerical libraries that I can optimize independently. I write my own tools for profiling and continuous integration too.",
+				"links": [
+					{
+						"phrase": "numerical libraries",
+						"project": "rslab"
+					},
+					{
+						"phrase": "profiling",
+						"project": "rsprobe"
+					},
+					{
+						"phrase": "continuous integration",
+						"project": "falllow"
 					}
 				]
 			},
+			"When you pay for compute by the second, even installation time counts. I want teams to be able to budget time and memory for a whole batch. I offer company-wide licenses so engineers and their agents can run jobs in parallel without counting seats.",
 			{
-				"text": "I've worked independently since November 2025. These days I'm back to circuit simulation. With SANE I can get the derivatives I worked out by hand during my master's straight from a netlist. Much of the code that makes that possible lives in numerical libraries I can use across solvers.",
+				"text": "How many operations does a simulation really need? Numerical analysts have spent decades on that question. As AI generates more designs to check, I think fast, easy-to-use implementations of classical methods will only become more valuable.",
 				"links": [
 					{
-						"phrase": "SANE",
-						"project": "sane"
-					},
-					{
-						"phrase": "numerical libraries",
-						"href": "/approach/"
+						"phrase": "How many operations does a simulation really need?",
+						"href": "/writing/"
 					}
 				]
 			}
@@ -840,7 +845,7 @@
 				"heading": "Braunschweig and Ilmenau",
 				"body": [
 					"Partway through the thesis I found myself working out first and second derivatives of transfer functions by hand. I realized I could get further with the same modeling questions by building on what I already knew about classical numerical methods and systems theory. To get as far in machine learning, I'd have had to spend quite some time catching up on the history and foundations of the field.",
-			"After my master's I stayed at the Institut fuer CMOS Design at TU Braunschweig as a research associate. I worked on electrochemical sensors, bioimpedance spectroscopy and RFIC passives for cryogenic applications. In parallel I started my PhD in electrical engineering at TU Ilmenau."
+					"After my master's I stayed at the Institut fuer CMOS Design at TU Braunschweig as a research associate. I worked on electrochemical sensors, bioimpedance spectroscopy and RFIC passives for cryogenic applications. In parallel I started my PhD in electrical engineering at TU Ilmenau."
 				]
 			},
 			{

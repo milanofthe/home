@@ -41,5 +41,5 @@ export const writing = {
 		},
 		{ heading: 'More writing', paragraphs: otherWriting }
 	],
-	links: [{ text: 'How I build solvers', href: '/approach/' }, { text: 'About me', href: '/about/' }]
+	links: [{ text: 'About me', href: '/about/' }]
 } satisfies ArticlePageContent;
