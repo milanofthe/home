@@ -34,6 +34,17 @@ function github(repo: string): Link {
 
 const rapidmomEvaluation = 'mailto:rapidmom@milanrother.com?subject=RapidMoM%20evaluation';
 
+const sweeps = {
+	transformer: { layout: 'Transformer', ports: 4, unknowns: '5,108', ghz: 40, solves: 20, points: 161, tables: '3.35 s', time: '4.95 s' },
+	patch: { layout: '2x2 patch array', ports: 1, unknowns: '4,136', ghz: 12, solves: 100, points: 481, tables: '0.67 s', time: '4.49 s' },
+	filter: { layout: 'Bandpass filter', ports: 2, unknowns: '3,063', ghz: 7, solves: 42, points: 351, tables: '0.62 s', time: '2.16 s' }
+};
+
+function sweepCaption(key: keyof typeof sweeps) {
+	const { points, ghz, time } = sweeps[key];
+	return `The ${points}-point benchmark sweep from DC to ${ghz} GHz took ${time} with precomputed stack tables.`;
+}
+
 export const projectSections: { label: string; items: StackPage[] }[] = [
 	{
 		label: 'fields and circuits',
@@ -48,19 +59,19 @@ export const projectSections: { label: string; items: StackPage[] }[] = [
 					{
 						heading: 'Benchmarks',
 						paragraphs: [
-							'Both tables report EM time and stack table generation separately on 64 threads of an AMD Ryzen Threadripper 9980X. Times exclude rendering and file export.'
+							'The runs in both tables used 64 threads on an AMD Ryzen Threadripper 9980X. EM times exclude stack table generation, rendering and file export.'
 						]
 					},
 					{
 						heading: 'Adaptive frequency sweeps',
 						table: {
 							headers: ['Layout', 'Ports', 'Unknowns', 'Band', 'Solves', 'Points', 'Tables', 'EM time'],
-							rows: [
-								['Transformer', '4', '5,108', 'DC-40 GHz', '20', '161', '3.35 s', '4.95 s'],
-								['2x2 patch array', '1', '4,136', 'DC-12 GHz', '100', '481', '0.67 s', '4.49 s']
-							]
+							rows: Object.values(sweeps).map(run => [
+								run.layout, String(run.ports), run.unknowns, `DC-${run.ghz} GHz`,
+								String(run.solves), String(run.points), run.tables, run.time
+							])
 						},
-						paragraphs: ['Both sweeps used a tolerance of 1e-3. A rational fit supplies the points between full EM solves.']
+						paragraphs: ['The sweeps used a tolerance of 1e-3. A rational fit supplies the points between full EM solves.']
 					},
 					{
 						heading: 'Single-frequency solves',
@@ -71,10 +82,11 @@ export const projectSections: { label: string; items: StackPage[] }[] = [
 								['LNA160', '33', '53,987', '160 GHz', '1.46 s', '23.23 s'],
 								['TIA40', '22', '56,109', '20 GHz', '2.03 s', '25.66 s'],
 								['UFSD TIA', '70', '193,071', '5 GHz', '6.42 s', '86.02 s'],
+								['PA180b', '56', '224,887', '180 GHz', '0.84 s', '228.13 s'],
 								['16x16 patch array', '1', '276,181', '10 GHz', '2.94 s', '22.04 s']
 							]
 						},
-						paragraphs: ['The TIA and LNA runs extract the full S-matrix of the passive layouts from IHP SG13G2 tape-outs. The array uses a 1 mm mesh cell.']
+						paragraphs: ['The amplifier runs extract the full S-matrix of the passive layouts from IHP SG13G2 tape-outs. The array uses a 1 mm mesh cell.']
 					},
 					{
 						heading: 'Time, memory and thread scaling',
@@ -97,7 +109,7 @@ export const projectSections: { label: string; items: StackPage[] }[] = [
 							{ title: 'Surface current at 2 GHz', src: '/images/rapidmom/transformer-current.png' },
 							{ title: 'Inductance and coupling', src: '/images/rapidmom/transformer-response.svg' }
 						],
-						paragraphs: ['At 2 GHz the IHP SG13G2 transformer has a primary inductance of 1.38 nH and a coupling coefficient of 0.68.']
+						paragraphs: [sweepCaption('transformer')]
 					},
 					{
 						heading: '16-port transimpedance amplifier',
@@ -107,7 +119,7 @@ export const projectSections: { label: string; items: StackPage[] }[] = [
 							{ title: 'Pad reflections', src: '/images/rapidmom/tia-reflection.png' },
 							{ title: 'Pad-to-device paths', src: '/images/rapidmom/tia-paths.png' }
 						],
-						paragraphs: ['The passive network of this IHP SG13G2 layout was swept from DC to 170 GHz in 37 full EM solves.']
+						paragraphs: ['The sweep shown here used 37 full EM solves on 12 threads and peaked at 7 GB of RAM.']
 					},
 					{
 						heading: '180 GHz power amplifier',
@@ -115,9 +127,7 @@ export const projectSections: { label: string; items: StackPage[] }[] = [
 							{ title: 'Full layout mesh', src: '/images/rapidmom/pa-layout.png' },
 							{ title: 'Surface charge at 180 GHz', src: '/images/rapidmom/pa-charge.png' }
 						],
-						paragraphs: [
-							'Port W2 drives the 56-port IHP SG13G2 layout. The solve with 230,945 unknowns took 27 minutes including setup on 16 threads of an AMD EPYC 9B14. Peak memory was 63 GB.'
-						]
+						paragraphs: ['The 56-port benchmark took 3 min 48 s at 180 GHz and peaked at 56.9 GB of RAM.']
 					},
 					{
 						heading: '2x2 patch array',
@@ -126,7 +136,7 @@ export const projectSections: { label: string; items: StackPage[] }[] = [
 							{ title: 'Realized gain at 9.875 GHz', src: '/images/rapidmom/patch-gain.png' }
 						],
 						image: { src: '/images/rapidmom/patch-reflection.svg', label: 'Input reflection' },
-						paragraphs: ['At 9.875 GHz the return loss is 29.2 dB and the peak realized gain is 12.2 dBi. The 10 dB bandwidth is 151 MHz.']
+						paragraphs: [sweepCaption('patch')]
 					},
 					{
 						heading: 'Coupled-line bandpass filter',
@@ -134,7 +144,7 @@ export const projectSections: { label: string; items: StackPage[] }[] = [
 							{ title: 'Surface current at 5.7 GHz', src: '/images/rapidmom/bandpass-current.png' },
 							{ title: 'Reflection and transmission', src: '/images/rapidmom/bandpass-response.svg' }
 						],
-						paragraphs: ['The filter has a center frequency of 5.70 GHz, a 3 dB bandwidth of 392 MHz and a minimum insertion loss of 0.81 dB.']
+						paragraphs: [sweepCaption('filter')]
 					},
 					{
 						heading: 'Evaluation kit',
