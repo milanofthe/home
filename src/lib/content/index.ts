@@ -31,33 +31,44 @@ function github(repo: string): Link {
 	return { text: 'GitHub', href: repo.includes('/') ? 'https://github.com/' + repo : GITHUB_URL + '/' + repo };
 }
 
+const rapidmomEvaluation = 'mailto:rapidmom@milanrother.com?subject=RapidMoM%20evaluation';
+
 export const projectSections: { label: string; items: StackPage[] }[] = [
 	{
 		label: 'fields and circuits',
 		items: [
 			{
 				slug: 'rapidmom', title: 'RapidMoM', accent: 'rapidpassives',
-				tagline: 'RapidMoM is a commercial electromagnetic solver that extracts S-parameters from chip and board layouts.',
+				tagline: 'RapidMoM is a full-wave EM solver for RFICs, MMICs and printed circuit boards.',
 				license: 'Proprietary',
 				src: '/images/rapidmom-block-current.png',
-				intro: 'RapidMoM is a full-wave Method of Moments solver for planar RF circuits. The inputs are a layout, the layer stack and the ports. A frequency sweep gives you a Touchstone file for circuit simulation and the current and charge distributions on the conductors.',
+				intro: 'Give RapidMoM a GDS layout, a layer stack and a set of ports. You can sweep the frequency from Python or the command line, inspect currents and charges on the metal and use the resulting Touchstone file in your circuit simulator.',
 				sections: [
+					{
+						heading: 'A four-port transformer sweep in 4.95 seconds',
+						comparison: [
+							{ title: 'Transformer at 2 GHz', src: '/images/rapidmom/transformer-device.png' },
+							{ title: 'D-band balun at 155 GHz', src: '/images/rapidmom/balun-device.png' }
+						],
+						paragraphs: [
+							'I swept the transformer from DC to 40 GHz on 64 threads of an AMD Ryzen Threadripper 9980X. The 4.95 seconds cover the adaptive sweep with precomputed stack tables. RapidMoM solved the full EM problem at 20 frequencies and used a rational fit for the remaining 141 points.',
+							'Both layouts use IHP SG13G2. The plots show inductance and coupling for the transformer and insertion loss and input reflection for the D-band balun.'
+						]
+					},
+					{
+						heading: 'EM simulation in a design loop',
+						paragraphs: [
+							{ text: 'RapidRF Studio On-Premise uses RapidMoM to evaluate layouts during optimization. You can also license RapidMoM on its own and run it inside your own design loop.', links: [{ phrase: 'RapidRF Studio On-Premise', href: 'https://rapidrf.ai/news/details/14/' }] },
+							'Each TOML project specifies the layout, stack, ports, mesh and sweep. Run this Python snippet from the data directory of the evaluation kit to generate a Touchstone file for each of the eleven examples.'
+						],
+						code: { language: 'python', source: 'from glob import glob\nimport rapidmom as rm\n\nfor path in glob("*/*.toml"):\n    prob, spec = rm.load(path)\n    spec.run(prob)' }
+					},
 					{
 						heading: 'A 180 GHz power amplifier',
 						image: { src: '/images/rapidmom-block.png', label: 'Mesh, charge and current', layout: 'wide' },
 						paragraphs: [
 							'At 180 GHz the supply lines and ground are part of the RF circuit. This four-way power amplifier comes from an open IHP SG13G2 tape-out. The mesh covers every metal layer and has 230,945 unknowns. The 56 ports connect to the transistor terminals and pads.',
 							'The plots show the charge and current densities with port W2 driven at 180 GHz. Both scales span seven decades. The solve took 27 minutes including setup on 16 threads of an AMD EPYC 9B14. Peak memory use was 63 GB.'
-						]
-					},
-					{
-						heading: 'On-chip passives',
-						comparison: [
-							{ title: 'Transformer at 2 GHz', src: '/images/rapidmom/transformer-device.png' },
-							{ title: 'D-band balun at 155 GHz', src: '/images/rapidmom/balun-device.png' }
-						],
-						paragraphs: [
-							'Both layouts use the IHP SG13G2 process. The transformer has four ports, one at each end of each winding. Its plots show the inductance and coupling coefficient. For the three-port balun the plots show insertion loss and input reflection.'
 						]
 					},
 					{
@@ -71,20 +82,21 @@ export const projectSections: { label: string; items: StackPage[] }[] = [
 						]
 					},
 					{
-						heading: 'Evaluation kit',
+						heading: 'Evaluation kit and licensing',
 						paragraphs: [
-							'The evaluation kit contains eleven examples, from on-chip passives in IHP SG13G2 and SkyWater SKY130 to filters and antennas on printed circuit boards. Each includes the layout, project file, Touchstone results and solver log so you can repeat the simulation in another EM tool.'
+							'The kit covers on-chip passives in IHP SG13G2 and SkyWater SKY130, PCB filters and antennas. Each example includes the GDS layout, project file, Touchstone results and solver log so you can compare S-parameters with your own EM tool.',
+							{ text: 'Email me at rapidmom@milanrother.com for the evaluation kit or to discuss commercial and source licenses.', links: [{ phrase: 'rapidmom@milanrother.com', href: rapidmomEvaluation }] }
 						]
 					},
 					{
 						heading: 'History',
 						paragraphs: [
-							{ text: 'My first prototypes date back to March 2026. A few months later there was demand for a MoM solver for planar RF layouts, so I picked up the project again in June. That was also when I started working on RapidMesh and RSLAB.', links: [{ phrase: 'RapidMesh', project: 'rapidmesh' }, { phrase: 'RSLAB', project: 'rslab' }] },
+							{ text: 'I started experimenting with the Method of Moments for planar RF layouts in March 2026. In June I started work on RapidMesh and RSLAB alongside the solver.', links: [{ phrase: 'RapidMesh', project: 'rapidmesh' }, { phrase: 'RSLAB', project: 'rslab' }] },
 							'In July 2026 we started a joint evaluation with RapidRF. We compared the results for their IHP SG13G2 test structures with simulations in Momentum and with finite element solutions.'
 						]
 					}
 				],
-				links: [{ text: 'Request an evaluation', href: 'mailto:rapidmom@milanrother.com?subject=RapidMoM%20evaluation' }]
+				links: [{ text: 'Request the evaluation kit', href: rapidmomEvaluation }]
 			},
 			{
 				slug: 'sane', title: 'SANE', accent: 'sane',
