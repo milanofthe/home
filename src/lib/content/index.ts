@@ -35,7 +35,7 @@ function github(repo: string): Link {
 	return { text: 'GitHub', href: repo.includes('/') ? 'https://github.com/' + repo : GITHUB_URL + '/' + repo };
 }
 
-const rapidmomEvaluation = 'mailto:rapidmom@milanrother.com?subject=RapidMoM%20evaluation';
+const rapidmomContact = 'mailto:rapidmom@milanrother.com?subject=RapidMoM%20licensing';
 
 const sweeps = {
 	transformer: { layout: 'Transformer', ports: 4, unknowns: '5,108', ghz: 40, solves: 20, points: 161, tables: '3.35 s', time: '4.95 s' },
@@ -150,17 +150,9 @@ export const projectSections: { label: string; items: StackPage[] }[] = [
 							{ title: 'Reflection and transmission', src: '/images/rapidmom/bandpass-response.svg' }
 						],
 						paragraphs: [sweepCaption('filter')]
-					},
-					{
-						heading: 'Evaluation kit',
-						paragraphs: [
-							'The kit includes GDS layouts, TOML projects, Touchstone files and logs for eleven devices. Run all eleven from the data directory with Python.',
-							{ text: 'Contact rapidmom@milanrother.com for the kit or a commercial license.', links: [{ phrase: 'rapidmom@milanrother.com', href: rapidmomEvaluation }] }
-						],
-						code: { language: 'python', source: 'from glob import glob\nimport rapidmom as rm\n\nfor path in glob("*/*.toml"):\n    prob, spec = rm.load(path)\n    spec.run(prob)' }
 					}
 				],
-				links: [{ text: 'Request the evaluation kit', href: rapidmomEvaluation }]
+				links: [{ text: 'Contact Milan about licensing', href: rapidmomContact }]
 			},
 			{
 				slug: 'sane', title: 'SANE', accent: 'sane',
