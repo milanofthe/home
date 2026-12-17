@@ -11,8 +11,8 @@
 
 	const selected = [
 		{ slug: 'rapidmom', tiles: [
-			{ title: '180 GHz amplifier mesh', src: '/images/rapidmom-block-mesh.png' },
-			{ title: 'Amplifier current density', src: '/images/rapidmom-block-current.png' }
+			{ title: '180 GHz amplifier mesh', src: '/images/rapidmom/pa180-mesh.png' },
+			{ title: 'Amplifier current density', src: '/images/rapidmom/pa180-current.png' }
 		] },
 		{ slug: 'sane', tiles: [
 			{ title: 'Twin-T filter', src: '/images/sane-twin-t.png', href: 'https://sane.milanrother.com/?theme=dark' },

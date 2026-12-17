@@ -1,17 +1,7 @@
 #!/usr/bin/env node
 
-/**
- * Renders static/og-image.png, the card every page links as og:image.
- *
- * Generated rather than drawn, for the same reason the screenshots are: the card
- * carries the site's tagline, and a tagline that lives in two places is a tagline
- * that will disagree with itself. Heading and tagline come from content.json, the
- * background is the same filler text the code-rain grid uses, and the type is the
- * site's own JetBrains Mono, inlined so the script needs no server.
- *
- * Run with: npm run og
- */
-
+// Vite fingerprints these PNGs when the site is built. Both cards use the
+// homepage grid, the site's typeface and the copy in content.json.
 import puppeteer from 'puppeteer-core';
 import { readFileSync } from 'fs';
 import { dirname, join } from 'path';
@@ -43,45 +33,23 @@ const fillerSrc = readFileSync(join(root, 'src/lib/data/filler-source.ts'), 'utf
 const FILLER_SOURCE = JSON.parse(fillerSrc.slice(fillerSrc.indexOf('"'), fillerSrc.lastIndexOf('"') + 1));
 
 const fontB64 = readFileSync(join(root, 'static/fonts/jetbrains-mono-latin.woff2')).toString('base64');
-const portraitB64 = readFileSync(join(root, 'static/images/headshot_milan.webp')).toString('base64');
-
 // The picture sits in the same ASCII frame the page draws around every image, so the
 // frame is part of the character grid and the photo is positioned into its interior
 // by grid coordinates -- exactly how the code-rain page places its own tiles.
 const CHAR_W = WIDTH / COLS;
-const FRAME = { col: 4, cols: 28, row: 3, innerRows: 12, label: 'milan.png' };
-const FRAME_PX = {
-	x: (FRAME.col + 1) * CHAR_W,
-	y: (FRAME.row + 1) * LINE_PX,
-	w: (FRAME.cols - 2) * CHAR_W,
-	h: FRAME.innerRows * LINE_PX
-};
-const MSG_X = (FRAME.col + FRAME.cols + 3) * CHAR_W;
 
-// One sentence, not the whole tagline: a card is read at thumbnail size and gets to
-// say one thing. The rest of the positioning is on the page it links to.
-const LEAD = content.hero.tagline.split(/(?<=\.)\s+/)[0];
-
-function wrap(text, width) {
-	const out = [];
-	let line = '';
-	for (const word of text.split(' ')) {
-		if (line && (line + ' ' + word).length > width) {
-			out.push(line);
-			line = word;
-		} else {
-			line = line ? line + ' ' + word : word;
-		}
-	}
-	if (line) out.push(line);
-	return out;
-}
+const cards = [
+	{ name: 'home', title: content.hero.heading, tagline: content.hero.tagline,
+		image: 'headshot_milan.webp', cols: 28, label: 'milan.webp', fit: 'cover' },
+	{ name: 'rapidmom', ...content.rapidmom,
+		image: 'rapidmom/pa180-mesh.png', cols: 40, label: 'pa180b', fit: 'contain' }
+];
 
 // The filler grid, the card's background texture. The message sits over it in a
 // separate layer at readable sizes: a card is looked at as a thumbnail, where the
 // grid's own 20px type would be unreadable, so the type scale is the one thing here
 // that does not follow the page.
-function buildRows() {
+function buildRows(FRAME) {
 	const rows = [];
 	for (let r = 0; r < ROWS; r++) {
 		const cells = [];
@@ -118,7 +86,11 @@ function buildRows() {
 	return rows;
 }
 
-const html = `<!doctype html><html><head><meta charset="utf-8"><style>
+function cardHtml({ title, tagline, image, cols, label, fit }) {
+	const FRAME = { col: 4, cols, row: 3, innerRows: 12, label };
+	const src = readFileSync(join(root, 'static/images', image)).toString('base64');
+	const type = image.split('.').pop();
+	return `<!doctype html><html><head><meta charset="utf-8"><style>
 @font-face {
 	font-family: 'JetBrains Mono';
 	font-style: normal;
@@ -141,18 +113,18 @@ body {
 .lead { font-size: 35px; line-height: 1.4; color: ${CREAM}; white-space: normal; margin-top: 30px; }
 .site { font-size: 33px; color: ${ACCENT}; letter-spacing: 0.06em; margin-top: 30px; }
 .site .p { color: ${TEAL}; }
-	.portrait {
+	.artwork {
 		position: absolute;
-		left: ${FRAME_PX.x}px; top: ${FRAME_PX.y}px;
-		width: ${FRAME_PX.w}px; height: ${FRAME_PX.h}px;
-		object-fit: cover; object-position: 50% 30%;
+		left: ${(FRAME.col + 1) * CHAR_W}px; top: ${(FRAME.row + 1) * LINE_PX}px;
+		width: ${(cols - 2) * CHAR_W}px; height: ${FRAME.innerRows * LINE_PX}px;
+		object-fit: ${fit}; object-position: 50% 30%;
 	}
 	.msg {
-		position: absolute; left: ${MSG_X}px; right: 60px;
+		position: absolute; left: ${(FRAME.col + cols + 3) * CHAR_W}px; right: 60px;
 		top: 0; bottom: 0;
 		display: flex; flex-direction: column; justify-content: center;
 	}
-</style></head><body>${buildRows()
+</style></head><body>${buildRows(FRAME)
 	.map((cells) => {
 		// Collapse runs of the same class so the DOM stays small.
 		let out = '';
@@ -169,21 +141,22 @@ body {
 		flush();
 		return `<div class="r">${out}</div>`;
 	})
-	.join('')}<img class="portrait" src="data:image/webp;base64,${portraitB64}" alt="" />
+	.join('')}<img class="artwork" src="data:image/${type};base64,${src}" alt="" />
 <div class="msg">
-	<div class="name">${content.hero.heading}</div>
-	<div class="lead">${LEAD}</div>
+	<div class="name">${title}</div>
+	<div class="lead">${tagline}</div>
 	<div class="site"><span class="p">&gt;</span> milanrother.com</div>
 </div></body></html>`;
+}
 
 const browser = await puppeteer.launch({ channel: 'chrome', headless: 'new' });
 const page = await browser.newPage();
 await page.setViewport({ width: WIDTH, height: HEIGHT, deviceScaleFactor: 1 });
-await page.setContent(html, { waitUntil: 'load' });
-await page.evaluateHandle('document.fonts.ready');
-const out = join(root, 'static/og-image.png');
-await page.screenshot({ path: out });
+for (const card of cards) {
+	await page.setContent(cardHtml(card), { waitUntil: 'load' });
+	await page.evaluate(() => document.fonts.ready);
+	const out = join(root, 'src/lib/social', card.name + '.png');
+	await page.screenshot({ path: out });
+	console.log('Wrote', out);
+}
 await browser.close();
-
-const bytes = readFileSync(out).length;
-console.log(`wrote ${out} (${WIDTH}x${HEIGHT}, ${(bytes / 1024).toFixed(1)} kB)`);

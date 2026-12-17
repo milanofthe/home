@@ -19,10 +19,6 @@
 		2045,
 		1424
 	],
-	"/images/headshot_milan.png": [
-		1024,
-		1180
-	],
 	"/images/headshot_milan.webp": [
 		803,
 		879
@@ -115,13 +111,21 @@
 		540,
 		318
 	],
-	"/images/rapidmom/pa-charge.png": [
-		1620,
-		1170
+	"/images/rapidmom/pa180-charge.png": [
+		3414,
+		2344
 	],
-	"/images/rapidmom/pa-layout.png": [
-		1580,
-		1100
+	"/images/rapidmom/pa180-current.png": [
+		3414,
+		2344
+	],
+	"/images/rapidmom/pa180-matrix.png": [
+		2046,
+		1647
+	],
+	"/images/rapidmom/pa180-mesh.png": [
+		3968,
+		2714
 	],
 	"/images/rapidmom/patch-current.png": [
 		1440,
@@ -158,14 +162,6 @@
 	"/images/rapidmom/transformer-response.svg": [
 		540,
 		390
-	],
-	"/images/rapidmom-block-current.png": [
-		1600,
-		1110
-	],
-	"/images/rapidmom-block-mesh.png": [
-		1600,
-		1110
 	],
 	"/images/rapidmom-block.png": [
 		2000,
