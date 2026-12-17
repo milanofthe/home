@@ -57,7 +57,7 @@ export const projectSections: { label: string; items: StackPage[] }[] = [
 				socialImage: rapidmomCard,
 				license: 'Commercial license without seat limits',
 				src: '/images/rapidmom/pa180-current.png',
-				intro: 'Run EM simulations from Python or the command line, on premises or in the cloud. Your optimizer or AI agent can submit layouts in parallel. You set the thread and memory budget for each process.',
+				intro: 'Run RapidMoM on your workstation, on your cluster or in your own cloud account. Use Python or the command line to simulate layouts in parallel from an optimizer or AI agent. Set the thread and memory budget for each process.',
 				sections: [
 					{
 						heading: 'Benchmarks',
