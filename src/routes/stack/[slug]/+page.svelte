@@ -27,8 +27,9 @@
 		g.cta(page.links.map(({ text, href }) => ({ text: '[ ' + text + ' -> ]', href })));
 		g.spacer();
 		g.paragraph(page.intro);
-		for (const { heading, image, comparison, paragraphs, code } of sections) {
+		for (const { heading, image, comparison, paragraphs, code, table } of sections) {
 			g.sectionHeading(heading);
+			if (table) g.table(table.headers, table.rows);
 			if (comparison) {
 				g.projectTiles(comparison.map(item => ({ ...item, href: item.src, accent: page.accent })));
 			}
@@ -66,6 +67,19 @@
 		<p>{page.intro}</p>
 		{#each sections as section}
 			<h2>{section.heading}</h2>
+			{#if section.table}
+				<table aria-label={section.heading}>
+					<thead><tr>{#each section.table.headers as header}<th scope="col">{header}</th>{/each}</tr></thead>
+					<tbody>
+						{#each section.table.rows as row}
+							<tr>
+								<th scope="row">{row[0]}</th>
+								{#each row.slice(1) as value}<td>{value}</td>{/each}
+							</tr>
+						{/each}
+					</tbody>
+				</table>
+			{/if}
 			{#each section.comparison ?? [] as item}
 				<a href={item.src}><img src={item.src} alt={item.title} /></a>
 			{/each}

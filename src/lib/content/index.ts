@@ -9,6 +9,7 @@ interface Link {
 
 interface ProjectSection {
 	heading: string;
+	table?: { headers: string[]; rows: string[][] };
 	comparison?: { title: string; src: string }[];
 	image?: { label: string; src?: string; layout?: 'left' | 'right' | 'wide' };
 	paragraphs: ProseParagraph[];
@@ -40,35 +41,69 @@ export const projectSections: { label: string; items: StackPage[] }[] = [
 			{
 				slug: 'rapidmom', title: 'RapidMoM', accent: 'rapidpassives',
 				tagline: 'RapidMoM is a full-wave EM solver for RFICs, MMICs and printed circuit boards.',
-				license: 'Proprietary',
+				license: 'Commercial license without seat limits',
 				src: '/images/rapidmom-block-current.png',
-				intro: 'Give RapidMoM a GDS layout, a layer stack and a set of ports. You can sweep the frequency from Python or the command line, inspect currents and charges on the metal and use the resulting Touchstone file in your circuit simulator.',
+				intro: 'Run EM simulations from Python or the command line, on premises or in the cloud. Your optimizer or AI agent can submit layouts in parallel. You set the thread and memory budget for each process.',
 				sections: [
 					{
-						heading: 'A four-port transformer sweep in 4.95 seconds',
+						heading: 'Benchmarks',
+						paragraphs: [
+							'Both tables report EM time and stack table generation separately on 64 threads of an AMD Ryzen Threadripper 9980X. Times exclude rendering and file export.'
+						]
+					},
+					{
+						heading: 'Adaptive frequency sweeps',
+						table: {
+							headers: ['Layout', 'Ports', 'Unknowns', 'Band', 'Solves', 'Points', 'Tables', 'EM time'],
+							rows: [
+								['Transformer', '4', '5,108', 'DC-40 GHz', '20', '161', '3.35 s', '4.95 s'],
+								['2x2 patch array', '1', '4,136', 'DC-12 GHz', '100', '481', '0.67 s', '4.49 s']
+							]
+						},
+						paragraphs: ['Both sweeps used a tolerance of 1e-3. A rational fit supplies the points between full EM solves.']
+					},
+					{
+						heading: 'Single-frequency solves',
+						table: {
+							headers: ['Layout', 'Ports', 'Unknowns', 'Frequency', 'Tables', 'EM time'],
+							rows: [
+								['TIA130a', '16', '15,987', '65 GHz', '0.84 s', '5.36 s'],
+								['LNA160', '33', '53,987', '160 GHz', '1.46 s', '23.23 s'],
+								['TIA40', '22', '56,109', '20 GHz', '2.03 s', '25.66 s'],
+								['UFSD TIA', '70', '193,071', '5 GHz', '6.42 s', '86.02 s'],
+								['16x16 patch array', '1', '276,181', '10 GHz', '2.94 s', '22.04 s']
+							]
+						},
+						paragraphs: ['The TIA and LNA runs extract the full S-matrix of the passive layouts from IHP SG13G2 tape-outs. The array uses a 1 mm mesh cell.']
+					},
+					{
+						heading: 'Time, memory and thread scaling',
+						image: { src: '/images/rapidmom-scaling.svg', label: '18 layouts on a Threadripper 9980X', layout: 'wide' },
+						paragraphs: [
+							'Panels (a) and (b) cover 938 to 357,028 unknowns on 64 threads. The first solve includes setup. The second uses a different frequency. Both exclude stack tables.',
+							'Panel (c) varies the thread count. Runs with 1 to 8 threads shared the CPU with other jobs. Runs with 16 to 128 threads ran alone.'
+						]
+					},
+					{
+						heading: 'From GDS to Touchstone',
+						paragraphs: [
+							'The same TOML project works in Python and on the command line. Your scheduler can read a memory estimate for one solve as JSON. Each run writes S-parameters to a Touchstone file for circuit simulation.'
+						],
+						code: { language: 'sh', source: 'rapidmom estimate layout.toml\nrapidmom run layout.toml \\\n  --threads 8 --memory-gb 16' }
+					},
+					{
+						heading: 'IHP SG13G2 passives',
 						comparison: [
 							{ title: 'Transformer at 2 GHz', src: '/images/rapidmom/transformer-device.png' },
 							{ title: 'D-band balun at 155 GHz', src: '/images/rapidmom/balun-device.png' }
 						],
-						paragraphs: [
-							'I swept the transformer from DC to 40 GHz on 64 threads of an AMD Ryzen Threadripper 9980X. The 4.95 seconds cover the adaptive sweep with precomputed stack tables. RapidMoM solved the full EM problem at 20 frequencies and used a rational fit for the remaining 141 points.',
-							'Both layouts use IHP SG13G2. The plots show inductance and coupling for the transformer and insertion loss and input reflection for the D-band balun.'
-						]
-					},
-					{
-						heading: 'EM simulation in a design loop',
-						paragraphs: [
-							{ text: 'RapidRF Studio On-Premise uses RapidMoM to evaluate layouts during optimization. You can also license RapidMoM on its own and run it inside your own design loop.', links: [{ phrase: 'RapidRF Studio On-Premise', href: 'https://rapidrf.ai/news/details/14/' }] },
-							'Each TOML project specifies the layout, stack, ports, mesh and sweep. Run this Python snippet from the data directory of the evaluation kit to generate a Touchstone file for each of the eleven examples.'
-						],
-						code: { language: 'python', source: 'from glob import glob\nimport rapidmom as rm\n\nfor path in glob("*/*.toml"):\n    prob, spec = rm.load(path)\n    spec.run(prob)' }
+						paragraphs: []
 					},
 					{
 						heading: 'A 180 GHz power amplifier',
 						image: { src: '/images/rapidmom-block.png', label: 'Mesh, charge and current', layout: 'wide' },
 						paragraphs: [
-							'At 180 GHz the supply lines and ground are part of the RF circuit. This four-way power amplifier comes from an open IHP SG13G2 tape-out. The mesh covers every metal layer and has 230,945 unknowns. The 56 ports connect to the transistor terminals and pads.',
-							'The plots show the charge and current densities with port W2 driven at 180 GHz. Both scales span seven decades. The solve took 27 minutes including setup on 16 threads of an AMD EPYC 9B14. Peak memory use was 63 GB.'
+							'The 56-port IHP SG13G2 layout has 230,945 unknowns. The solve took 27 minutes including setup on 16 threads of an AMD EPYC 9B14. Peak memory was 63 GB. The plots show current and charge with port W2 driven.'
 						]
 					},
 					{
@@ -77,23 +112,15 @@ export const projectSections: { label: string; items: StackPage[] }[] = [
 							{ title: 'Bandpass at 5.7 GHz', src: '/images/rapidmom/bandpass-device.png' },
 							{ title: 'Waveguide at 15 GHz', src: '/images/rapidmom/siw-device.png' }
 						],
-						paragraphs: [
-							'The bandpass filter consists of coupled microstrip lines. Two rows of vias form the side walls of the substrate-integrated waveguide. Both plots show reflection and transmission. The vertical lines mark the frequencies of the current and charge distributions.'
-						]
+						paragraphs: []
 					},
 					{
-						heading: 'Evaluation kit and licensing',
+						heading: 'Evaluation kit',
 						paragraphs: [
-							'The kit covers on-chip passives in IHP SG13G2 and SkyWater SKY130, PCB filters and antennas. Each example includes the GDS layout, project file, Touchstone results and solver log so you can compare S-parameters with your own EM tool.',
-							{ text: 'Email me at rapidmom@milanrother.com for the evaluation kit or to discuss commercial and source licenses.', links: [{ phrase: 'rapidmom@milanrother.com', href: rapidmomEvaluation }] }
-						]
-					},
-					{
-						heading: 'History',
-						paragraphs: [
-							{ text: 'I started experimenting with the Method of Moments for planar RF layouts in March 2026. In June I started work on RapidMesh and RSLAB alongside the solver.', links: [{ phrase: 'RapidMesh', project: 'rapidmesh' }, { phrase: 'RSLAB', project: 'rslab' }] },
-							'In July 2026 we started a joint evaluation with RapidRF. We compared the results for their IHP SG13G2 test structures with simulations in Momentum and with finite element solutions.'
-						]
+							'The kit includes GDS layouts, TOML projects, Touchstone files and logs for eleven devices. Run all eleven from the data directory with Python.',
+							{ text: 'Contact rapidmom@milanrother.com for the kit or a commercial license.', links: [{ phrase: 'rapidmom@milanrother.com', href: rapidmomEvaluation }] }
+						],
+						code: { language: 'python', source: 'from glob import glob\nimport rapidmom as rm\n\nfor path in glob("*/*.toml"):\n    prob, spec = rm.load(path)\n    spec.run(prob)' }
 					}
 				],
 				links: [{ text: 'Request the evaluation kit', href: rapidmomEvaluation }]

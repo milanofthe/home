@@ -275,6 +275,38 @@ export class ArticleGrid {
 		this.row += 1;
 	}
 
+	// Keep the row label and the result together when the columns do not fit.
+	table(headers: string[], rows: string[][]) {
+		const widths = headers.map((h, i) => Math.max(h.length, ...rows.map(row => row[i].length)));
+		const width = widths.reduce((a, b) => a + b) + 2 * (widths.length - 1);
+		const last = headers.length - 1;
+		if (width > this.contentWidth) {
+			for (const row of rows) {
+				const result = headers[last] + ' ' + row[last];
+				const line = row[0].padEnd(this.textWidth - result.length) + result;
+				this.placeLine(this.row++, this.textCol, line, this.accent.heading);
+				for (let i = 1; i < last; i += 2) {
+					const pair = headers.slice(i, Math.min(i + 2, last)).map((h, j) => h + ' ' + row[i + j]);
+					this.placeLine(this.row++, this.textCol, pair.join('   '), 'content');
+				}
+				this.spacer();
+			}
+			return;
+		}
+		widths[0] += Math.max(0, this.textWidth - width);
+		for (const row of [headers, ...rows]) {
+			let col = Math.min(this.textCol, this.centerCol(width));
+			for (const [i, value] of row.entries()) {
+				const text = i === 0 ? value.padEnd(widths[i]) : value.padStart(widths[i]);
+				const type = row === headers ? 'link' : i === last ? this.accent.heading : 'content';
+				this.placeLine(this.row, col, i === last ? text : text + '  ', type);
+				col += widths[i] + 2;
+			}
+			this.row++;
+		}
+		this.spacer();
+	}
+
 	// Meta line under the title (date / tags / reading time), muted link style.
 	metaLine(text: string) {
 		for (const line of ArticleGrid.wordWrap(text, this.textWidth)) {
