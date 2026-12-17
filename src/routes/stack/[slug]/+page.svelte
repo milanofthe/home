@@ -51,6 +51,7 @@
 <Seo
 	title="{page.title} - Milan Rother"
 	description={page.tagline}
+	image={page.socialImage}
 	path="/stack/{page.slug}/"
 />
 

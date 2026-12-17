@@ -4,6 +4,10 @@
 		"tagline": "I build numerical solvers for electromagnetic fields, electronic circuits and dynamical systems.",
 		"contact": "I build custom solvers and license my software to engineering teams. What do you need to simulate, and how often?"
 	},
+	"rapidmom": {
+		"title": "RapidMoM",
+		"tagline": "RapidMoM is a full-wave EM solver for RFICs, MMICs and printed circuit boards."
+	},
 	"about": {
 		"heading": "ABOUT ME",
 		"paragraphs": [
@@ -240,7 +244,7 @@
 						"project": "sane"
 					},
 					{
-						"src": "/images/rapidmom-block-current.png",
+						"src": "/images/rapidmom/pa180-current.png",
 						"label": "Amplifier current density",
 						"project": "rapidmom",
 						"fit": "contain",

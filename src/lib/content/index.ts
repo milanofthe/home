@@ -1,3 +1,5 @@
+import content from '$lib/data/content.json';
+import rapidmomCard from '$lib/social/rapidmom.png';
 import type { ProseParagraph } from './prose';
 import type { AccentKey } from '$lib/accents';
 import { CONTACT_EMAIL, GITHUB_URL } from '$lib/config';
@@ -22,6 +24,7 @@ export interface StackPage {
 	accent: AccentKey;
 	tagline: string;
 	license?: string;
+	socialImage?: string;
 	src: string;
 	intro: string;
 	sections: ProjectSection[];
@@ -50,10 +53,10 @@ export const projectSections: { label: string; items: StackPage[] }[] = [
 		label: 'fields and circuits',
 		items: [
 			{
-				slug: 'rapidmom', title: 'RapidMoM', accent: 'rapidpassives',
-				tagline: 'RapidMoM is a full-wave EM solver for RFICs, MMICs and printed circuit boards.',
+				slug: 'rapidmom', ...content.rapidmom, accent: 'rapidpassives',
+				socialImage: rapidmomCard,
 				license: 'Commercial license without seat limits',
-				src: '/images/rapidmom-block-current.png',
+				src: '/images/rapidmom/pa180-current.png',
 				intro: 'Run EM simulations from Python or the command line, on premises or in the cloud. Your optimizer or AI agent can submit layouts in parallel. You set the thread and memory budget for each process.',
 				sections: [
 					{
@@ -124,10 +127,12 @@ export const projectSections: { label: string; items: StackPage[] }[] = [
 					{
 						heading: '180 GHz power amplifier',
 						comparison: [
-							{ title: 'Full layout mesh', src: '/images/rapidmom/pa-layout.png' },
-							{ title: 'Surface charge at 180 GHz', src: '/images/rapidmom/pa-charge.png' }
+							{ title: 'Full layout mesh', src: '/images/rapidmom/pa180-mesh.png' },
+							{ title: 'Surface current at 180 GHz', src: '/images/rapidmom/pa180-current.png' },
+							{ title: 'Surface charge at 180 GHz', src: '/images/rapidmom/pa180-charge.png' },
+							{ title: '56-port S-matrix at 180 GHz', src: '/images/rapidmom/pa180-matrix.png' }
 						],
-						paragraphs: ['The 56-port benchmark took 3 min 48 s at 180 GHz and peaked at 56.9 GB of RAM.']
+						paragraphs: ['Ports 1 to 48 connect to 24 transistor sites. Ports 49 to 56 connect to the pads. The fields show excitation at W2. Two runs of the full 56-port extraction took 3 min 48 s and 4 min 07 s. Peak RAM was 56.9 GB and 57.1 GB, respectively.']
 					},
 					{
 						heading: '2x2 patch array',
