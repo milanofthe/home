@@ -92,27 +92,49 @@ export const projectSections: { label: string; items: StackPage[] }[] = [
 						code: { language: 'sh', source: 'rapidmom estimate layout.toml\nrapidmom run layout.toml \\\n  --threads 8 --memory-gb 16' }
 					},
 					{
-						heading: 'IHP SG13G2 passives',
+						heading: 'Four-port transformer',
 						comparison: [
-							{ title: 'Transformer at 2 GHz', src: '/images/rapidmom/transformer-device.png' },
-							{ title: 'D-band balun at 155 GHz', src: '/images/rapidmom/balun-device.png' }
+							{ title: 'Surface current at 2 GHz', src: '/images/rapidmom/transformer-current.png' },
+							{ title: 'Inductance and coupling', src: '/images/rapidmom/transformer-response.svg' }
 						],
-						paragraphs: []
+						paragraphs: ['At 2 GHz the IHP SG13G2 transformer has a primary inductance of 1.38 nH and a coupling coefficient of 0.68.']
 					},
 					{
-						heading: 'A 180 GHz power amplifier',
-						image: { src: '/images/rapidmom-block.png', label: 'Mesh, charge and current', layout: 'wide' },
+						heading: '16-port transimpedance amplifier',
+						comparison: [
+							{ title: 'TIA130a mesh', src: '/images/rapidmom/tia-mesh.png' },
+							{ title: 'Surface current at 65 GHz', src: '/images/rapidmom/tia-current.png' },
+							{ title: 'Pad reflections', src: '/images/rapidmom/tia-reflection.png' },
+							{ title: 'Pad-to-device paths', src: '/images/rapidmom/tia-paths.png' }
+						],
+						paragraphs: ['The passive network of this IHP SG13G2 layout was swept from DC to 170 GHz in 37 full EM solves.']
+					},
+					{
+						heading: '180 GHz power amplifier',
+						comparison: [
+							{ title: 'Full layout mesh', src: '/images/rapidmom/pa-layout.png' },
+							{ title: 'Surface charge at 180 GHz', src: '/images/rapidmom/pa-charge.png' }
+						],
 						paragraphs: [
-							'The 56-port IHP SG13G2 layout has 230,945 unknowns. The solve took 27 minutes including setup on 16 threads of an AMD EPYC 9B14. Peak memory was 63 GB. The plots show current and charge with port W2 driven.'
+							'Port W2 drives the 56-port IHP SG13G2 layout. The solve with 230,945 unknowns took 27 minutes including setup on 16 threads of an AMD EPYC 9B14. Peak memory was 63 GB.'
 						]
 					},
 					{
-						heading: 'Printed circuit boards',
+						heading: '2x2 patch array',
 						comparison: [
-							{ title: 'Bandpass at 5.7 GHz', src: '/images/rapidmom/bandpass-device.png' },
-							{ title: 'Waveguide at 15 GHz', src: '/images/rapidmom/siw-device.png' }
+							{ title: 'Surface current at 9.875 GHz', src: '/images/rapidmom/patch-current.png' },
+							{ title: 'Realized gain at 9.875 GHz', src: '/images/rapidmom/patch-gain.png' }
 						],
-						paragraphs: []
+						image: { src: '/images/rapidmom/patch-reflection.svg', label: 'Input reflection' },
+						paragraphs: ['At 9.875 GHz the return loss is 29.2 dB and the peak realized gain is 12.2 dBi. The 10 dB bandwidth is 151 MHz.']
+					},
+					{
+						heading: 'Coupled-line bandpass filter',
+						comparison: [
+							{ title: 'Surface current at 5.7 GHz', src: '/images/rapidmom/bandpass-current.png' },
+							{ title: 'Reflection and transmission', src: '/images/rapidmom/bandpass-response.svg' }
+						],
+						paragraphs: ['The filter has a center frequency of 5.70 GHz, a 3 dB bandwidth of 392 MHz and a minimum insertion loss of 0.81 dB.']
 					},
 					{
 						heading: 'Evaluation kit',

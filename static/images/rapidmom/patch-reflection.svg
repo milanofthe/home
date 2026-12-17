@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="540" height="202" viewBox="0 0 540 202">
+<title>Input reflection of the 2x2 array</title>
+<style>
+  :root { --ink:#1a1a1f; --grid:#d8d6dc; --a:#b45309; --b:#0f766e }
+  @media (prefers-color-scheme: dark) {
+    :root { --ink:#f0efe9; --grid:#383838; --a:#f59e0b; --b:#14b8a6 }
+  }
+  text { font: 16px Arial, sans-serif; fill:var(--ink) }
+  .grid { fill:none; stroke:var(--grid) }
+  .axis { fill:none; stroke:var(--ink); stroke-width:1 }
+  .a,.b { fill:none; stroke-width:2.5; stroke-linejoin:round; stroke-linecap:round }
+  .a { stroke:var(--a) }
+  .b { stroke:var(--b) }
+</style>
+<path class="grid" d="M61 40V148"/>
+<text x="61" y="170" text-anchor="middle">9</text>
+<path class="grid" d="M174.25 40V148"/>
+<text x="174.25" y="170" text-anchor="middle">9.5</text>
+<path class="grid" d="M287.5 40V148"/>
+<text x="287.5" y="170" text-anchor="middle">10</text>
+<path class="grid" d="M400.75 40V148"/>
+<text x="400.75" y="170" text-anchor="middle">10.5</text>
+<path class="grid" d="M514 40V148"/>
+<text x="514" y="170" text-anchor="middle">11</text>
+<path class="grid" d="M61 148H514"/><text x="51" y="153" text-anchor="end">-30</text>
+<path class="grid" d="M61 112H514"/><text x="51" y="117" text-anchor="end">-20</text>
+<path class="grid" d="M61 76H514"/><text x="51" y="81" text-anchor="end">-10</text>
+<path class="grid" d="M61 40H514"/><text x="51" y="45" text-anchor="end">0</text>
+<path class="axis" d="M61 40V148H514"/>
+<text x="287.5" y="194" text-anchor="middle">Frequency [GHz]</text>
+<polyline class="b" points="61,44.655 66.663,44.586 72.325,44.523 77.987,44.468 83.65,44.421 89.313,44.383 94.975,44.357 100.638,44.343 106.3,44.342 111.962,44.357 117.625,44.388 123.288,44.438 128.95,44.509 134.612,44.605 140.275,44.728 145.938,44.882 151.6,45.073 157.263,45.307 162.925,45.593 168.587,45.939 174.25,46.361 179.913,46.876 185.575,47.505 191.237,48.279 196.9,49.238 202.563,50.432 208.225,51.932 213.888,53.825 219.55,56.225 225.212,59.28 230.875,63.189 236.538,68.295 242.2,75.261 247.862,85.556 253.525,103.147 259.188,145.095 264.85,113.044 270.513,89.615 276.175,77.001 281.837,68.889 287.5,63.279 293.163,59.244 298.825,56.275 304.487,54.053 310.15,52.371 315.813,51.089 321.475,50.112 327.138,49.371 332.8,48.822 338.462,48.433 344.125,48.185 349.788,48.082 355.45,48.128 361.112,48.36 366.775,48.856 372.438,49.775 378.1,51.457 383.763,54.624 389.425,60.504 395.087,67.636 400.75,64.599 406.413,56.821 412.075,52.155 417.737,49.738 423.4,48.426 429.063,47.659 434.725,47.172 440.388,46.84 446.05,46.593 451.712,46.393 457.375,46.22 463.038,46.055 468.7,45.894 474.362,45.731 480.025,45.563 485.688,45.388 491.35,45.211 497.013,45.028 502.675,44.844 508.337,44.66 514,44.475"/>
+<g transform="translate(61 19)"><path class="b" d="M0 0h24"/><text x="33" y="5">S11 [dB]</text></g>
+</svg>
