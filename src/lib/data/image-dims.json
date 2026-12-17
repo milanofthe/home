@@ -107,21 +107,57 @@
 		1021,
 		761
 	],
-	"/images/rapidmom/balun-device.png": [
-		1080,
-		1080
+	"/images/rapidmom/bandpass-current.png": [
+		1560,
+		819
 	],
-	"/images/rapidmom/bandpass-device.png": [
-		1080,
-		1080
+	"/images/rapidmom/bandpass-response.svg": [
+		540,
+		318
 	],
-	"/images/rapidmom/siw-device.png": [
-		1080,
-		1080
+	"/images/rapidmom/pa-charge.png": [
+		1620,
+		1170
 	],
-	"/images/rapidmom/transformer-device.png": [
-		1080,
-		1080
+	"/images/rapidmom/pa-layout.png": [
+		1580,
+		1100
+	],
+	"/images/rapidmom/patch-current.png": [
+		1440,
+		1040
+	],
+	"/images/rapidmom/patch-gain.png": [
+		1270,
+		920
+	],
+	"/images/rapidmom/patch-reflection.svg": [
+		540,
+		202
+	],
+	"/images/rapidmom/tia-current.png": [
+		1440,
+		1040
+	],
+	"/images/rapidmom/tia-mesh.png": [
+		1350,
+		1062
+	],
+	"/images/rapidmom/tia-paths.png": [
+		1476,
+		552
+	],
+	"/images/rapidmom/tia-reflection.png": [
+		1476,
+		552
+	],
+	"/images/rapidmom/transformer-current.png": [
+		1440,
+		1040
+	],
+	"/images/rapidmom/transformer-response.svg": [
+		540,
+		390
 	],
 	"/images/rapidmom-block-current.png": [
 		1600,
@@ -142,6 +178,10 @@
 	"/images/rapidmom-scaling.png": [
 		1258,
 		887
+	],
+	"/images/rapidmom-scaling.svg": [
+		505,
+		198
 	],
 	"/images/rapidmom-spiral.png": [
 		1219,
