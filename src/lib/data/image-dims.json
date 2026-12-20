@@ -127,6 +127,14 @@
 		3968,
 		2714
 	],
+	"/images/rapidmom/pair60.webp": [
+		1003,
+		737
+	],
+	"/images/rapidmom/pareto.svg": [
+		800,
+		540
+	],
 	"/images/rapidmom/patch-current.png": [
 		1440,
 		1040
@@ -138,6 +146,38 @@
 	"/images/rapidmom/patch-reflection.svg": [
 		540,
 		202
+	],
+	"/images/rapidmom/quad60.webp": [
+		1003,
+		737
+	],
+	"/images/rapidmom/scan0.webp": [
+		1003,
+		737
+	],
+	"/images/rapidmom/scan90.webp": [
+		1003,
+		737
+	],
+	"/images/rapidmom/sky130-210.png": [
+		756,
+		525
+	],
+	"/images/rapidmom/stacked-input.png": [
+		1284,
+		763
+	],
+	"/images/rapidmom/stacked-layout.png": [
+		2228,
+		1318
+	],
+	"/images/rapidmom/stacked-mesh.png": [
+		2230,
+		1320
+	],
+	"/images/rapidmom/stacked-output.png": [
+		1284,
+		763
 	],
 	"/images/rapidmom/tia-current.png": [
 		1440,
