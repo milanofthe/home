@@ -37,6 +37,11 @@ function github(repo: string): Link {
 
 const rapidmomContact = 'mailto:rapidmom@milanrother.com?subject=RapidMoM%20licensing';
 
+export const rapidmomHighlights = [
+	{ title: '93-port PA / 185 GHz', src: '/images/rapidmom/stacked-layout.png' },
+	{ title: '8x8 array / 10 GHz', src: '/images/rapidmom/scan0.webp' }
+];
+
 export const projectSections: { label: string; items: StackPage[] }[] = [
 	{
 		label: 'fields and circuits',
@@ -44,49 +49,23 @@ export const projectSections: { label: string; items: StackPage[] }[] = [
 			{
 				slug: 'rapidmom', ...content.rapidmom, accent: 'rapidpassives',
 				socialImage: rapidmomCard,
-				license: 'Commercial site license / No seat limit',
-				src: '/images/rapidmom/stacked-layout.png',
-				intro: 'Extract a multiport network from GDS or sweep a family of layouts from Python. RapidMoM runs on your workstation, on a cluster or in your own cloud account.',
+				license: 'Commercial site license',
+				src: rapidmomHighlights[0].src,
+				intro: 'Extract S-parameters from multilayer GDS layouts, inspect currents and compute antenna patterns. Use Python or the CLI to run RapidMoM on your workstation, cluster or cloud infrastructure.',
 				sections: [
 					{
-						heading: '93-port stacked PA at 185 GHz',
-						comparison: [
-							{ title: 'Stacked PA / 24 HBTs', src: '/images/rapidmom/stacked-layout.png' },
-							{ title: 'Mesh / 509,263 unknowns', src: '/images/rapidmom/stacked-mesh.png' },
-							{ title: 'Current / RF input driven', src: '/images/rapidmom/stacked-input.png' },
-							{ title: 'Current / RF output driven', src: '/images/rapidmom/stacked-output.png' }
-						],
+						heading: 'From chip interconnects to phased arrays',
+						comparison: rapidmomHighlights,
+						paragraphs: []
+					},
+					{
+						heading: '1,000 transformer sweeps in 6 min 25 s',
 						paragraphs: [
-							'RapidMoM extracted the full S-matrix of this IHP SG13G2 layout in 203.8 s on a Threadripper 9980X with 64 threads and precomputed stack tables. The mesh used a 4.25 um cell limit. Peak process memory was 104.1 GB.',
-							'The layout has 61 transistor ports, 24 resistor ports and eight pads. Each current map uses 1 W at the driven port, 92 matched terminations and its own color scale. The circuit simulator supplies the active devices.'
+							'One Threadripper 9980X ran 1,000 four-port SKY130 layouts from 0.5 to 25 GHz, including mesh and table setup. With 16 parallel sweeps of eight threads each, RapidMoM used 16,582 EM solves for 246,000 frequency points at a tolerance of 1e-4.'
 						]
 					},
 					{
-						heading: '1,000 four-port sweeps in 6 min 25 s',
-						comparison: [
-							{ title: 'SKY130 / 210 um diameter', src: '/images/rapidmom/sky130-210.png' },
-							{ title: 'Pareto fronts / Primary Q', src: '/images/rapidmom/pareto.svg' }
-						],
-						paragraphs: [
-							'Each of the 1,000 layouts has its own adaptive sweep from 0.5 to 25 GHz. The Threadripper 9980X ran 16 sweeps in parallel with eight threads each. The time includes 13 s for shared stack tables.',
-							'At an absolute S-parameter tolerance of 1e-4, the sweeps used 16,582 direct EM solves for 246,000 frequency points.',
-							'With a 25 um cell limit and 1 um edge bands, 30 layouts meet the 1.5 nH +/- 1% target at 2 GHz. At each frequency, the front shows the tradeoff between diameter and primary Q with the secondary open. The highest Q moves from the 210 um design at 2 GHz to the 180 um design at 10 GHz.'
-						]
-					},
-					{
-						heading: 'Beam steering from one EM solve',
-						comparison: [
-							{ title: 'Broadside / 23.02 dBi', src: '/images/rapidmom/scan90.webp' },
-							{ title: '12 deg / 22.22 dBi', src: '/images/rapidmom/scan0.webp' },
-							{ title: 'Two beams / 19.73 dBi', src: '/images/rapidmom/pair60.webp' },
-							{ title: 'Four beams / 16.26 dBi', src: '/images/rapidmom/quad60.webp' }
-						],
-						paragraphs: [
-							'The 8x8 array on RO4003C has 16 ports and 43,242 unknowns. Each feed drives four circularly polarized patches. The patterns show realized gain at 10 GHz for different port phases and 1 W total incident power.'
-						]
-					},
-					{
-						heading: 'Single-frequency benchmarks',
+						heading: 'Full S-matrix at one frequency',
 						table: {
 							headers: ['Layout', 'Ports', 'Unknowns', 'GHz', 'Threads', 'Peak RSS', 'EM time'],
 							rows: [
@@ -96,7 +75,7 @@ export const projectSections: { label: string; items: StackPage[] }[] = [
 							]
 						},
 						paragraphs: [
-							'Each run extracted all ports of a passive IHP SG13G2 layout on an AMD Ryzen Threadripper 9980X. Timings exclude stack table generation. The distributed amplifier and stacked PA use simplified fill.'
+							'These passive IHP SG13G2 extractions used a Threadripper 9980X with precomputed stack tables. The distributed amplifier and stacked PA use simplified fill.'
 						]
 					},
 					{
@@ -109,20 +88,13 @@ export const projectSections: { label: string; items: StackPage[] }[] = [
 								['Transformer', '4', '4,996', 'DC-40 GHz', '20', '161', '3.40 s', '4.72 s']
 							]
 						},
-						paragraphs: ['RapidMoM 4655fbbe7 ran each sweep on 64 threads of the Threadripper 9980X with an S-parameter tolerance of 1e-3. The transformer model includes sidewall currents. A rational fit supplies the frequencies between EM solves.']
+						paragraphs: ['Each sweep used 64 threads on the same CPU and an S-parameter tolerance of 1e-3. The transformer model includes sidewall currents.']
 					},
 					{
-						heading: 'From GDS to Touchstone',
+						heading: 'Integration and licensing',
 						paragraphs: [
-							'The TOML project specifies the stack, metal models, layout, ports and sweep. Use lumped or calibrated ports and export the S-matrix for circuit simulation.',
-							'The CLI reports a memory estimate as JSON. A scheduler, optimizer or AI agent can set a RAM and thread budget for each process.'
-						],
-						code: { language: 'sh', source: 'rapidmom estimate layout.toml\nrapidmom run layout.toml \\\n  --threads 8 --memory-gb 16' }
-					},
-					{
-						heading: 'Python and Jupyter',
-						paragraphs: ['Run the same project in a notebook and inspect the mesh and fields in the embedded viewer.'],
-						code: { language: 'python', source: 'import rapidmom as rm\n\narray, sweep = rm.load("array.toml")\nresult = sweep.run(array)\nviewer = array.show(result, freq=10e9)' }
+							'Use the same TOML project in Jupyter, a batch job or an AI agent. Set thread and RAM budgets per process and export Touchstone files for circuit simulation. A site license covers parallel runs without seat limits.'
+						]
 					}
 				],
 				links: [{ text: 'Contact Milan about licensing', href: rapidmomContact }]
