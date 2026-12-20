@@ -54,10 +54,10 @@ export const projectSections: { label: string; items: StackPage[] }[] = [
 				intro: 'The whole idea behind RapidMoM is to make EM in the loop feasible. Say you want to optimize the layout of a transformer. How many different layouts can you actually simulate on a workstation?',
 				sections: [
 					{
-						heading: '1,000 broadband sweeps in 5 min 30 s',
+						heading: '1,000 broadband sweeps in 5 min 17 s',
 						paragraphs: [
 							'Here I used RapidPassives to generate 1,000 transformers (2 + 2 turns, SKY130 stack). Each one gets a full 4-port sweep from 0.5 to 25 GHz.',
-							'That works out to 182 sweeps per minute on a Threadripper 9980X, including layout generation, meshing and one set of stack tables. The run used 16 processes with 8 threads each and an adaptive sweep tolerance of 1e-4.'
+							'That works out to 189 sweeps per minute on a Threadripper 9980X, including layout generation, meshing and one set of stack tables. The run used 16 processes with 8 threads each and an adaptive sweep tolerance of 1e-4.'
 						]
 					},
 					{
@@ -70,9 +70,9 @@ export const projectSections: { label: string; items: StackPage[] }[] = [
 						table: {
 							headers: ['Layout', 'Ports', 'Unknowns', 'GHz', 'Threads', 'Peak RSS', 'EM time'],
 							rows: [
-								['Distributed amp', '108', '67,908', '100', '32', '10.3 GB', '19.04 s'],
-								['PA180b', '56', '187,559', '180', '64', '24.4 GB', '54.08 s'],
-								['Stacked PA', '93', '509,263', '185', '64', '104.0 GB', '245.36 s']
+								['Distributed amp', '108', '67,908', '100', '32', '10.2 GB', '18.37 s'],
+								['PA180b', '56', '187,559', '180', '64', '24.4 GB', '52.71 s'],
+								['Stacked PA', '93', '509,263', '185', '64', '86.6 GB', '164.30 s']
 							]
 						},
 						paragraphs: [
@@ -84,9 +84,9 @@ export const projectSections: { label: string; items: StackPage[] }[] = [
 						table: {
 							headers: ['Layout', 'Ports', 'Unknowns', 'Band', 'Solves', 'Points', 'Tables', 'EM time'],
 							rows: [
-								['Bandpass filter', '2', '1,377', 'DC-7 GHz', '39', '351', '0.49 s', '0.76 s'],
-								['2x2 patch array', '1', '3,289', 'DC-12 GHz', '108', '481', '0.50 s', '2.83 s'],
-								['Transformer', '4', '4,996', 'DC-40 GHz', '20', '161', '3.35 s', '4.30 s']
+								['Bandpass filter', '2', '1,377', 'DC-7 GHz', '42', '351', '0.44 s', '0.82 s'],
+								['2x2 patch array', '1', '3,289', 'DC-12 GHz', '108', '481', '0.44 s', '2.71 s'],
+								['Transformer', '4', '4,996', 'DC-40 GHz', '20', '161', '3.36 s', '4.19 s']
 							]
 						},
 						paragraphs: ['The table shows median times from three runs with 64 threads and an adaptive sweep tolerance of 1e-3. The transformer model includes sidewall currents.']
