@@ -51,18 +51,19 @@ export const projectSections: { label: string; items: StackPage[] }[] = [
 				socialImage: rapidmomCard,
 				license: 'Commercial site license',
 				src: rapidmomHighlights[0].src,
-				intro: 'Extract S-parameters from multilayer GDS layouts, inspect currents and compute antenna patterns. Use Python or the CLI to run RapidMoM on your workstation, cluster or cloud infrastructure.',
+				intro: 'The whole idea behind RapidMoM is to make EM in the loop feasible. Say you want to optimize the layout of a transformer. How many different layouts can you actually simulate on a workstation?',
 				sections: [
 					{
-						heading: 'From chip interconnects to phased arrays',
-						comparison: rapidmomHighlights,
-						paragraphs: []
+						heading: '1,000 broadband sweeps in 6 min 25 s',
+						paragraphs: [
+							'Here I used RapidPassives to generate 1,000 transformers (2 + 2 turns, SKY130 stack). Each one gets a full 4-port sweep from 0.5 to 25 GHz.',
+							'On a Threadripper 9980X that works out to 156 sweeps per minute, including meshing and stack tables. The run used 16 parallel jobs with 8 threads each and an S-parameter tolerance of 1e-4.'
+						]
 					},
 					{
-						heading: '1,000 transformer sweeps in 6 min 25 s',
-						paragraphs: [
-							'One Threadripper 9980X ran 1,000 four-port SKY130 layouts from 0.5 to 25 GHz, including mesh and table setup. With 16 parallel sweeps of eight threads each, RapidMoM used 16,582 EM solves for 246,000 frequency points at a tolerance of 1e-4.'
-						]
+						heading: 'What about larger layouts?',
+						comparison: rapidmomHighlights,
+						paragraphs: []
 					},
 					{
 						heading: 'Full S-matrix at one frequency',
@@ -75,7 +76,7 @@ export const projectSections: { label: string; items: StackPage[] }[] = [
 							]
 						},
 						paragraphs: [
-							'These passive IHP SG13G2 extractions used a Threadripper 9980X with precomputed stack tables. The distributed amplifier and stacked PA use simplified fill.'
+							'These passive IHP SG13G2 layouts ran on the same machine with precomputed stack tables. The distributed amplifier and stacked PA use simplified fill.'
 						]
 					},
 					{
@@ -88,16 +89,17 @@ export const projectSections: { label: string; items: StackPage[] }[] = [
 								['Transformer', '4', '4,996', 'DC-40 GHz', '20', '161', '3.40 s', '4.72 s']
 							]
 						},
-						paragraphs: ['Each sweep used 64 threads on the same CPU and an S-parameter tolerance of 1e-3. The transformer model includes sidewall currents.']
+						paragraphs: ['The sweeps used 64 threads and an S-parameter tolerance of 1e-3. The transformer model includes sidewall currents.']
 					},
 					{
 						heading: 'Integration and licensing',
 						paragraphs: [
-							'Use the same TOML project in Jupyter, a batch job or an AI agent. Set thread and RAM budgets per process and export Touchstone files for circuit simulation. A site license covers parallel runs without seat limits.'
+							'You can go from GDS to Touchstone in a few lines of Python and inspect the currents and radiation patterns right in Jupyter.',
+							'If you have agents running evals and simulations in parallel, you can also use the CLI with TOML project files. You set the thread and RAM budget per process, on prem or in your own cloud account. The site license has no seat limit.'
 						]
 					}
 				],
-				links: [{ text: 'Contact Milan about licensing', href: rapidmomContact }]
+				links: [{ text: 'Reach out to me', href: rapidmomContact }]
 			},
 			{
 				slug: 'sane', title: 'SANE', accent: 'sane',

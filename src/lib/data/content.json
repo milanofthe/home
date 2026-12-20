@@ -6,7 +6,7 @@
 	},
 	"rapidmom": {
 		"title": "RapidMoM",
-		"tagline": "RapidMoM is a full-wave planar EM solver for RFICs, MMICs and printed circuit boards."
+		"tagline": "RapidMoM is a full-wave planar Method of Moments solver for RFICs, MMICs and PCBs."
 	},
 	"about": {
 		"heading": "ABOUT ME",
