@@ -4,16 +4,13 @@
 	import Seo from '$lib/components/Seo.svelte';
 	import ArticlePage from '$lib/components/ArticlePage.svelte';
 	import { ArticleGrid } from '$lib/layout/articleLayout';
-	import { getStackPage } from '$lib/content';
+	import { getStackPage, rapidmomHighlights } from '$lib/content';
 	import { toSegments } from '$lib/content/prose';
 	import { BOOKING_URL, CONTACT_EMAIL } from '$lib/config';
 	import { hero } from '$lib/data/content.json';
 
 	const selected = [
-		{ slug: 'rapidmom', tiles: [
-			{ title: '93-port stacked PA', src: '/images/rapidmom/stacked-layout.png' },
-			{ title: '8x8 array at 10 GHz', src: '/images/rapidmom/scan0.webp' }
-		] },
+		{ slug: 'rapidmom', tiles: rapidmomHighlights },
 		{ slug: 'sane', tiles: [
 			{ title: 'Twin-T filter', src: '/images/sane-twin-t.png', href: 'https://sane.milanrother.com/?theme=dark' },
 			{ title: 'Common-emitter stage', src: '/images/sane-common-emitter.png', href: 'https://sane.milanrother.com/?theme=dark#graph' }
