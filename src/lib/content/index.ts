@@ -37,17 +37,6 @@ function github(repo: string): Link {
 
 const rapidmomContact = 'mailto:rapidmom@milanrother.com?subject=RapidMoM%20licensing';
 
-const sweeps = {
-	transformer: { layout: 'Transformer', ports: 4, unknowns: '5,108', ghz: 40, solves: 20, points: 161, tables: '3.35 s', time: '4.95 s' },
-	patch: { layout: '2x2 patch array', ports: 1, unknowns: '4,136', ghz: 12, solves: 100, points: 481, tables: '0.67 s', time: '4.49 s' },
-	filter: { layout: 'Bandpass filter', ports: 2, unknowns: '3,063', ghz: 7, solves: 42, points: 351, tables: '0.62 s', time: '2.16 s' }
-};
-
-function sweepCaption(key: keyof typeof sweeps) {
-	const { points, ghz, time } = sweeps[key];
-	return `The ${points}-point benchmark sweep from DC to ${ghz} GHz took ${time} with precomputed stack tables.`;
-}
-
 export const projectSections: { label: string; items: StackPage[] }[] = [
 	{
 		label: 'fields and circuits',
@@ -55,101 +44,85 @@ export const projectSections: { label: string; items: StackPage[] }[] = [
 			{
 				slug: 'rapidmom', ...content.rapidmom, accent: 'rapidpassives',
 				socialImage: rapidmomCard,
-				license: 'Commercial license without seat limits',
-				src: '/images/rapidmom/pa180-current.png',
-				intro: 'Run RapidMoM on your workstation, on your cluster or in your own cloud account. Use Python or the command line to simulate layouts in parallel from an optimizer or AI agent. Set the thread and memory budget for each process.',
+				license: 'Commercial site license / No seat limit',
+				src: '/images/rapidmom/stacked-layout.png',
+				intro: 'Extract a multiport network from GDS or sweep a family of layouts from Python. RapidMoM runs on your workstation, on a cluster or in your own cloud account.',
 				sections: [
 					{
-						heading: 'Benchmarks',
+						heading: '93-port stacked PA at 185 GHz',
+						comparison: [
+							{ title: 'Stacked PA / 24 HBTs', src: '/images/rapidmom/stacked-layout.png' },
+							{ title: 'Mesh / 509,263 unknowns', src: '/images/rapidmom/stacked-mesh.png' },
+							{ title: 'Current / RF input driven', src: '/images/rapidmom/stacked-input.png' },
+							{ title: 'Current / RF output driven', src: '/images/rapidmom/stacked-output.png' }
+						],
 						paragraphs: [
-							'The runs in both tables used 64 threads on an AMD Ryzen Threadripper 9980X. EM times exclude stack table generation, rendering and file export.'
+							'RapidMoM extracted the full S-matrix of this IHP SG13G2 layout in 203.8 s on a Threadripper 9980X with 64 threads and precomputed stack tables. The mesh used a 4.25 um cell limit. Peak process memory was 104.1 GB.',
+							'The layout has 61 transistor ports, 24 resistor ports and eight pads. Each current map uses 1 W at the driven port, 92 matched terminations and its own color scale. The circuit simulator supplies the active devices.'
+						]
+					},
+					{
+						heading: '1,000 four-port sweeps in 6 min 25 s',
+						comparison: [
+							{ title: 'SKY130 / 210 um diameter', src: '/images/rapidmom/sky130-210.png' },
+							{ title: 'Pareto fronts / Primary Q', src: '/images/rapidmom/pareto.svg' }
+						],
+						paragraphs: [
+							'Each of the 1,000 layouts has its own adaptive sweep from 0.5 to 25 GHz. The Threadripper 9980X ran 16 sweeps in parallel with eight threads each. The time includes 13 s for shared stack tables.',
+							'At an absolute S-parameter tolerance of 1e-4, the sweeps used 16,582 direct EM solves for 246,000 frequency points.',
+							'With a 25 um cell limit and 1 um edge bands, 30 layouts meet the 1.5 nH +/- 1% target at 2 GHz. At each frequency, the front shows the tradeoff between diameter and primary Q with the secondary open. The highest Q moves from the 210 um design at 2 GHz to the 180 um design at 10 GHz.'
+						]
+					},
+					{
+						heading: 'Beam steering from one EM solve',
+						comparison: [
+							{ title: 'Broadside / 23.02 dBi', src: '/images/rapidmom/scan90.webp' },
+							{ title: '12 deg / 22.22 dBi', src: '/images/rapidmom/scan0.webp' },
+							{ title: 'Two beams / 19.73 dBi', src: '/images/rapidmom/pair60.webp' },
+							{ title: 'Four beams / 16.26 dBi', src: '/images/rapidmom/quad60.webp' }
+						],
+						paragraphs: [
+							'The 8x8 array on RO4003C has 16 ports and 43,242 unknowns. Each feed drives four circularly polarized patches. The patterns show realized gain at 10 GHz for different port phases and 1 W total incident power.'
+						]
+					},
+					{
+						heading: 'Single-frequency benchmarks',
+						table: {
+							headers: ['Layout', 'Ports', 'Unknowns', 'GHz', 'Threads', 'Peak RSS', 'EM time'],
+							rows: [
+								['Distributed amp', '108', '67,908', '100', '32', '13.2 GB', '25.49 s'],
+								['PA180b', '56', '187,559', '180', '64', '35.6 GB', '79.37 s'],
+								['Stacked PA', '93', '509,263', '185', '64', '104.1 GB', '203.77 s']
+							]
+						},
+						paragraphs: [
+							'Each run extracted all ports of a passive IHP SG13G2 layout on an AMD Ryzen Threadripper 9980X. Timings exclude stack table generation. The distributed amplifier and stacked PA use simplified fill.'
 						]
 					},
 					{
 						heading: 'Adaptive frequency sweeps',
 						table: {
 							headers: ['Layout', 'Ports', 'Unknowns', 'Band', 'Solves', 'Points', 'Tables', 'EM time'],
-							rows: Object.values(sweeps).map(run => [
-								run.layout, String(run.ports), run.unknowns, `DC-${run.ghz} GHz`,
-								String(run.solves), String(run.points), run.tables, run.time
-							])
-						},
-						paragraphs: ['The sweeps used a tolerance of 1e-3. A rational fit supplies the points between full EM solves.']
-					},
-					{
-						heading: 'Single-frequency solves',
-						table: {
-							headers: ['Layout', 'Ports', 'Unknowns', 'Frequency', 'Tables', 'EM time'],
 							rows: [
-								['TIA130a', '16', '15,987', '65 GHz', '0.84 s', '5.36 s'],
-								['LNA160', '33', '53,987', '160 GHz', '1.46 s', '23.23 s'],
-								['TIA40', '22', '56,109', '20 GHz', '2.03 s', '25.66 s'],
-								['UFSD TIA', '70', '193,071', '5 GHz', '6.42 s', '86.02 s'],
-								['PA180b', '56', '224,887', '180 GHz', '0.84 s', '228.13 s'],
-								['16x16 patch array', '1', '276,181', '10 GHz', '2.94 s', '22.04 s']
+								['Bandpass filter', '2', '1,377', 'DC-7 GHz', '41', '351', '0.50 s', '0.86 s'],
+								['2x2 patch array', '1', '3,289', 'DC-12 GHz', '108', '481', '0.48 s', '3.18 s'],
+								['Transformer', '4', '4,996', 'DC-40 GHz', '20', '161', '3.40 s', '4.72 s']
 							]
 						},
-						paragraphs: ['The amplifier runs extract the full S-matrix of the passive layouts from IHP SG13G2 tape-outs. The array uses a 1 mm mesh cell.']
-					},
-					{
-						heading: 'Time, memory and thread scaling',
-						image: { src: '/images/rapidmom-scaling.svg', label: '18 layouts on a Threadripper 9980X', layout: 'wide' },
-						paragraphs: [
-							'Panels (a) and (b) cover 938 to 357,028 unknowns on 64 threads. The first solve includes setup. The second uses a different frequency. Both exclude stack tables.',
-							'Panel (c) varies the thread count. Runs with 1 to 8 threads shared the CPU with other jobs. Runs with 16 to 128 threads ran alone.'
-						]
+						paragraphs: ['RapidMoM 4655fbbe7 ran each sweep on 64 threads of the Threadripper 9980X with an S-parameter tolerance of 1e-3. The transformer model includes sidewall currents. A rational fit supplies the frequencies between EM solves.']
 					},
 					{
 						heading: 'From GDS to Touchstone',
 						paragraphs: [
-							'The same TOML project works in Python and on the command line. Your scheduler can read a memory estimate for one solve as JSON. Each run writes S-parameters to a Touchstone file for circuit simulation.'
+							'The TOML project specifies the stack, metal models, layout, ports and sweep. Use lumped or calibrated ports and export the S-matrix for circuit simulation.',
+							'The CLI reports a memory estimate as JSON. A scheduler, optimizer or AI agent can set a RAM and thread budget for each process.'
 						],
 						code: { language: 'sh', source: 'rapidmom estimate layout.toml\nrapidmom run layout.toml \\\n  --threads 8 --memory-gb 16' }
 					},
 					{
-						heading: 'Four-port transformer',
-						comparison: [
-							{ title: 'Surface current at 2 GHz', src: '/images/rapidmom/transformer-current.png' },
-							{ title: 'Inductance and coupling', src: '/images/rapidmom/transformer-response.svg' }
-						],
-						paragraphs: [sweepCaption('transformer')]
-					},
-					{
-						heading: '16-port transimpedance amplifier',
-						comparison: [
-							{ title: 'TIA130a mesh', src: '/images/rapidmom/tia-mesh.png' },
-							{ title: 'Surface current at 65 GHz', src: '/images/rapidmom/tia-current.png' },
-							{ title: 'Pad reflections', src: '/images/rapidmom/tia-reflection.png' },
-							{ title: 'Pad-to-device paths', src: '/images/rapidmom/tia-paths.png' }
-						],
-						paragraphs: ['The sweep shown here used 37 full EM solves on 12 threads and peaked at 7 GB of RAM.']
-					},
-					{
-						heading: '180 GHz power amplifier',
-						comparison: [
-							{ title: 'Full layout mesh', src: '/images/rapidmom/pa180-mesh.png' },
-							{ title: 'Surface current at 180 GHz', src: '/images/rapidmom/pa180-current.png' },
-							{ title: 'Surface charge at 180 GHz', src: '/images/rapidmom/pa180-charge.png' },
-							{ title: '56-port S-matrix at 180 GHz', src: '/images/rapidmom/pa180-matrix.png' }
-						],
-						paragraphs: ['Ports 1 to 48 connect to 24 transistor sites. Ports 49 to 56 connect to the pads. The fields show excitation at W2. Two runs of the full 56-port extraction took 3 min 48 s and 4 min 07 s. Peak RAM was 56.9 GB and 57.1 GB, respectively.']
-					},
-					{
-						heading: '2x2 patch array',
-						comparison: [
-							{ title: 'Surface current at 9.875 GHz', src: '/images/rapidmom/patch-current.png' },
-							{ title: 'Realized gain at 9.875 GHz', src: '/images/rapidmom/patch-gain.png' }
-						],
-						image: { src: '/images/rapidmom/patch-reflection.svg', label: 'Input reflection' },
-						paragraphs: [sweepCaption('patch')]
-					},
-					{
-						heading: 'Coupled-line bandpass filter',
-						comparison: [
-							{ title: 'Surface current at 5.7 GHz', src: '/images/rapidmom/bandpass-current.png' },
-							{ title: 'Reflection and transmission', src: '/images/rapidmom/bandpass-response.svg' }
-						],
-						paragraphs: [sweepCaption('filter')]
+						heading: 'Python and Jupyter',
+						paragraphs: ['Run the same project in a notebook and inspect the mesh and fields in the embedded viewer.'],
+						code: { language: 'python', source: 'import rapidmom as rm\n\narray, sweep = rm.load("array.toml")\nresult = sweep.run(array)\nviewer = array.show(result, freq=10e9)' }
 					}
 				],
 				links: [{ text: 'Contact Milan about licensing', href: rapidmomContact }]

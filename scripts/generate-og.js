@@ -42,7 +42,7 @@ const cards = [
 	{ name: 'home', title: content.hero.heading, tagline: content.hero.tagline,
 		image: 'headshot_milan.webp', cols: 28, label: 'milan.webp', fit: 'cover' },
 	{ name: 'rapidmom', ...content.rapidmom,
-		image: 'rapidmom/pa180-mesh.png', cols: 40, label: 'pa180b', fit: 'contain' }
+		image: 'rapidmom/stacked-layout.png', cols: 40, label: '93-port PA', fit: 'contain' }
 ];
 
 // The filler grid, the card's background texture. The message sits over it in a

@@ -6,7 +6,7 @@
 	},
 	"rapidmom": {
 		"title": "RapidMoM",
-		"tagline": "RapidMoM is a full-wave EM solver for RFICs, MMICs and printed circuit boards."
+		"tagline": "RapidMoM is a full-wave planar EM solver for RFICs, MMICs and printed circuit boards."
 	},
 	"about": {
 		"heading": "ABOUT ME",
@@ -244,8 +244,8 @@
 						"project": "sane"
 					},
 					{
-						"src": "/images/rapidmom/pa180-current.png",
-						"label": "Amplifier current density",
+						"src": "/images/rapidmom/stacked-input.png",
+						"label": "Stacked PA current at 185 GHz",
 						"project": "rapidmom",
 						"fit": "contain",
 						"background": "#131316"
