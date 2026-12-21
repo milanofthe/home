@@ -51,13 +51,34 @@ export const projectSections: { label: string; items: StackPage[] }[] = [
 				socialImage: rapidmomCard,
 				license: 'Commercial site license',
 				src: rapidmomHighlights[0].src,
-				intro: 'The whole idea behind RapidMoM is to make EM in the loop feasible. Say you want to optimize the layout of a transformer. How many different layouts can you actually simulate on a workstation?',
+				intro: 'The whole idea behind RapidMoM is to run full-wave EM on the actual layout while you optimize it. So how close do you get to the measurements? And how many layouts can you run on a workstation?',
 				sections: [
+					{
+						heading: 'Simulation vs. measurement',
+						comparison: [
+							{ title: 'Four turns / IHP SG13G2', src: '/images/rapidmom/validation-coil.svg' },
+							{ title: '10 GHz bandpass / RO4350B', src: '/images/rapidmom/validation-filter.svg' }
+						],
+						paragraphs: [
+							{
+								text: 'For the IHP spiral you get 5.08 nH at 1 GHz. The measured value is 5.01 nH. Peak Q differs by 11%. RapidMoM gives 17.65 at 5.02 GHz vs. 15.96 at 4.71 GHz measured.',
+								links: [{ phrase: 'IHP spiral', href: 'https://github.com/milanofthe/em-reference-suite/tree/729a8092e869c6caa25da0079a276b342f7c8450/cases/ihp_sg13g2_l6n2' }]
+							},
+							{
+								text: 'For the PCB filter the 3 dB bandwidth comes out to 1.42 GHz vs. 1.39 GHz measured. Minimum insertion loss is 1.70 vs. 2.14 dB. The simulation starts at the board edges. The measurement includes both SMA launches.',
+								links: [{ phrase: 'PCB filter', href: 'https://github.com/milanofthe/em-reference-suite/tree/729a8092e869c6caa25da0079a276b342f7c8450/cases/teraytech_bpf_10g' }]
+							},
+							{
+								text: 'You can also compare against 3D FEM. For the SPARX filter, RapidMoM and the published Palace simulation both peak at 158.4 GHz. Peak transmission differs by 1.09 dB.',
+								links: [{ phrase: 'SPARX filter', href: 'https://github.com/milanofthe/em-reference-suite/tree/729a8092e869c6caa25da0079a276b342f7c8450/cases/sparx160_bpf' }]
+							}
+						]
+					},
 					{
 						heading: '1,000 broadband sweeps in 5 min 17 s',
 						paragraphs: [
-							'Here I used RapidPassives to generate 1,000 transformers (2 + 2 turns, SKY130 stack). Each one gets a full 4-port sweep from 0.5 to 25 GHz.',
-							'That works out to 189 sweeps per minute on a Threadripper 9980X, including layout generation, meshing and one set of stack tables. The run used 16 processes with 8 threads each and an adaptive sweep tolerance of 1e-4.'
+							'RapidPassives generated 1,000 transformers (2 + 2 turns, SKY130 stack). All 1,000 four-port sweeps from 0.5 to 25 GHz finished on one Threadripper 9980X at a sweep tolerance of 1e-4. The 16 processes used 8 threads each. The 317 s include layout generation, meshing and one set of stack tables.',
+							'At 2 GHz, 30 layouts came within 1% of the 1.5 nH target. How many still made the cut with a 5 um longitudinal cell limit instead of 25 um? 23 of the 30. The median absolute change in inductance was 0.27%.'
 						]
 					},
 					{
