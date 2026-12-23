@@ -4,7 +4,7 @@
 			"stars": 527,
 			"forks": 62,
 			"watchers": 10,
-			"openIssues": 14
+			"openIssues": 18
 		},
 		"pathview": {
 			"stars": 107,
@@ -15,7 +15,7 @@
 		"pysimhub": {
 			"projects": 37,
 			"members": 3,
-			"cumulativeStars": 17430
+			"cumulativeStars": 17434
 		}
 	},
 	"history": [
@@ -6467,9 +6467,29 @@
 				"members": 3,
 				"cumulativeStars": 17430
 			}
+		},
+		{
+			"date": "2026-12-23",
+			"pathsim": {
+				"stars": 527,
+				"forks": 62,
+				"watchers": 10,
+				"openIssues": 18
+			},
+			"pathview": {
+				"stars": 107,
+				"forks": 14,
+				"watchers": 5,
+				"openIssues": 11
+			},
+			"pysimhub": {
+				"projects": 37,
+				"members": 3,
+				"cumulativeStars": 17434
+			}
 		}
 	],
-	"fetchedAt": "2026-12-22T18:57:21.390Z",
+	"fetchedAt": "2026-12-23T00:13:51.021Z",
 	"starHistory": {
 		"pathsim": [
 			{
